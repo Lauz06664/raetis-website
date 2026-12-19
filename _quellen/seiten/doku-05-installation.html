@@ -1,0 +1,49 @@
+<!--
+titel: Installation und Betrieb
+beschreibung: Raetis installieren und betreiben: Voraussetzungen, Einrichtung, Konfiguration hinter einem Reverse Proxy, Update, Backup und Restore.
+pfad: doku/installation.html
+art: doku
+-->
+<h1 class="t-1">Installation und Betrieb</h1>
+<p class="lead">Überblick für Systemhäuser. Die vollständige Anleitung mit allen Einstellungen steht im Betriebshandbuch, das mit der Software geliefert wird.</p>
+<div class="inhalt">
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li>Linux (Debian 13 geprüft) oder macOS, Python 3.12 oder 3.13 mit <code>sqlite3</code> und <code>ssl</code>.</li>
+    <li>Ein lokaler Modellserver mit OpenAI-kompatibler Schnittstelle, zum Beispiel llama.cpp oder Ollama.</li>
+    <li>Ein eigener Dienstbenutzer ohne Anmeldung, ein Datenordner nur für ihn, ein Reverse Proxy mit TLS.</li>
+    <li>Für SSO und verschlüsselte Backups das Paket <code>cryptography</code> (wird mit installiert).</li>
+  </ul>
+  <h2>Einrichten</h2>
+  <p>Das Installationsskript legt nur eine Python-Umgebung an und braucht keine Root-Rechte:</p>
+<pre><code>bash produkt/betrieb/installiere.sh                          # nur Prüfung und Plan
+bash produkt/betrieb/installiere.sh --ausfuehren --mit-zusatz  # Umgebung anlegen</code></pre>
+  <p>Als Dienstbenutzer Datenordner und ersten Owner anlegen. Das Passwort kommt aus der Umgebung, nie als Argument:</p>
+<pre><code>.venv/bin/python -m produkt init --daten /var/lib/produkt --mandant firma \
+    --mandant-name "Firma GmbH" --owner chef
+.venv/bin/python -m produkt prüfe --daten /var/lib/produkt</code></pre>
+  <p><code>prüfe</code> so lange wiederholen, bis 0 Fehler gemeldet werden. Danach Dienst über die mitgelieferte systemd-Unit oder launchd-Vorlage einrichten, Reverse Proxy und Firewall nach den Beispielen konfigurieren und die Abnahme-Checkliste durchgehen.</p>
+  <h2>Konfiguration hinter einem Reverse Proxy</h2>
+<pre><code>{
+  "standard_mandant": "firma",
+  "reverse_proxy_bestaetigt": true,
+  "oeffentliches_schema": "https",
+  "erlaubte_hosts": ["ki.firma.example"],
+  "vertrauenswuerdige_proxys": ["127.0.0.1"]
+}</code></pre>
+  <p>Die KI-Schicht bindet an <code>127.0.0.1</code>; der Proxy ist der einzige Weg ins Netz. Unbekannte Schlüssel und falsche Typen verhindern den Start, das ist gewollt.</p>
+  <h2>Überwachen</h2>
+  <p><code>GET /health</code> liefert ohne Anmeldung nur den Zustand. Mehr zeigen die Verwaltung und <code>/admin/health</code> für Admins. Logs enthalten nur Codes: Methode, Route, Status, Dauer, aber keine Texte, Logins, IP-Adressen oder Schlüssel.</p>
+  <h2>Update</h2>
+  <ol>
+    <li>Änderungsprotokoll und Upgrade-Hinweise der Version lesen.</li>
+    <li>Backup anlegen und Wiederherstellung testen.</li>
+    <li>Neue Version einspielen; die Datenbank migriert beim Start, nur vorwärts.</li>
+    <li><code>prüfe</code> ausführen, Dienst starten, Anmeldung und Chat testen.</li>
+  </ol>
+  <h2>Backup und Restore</h2>
+<pre><code>.venv/bin/python -m produkt backup --daten /var/lib/produkt --ziel /sicherung/2026-12-19.tar
+.venv/bin/python -m produkt restore --daten /var/lib/produkt-neu --archiv /sicherung/2026-12-19.tar</code></pre>
+  <p>Das Backup läuft im laufenden Betrieb, erzeugt eine Prüfsumme und lässt sich verschlüsseln. Restore prüft Prüfsumme, jeden Eintrag, Schema und Konfiguration, bevor es etwas übernimmt, und schreibt nur in einen leeren Ordner. TLS-Dateien, Umgebungsvariablen und Cloud-Schlüssel sind bewusst nicht enthalten und werden getrennt gesichert.</p>
+  <div class="kasten"><p><b>Vor echten Firmendaten</b> die Abnahme-Checkliste beim Kunden vollständig durchgehen und die rechtlichen Schritte abschließen: AVV, Information der Mitarbeitenden, gegebenenfalls Betriebsrat und DSFA.</p></div>
+</div>

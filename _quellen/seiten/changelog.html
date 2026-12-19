@@ -1,0 +1,75 @@
+<!--
+titel: Versionen
+beschreibung: Was sich in Raetis geändert hat: Version 4.0.1 vom 19.12.2026, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
+pfad: changelog.html
+nav: changelog
+art: seite
+-->
+<header class="seitenkopf">
+  <div class="gitter" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="t-1">Versionen.</h1>
+    <p class="lead">Die wichtigsten Änderungen, für Kunden formuliert. Neueste Version oben. Jedes Update, das die Datenbank ändert, migriert beim Start; vorher wird gesichert.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap versionen">
+    <article class="version neu"><div class="v">4.0.1<small>19.12.2026</small></div><div>
+      <h3>Fehlerbehebungen nach 4.0</h3>
+      <ul>
+        <li><strong>Open WebUI ohne externe Einbettung:</strong> Die Dienstvorlage konnte hochgeladene Chat-Dateien ohne Netzsperre an einen externen Einbettungsdienst schicken. Neu gehen Dateien nur noch als Teil der Anfrage an Raetis und werden dort geprüft; externe Standardadressen sind gesperrt. Bestehende Installationen ziehen die Vorlage nach, die Übergabeprüfung meldet alte Einstellungen.</li>
+        <li><strong>Cloud-Modelle mit Denkmodus:</strong> größere Ausgabegrenzen, damit lange Denkschritte nicht mehr abbrechen.</li>
+        <li><strong>Kosten von Fehlversuchen</strong> stehen jetzt mit den echten Werten des Anbieters im Protokoll statt mit 0 EUR.</li>
+        <li><strong>Stufe „Streng“:</strong> Modelle ohne Endpunkt ohne Datenspeicherung werden nicht mehr angeboten.</li>
+        <li>Verwaltung zeigt in der Richtlinie den Stand von 4.0 mit den Abnahme-Werten; die Begründung der Modellwahl ist klarer.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.0.0<small>18.12.2026</small></div><div>
+      <h3>Eigenes Raetis-Modell, Optimizer, Netzsperre ohne Cloud</h3>
+      <ul>
+        <li><strong>Eigenes Raetis-Modell</strong> entscheidet über Freigabe, Schwierigkeit und Gedächtnis. Lokal, nur mit synthetischen Daten trainiert. Blinde Abnahme: 0 von 255 internen Testanfragen nach außen.</li>
+        <li><strong>Sechs Bereiche:</strong> Core, Optimizer, Privacy, Intelligence, Memory und Enterprise mit festen Grenzen, automatisch geprüft. Weiterhin ein Programm in einem Prozess.</li>
+        <li><strong>Betriebsarten</strong> hybrid, nur lokal und nur extern.</li>
+        <li><strong>Optimizer</strong> mit Hardwareerkennung, Messungen und geprüften Hilfsmodellen für Suche, Reranking und Texterkennung.</li>
+        <li><strong>Automatische Netzsperre</strong> unter Linux, wenn keine Cloud eingerichtet ist.</li>
+        <li><strong>Persönliches Gedächtnis</strong> und Projekt-Notizen mit Zustimmung je Person, immer lokal, mit Gedächtnis-Wächter.</li>
+        <li><strong>Bilder</strong> mit lokaler Texterkennung und irreversibler Schwärzung.</li>
+        <li><strong>Automatischer Denkmodus</strong> je nach Schwierigkeit.</li>
+        <li>Ältere Hilfsmodelle entfernt; weniger bewegliche Teile.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">3.11<small>13.12.2026</small></div><div>
+      <h3>Abrechnung, Betriebsstatus, Übergabe</h3>
+      <ul><li>Monatsabschluss mit CSV, getrennt nach tatsächlicher Nutzung und Mindestberechnung.</li><li>Betriebsstatus mit Speicher, Modellen und Wartungswarnungen.</li><li>Übergabeprüfung der aktiven Konfiguration vor dem Einsatz beim Kunden.</li><li>Einrichtung und Modellvergleich verbessert.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.10<small>13.12.2026</small></div><div>
+      <h3>Datenschutzprüfung je Firma, Produktname Raetis</h3>
+      <ul><li>Der Owner wählt den Prüfmodus je Firma; Lockern nur mit bestätigtem Restrisiko, jede Änderung im Audit.</li><li>Produktname Raetis, Vorlagen ohne Testadressen, Aufbewahrung des Schulungsnachweises.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.9<small>13.12.2026</small></div><div>
+      <h3>Nutzen-Dashboard und Monatsbericht</h3>
+      <ul><li>Gesamtwerte für die Geschäftsführung, PDF-Monatsbericht, keine Auswertung einzelner Personen.</li><li>Formatierte Antworten im Firmen-Chat, deutsche Startvorschläge in Open WebUI.</li><li>Budget zählt abgelehnte Cloud-Aufrufe nicht mehr.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.8<small>13.12.2026</small></div><div>
+      <h3>Arbeitsvorlagen</h3>
+      <ul><li>20 Standardvorlagen in 7 Bereichen, eigene Vorlagen je Firma und Gruppe, Export als Kurzbefehle für Open WebUI.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.7<small>13.12.2026</small></div><div>
+      <h3>KI-Kompetenz-Nachweis</h3>
+      <ul><li>Pflicht je Firma einschaltbar, Kurzschulung mit Versionen, Übersicht und CSV-Export, Hinweis mit Link auch in Open WebUI.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.6<small>12.12.2026</small></div><div>
+      <h3>Cloud-Datenschutz je Firma</h3>
+      <ul><li>Stufen Streng, Flexibel und Erweitert je Firma und Modell, Anbietersperren, Chat-Cloud nur über OpenRouter.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.3 bis 3.5<small>12.12.2026</small></div><div>
+      <h3>Modellwahl und Einrichtung</h3>
+      <ul><li>Dynamische lokale Modellwahl und Aufnahme lokaler Modelle.</li><li>Betriebsprofile mit Routing-Vorschau, Management-Statistik.</li><li>Einrichtungsassistent mit Hardwareerkennung und Modellmessung.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.0 bis 3.2<small>9. bis 12.12.2026</small></div><div>
+      <h3>Pseudonymisierung, Entra, Linux</h3>
+      <ul><li>Platzhalter statt Personendaten, Schutzstufen je Gruppe, einfache Modellwahl.</li><li>Zwei bis fünf Stufen, Ersatzmodelle, Denkmodus.</li><li>Betrieb unter Linux, Anmeldung mit Microsoft Entra, optionaler Entra-Abgleich, gebundene Cloud-Freigaben.</li></ul>
+    </div></article>
+  </div>
+</section>

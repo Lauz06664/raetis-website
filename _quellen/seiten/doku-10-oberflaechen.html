@@ -1,0 +1,34 @@
+<!--
+titel: Open WebUI und LibreChat
+beschreibung: Open WebUI oder LibreChat an Raetis anbinden: OpenAI-kompatible API, Integrationsschlüssel mit Identität je Person, Härtung, Zielanzeige und Arbeitsvorlagen.
+pfad: doku/oberflaechen.html
+art: doku
+-->
+<h1 class="t-1">Open WebUI und LibreChat</h1>
+<p class="lead">Raetis spricht eine OpenAI-kompatible API (<code>/v1/models</code>, <code>/v1/chat/completions</code>). Damit lassen sich Open WebUI, LibreChat und eigene Werkzeuge anbinden.</p>
+<div class="inhalt">
+  <h2>Open WebUI (Standard)</h2>
+  <p>Open WebUI ist die Standardoberfläche: einfach zu betreiben, gute Verwaltung, läuft auf schwacher Hardware. Unter Raetis 4.0 geprüft mit Open WebUI 0.13.4: Anmeldung, Import der Arbeitsvorlagen, Kurzbefehle im Chat und Antworten mit Zielzeile.</p>
+  <h2>Identität je Person</h2>
+  <p>Open WebUI schickt alle Anfragen mit einem Schlüssel. Damit trotzdem für jede Person ihre eigenen Rechte gelten, nutzt Raetis einen <strong>Integrationsschlüssel</strong>:</p>
+  <ul>
+    <li>Der Owner erstellt ihn in der Verwaltung. Er gehört einem Dienstkonto ohne Gruppen und gilt nur für Chat und Modellliste.</li>
+    <li>Jede Person bekommt in Raetis eine externe Kennung, nämlich ihre E-Mail-Adresse in Open WebUI.</li>
+    <li>Open WebUI sendet die E-Mail der angemeldeten Person in einer Kopfzeile mit. Raetis liest nur die E-Mail; Rollen aus der Kopfzeile werden nie übernommen.</li>
+    <li>Fehlt die Kopfzeile, ist die Person unbekannt, deaktiviert oder aus einer anderen Firma, lehnt Raetis ab, statt als Dienstkonto zu antworten.</li>
+  </ul>
+<pre><code>OPENAI_API_BASE_URL=https://ki.firma.example/v1
+OPENAI_API_KEY=&lt;Integrationsschlüssel&gt;
+ENABLE_FORWARD_USER_INFO_HEADERS=True</code></pre>
+  <h2>Härtung</h2>
+  <p>Die mitgelieferten Vorlagen schalten ab: Selbstregistrierung, Teilen nach außen, Werkzeuge, Funktionen und Plugins, Codeausführung, Websuche, Bildgenerierung, Erinnerungen, Direktverbindungen und den Admin-Zugriff auf fremde Chats. CORS erlaubt nur die eigene Adresse.</p>
+  <p>Seit 4.0.1 gehen hochgeladene Dateien nicht mehr an einen externen Einbettungsdienst. Der Dateitext geht als Teil der Anfrage an Raetis und wird dort geprüft; alle externen Standardadressen von Open WebUI zeigen auf eine geschlossene lokale Adresse. Die Übergabeprüfung meldet alte Einstellungen.</p>
+  <h2>Sichtbar: lokal oder Cloud</h2>
+  <p>Je Firma einstellbar: <em>aus</em>, <em>kurz</em> (Standard, letzte Zeile „Lokal beantwortet“ oder „Externe KI (Cloud)“) oder <em>ausführlich</em> mit Modell, Grund und Stufe.</p>
+  <h2>Arbeitsvorlagen und Schulung</h2>
+  <p>Die Arbeitsvorlagen lassen sich als JSON exportieren und in Open WebUI als Prompts importieren; sie erscheinen dann als Kurzbefehle wie <code>/zahlungserinnerung</code>. Gruppenbeschränkte Vorlagen werden nicht exportiert. Ist die KI-Kompetenz-Pflicht an, bekommt eine ungeschulte Person in Open WebUI eine Antwort mit dem Link „Jetzt zur Schulung“.</p>
+  <h2>Lizenz von Open WebUI</h2>
+  <p>Open WebUI hat eine eigene Lizenz mit Branding-Klausel: Bei mehr als 50 Endnutzern in 30 Tagen darf das Branding nicht entfernt oder ersetzt werden. Raetis liefert Open WebUI nicht mit aus. Lizenzfragen vor einer Weitergabe bitte rechtlich klären.</p>
+  <h2>LibreChat (Alternative)</h2>
+  <p>LibreChat steht unter MIT-Lizenz und erlaubt eigenen Namen und eigenes Logo. Angebunden wird es wie Open WebUI über einen Integrationsschlüssel; die E-Mail der Person kommt in derselben Kopfzeile. Agenten, MCP, Websuche sowie Datei- und Codefunktionen werden in der Konfiguration abgeschaltet. Zuletzt geprüft mit LibreChat 0.8.9 unter Raetis 3.2; unter 4.0 nicht erneut geprüft.</p>
+</div>

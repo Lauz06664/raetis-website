@@ -1,0 +1,34 @@
+<!--
+titel: Ablauf einer Anfrage
+beschreibung: Die sieben Schritte, die jede Anfrage in Raetis durchläuft: Anmelden, Kontext, Datenschutz, Modellwahl, Antwort, Prüfung, Protokoll.
+pfad: doku/ablauf.html
+art: doku
+-->
+<h1 class="t-1">Ablauf einer Anfrage</h1>
+<p class="lead">Firmen-Chat, Open WebUI und die <code>/v1</code>-API laufen durch denselben Ablauf. Jede Ausnahme führt zu „lokal“ oder zum Abbruch, nie in die Cloud.</p>
+<div class="inhalt">
+  <h2>1. Anmelden und Rechte</h2>
+  <p>Sitzung, API- oder Integrationsschlüssel, Mandant und Rolle werden geprüft, dazu Sperre, Rate- und Tageslimit. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier mit einem Hinweis und einem Link zur Schulung. <em>Bereich Enterprise.</em></p>
+  <h2>2. Kontext holen</h2>
+  <p>Firmendokumente kommen über die Dokumentsuche dazu, aber nur aus den Gruppen der Person. Mit Zustimmung kommt das persönliche Gedächtnis dazu. Beides wird schon in der Datenbankabfrage auf die Rechte gefiltert. Erinnerungen halten die Anfrage immer lokal. Angehängte Bilder werden lokal gelesen und Personendaten darin irreversibel geschwärzt. <em>Bereich Memory, Bilder in Core und Privacy.</em></p>
+  <h2>3. Datenschutzentscheidung</h2>
+  <p>Nur wenn die Cloud überhaupt möglich ist:</p>
+  <ul>
+    <li>Personendaten in allen Texten werden durch Platzhalter ersetzt (<code>[PERSON_1]</code>, <code>[EMAIL_1]</code> …).</li>
+    <li>Harte Leitplanken greifen zuerst: Cloud aus, vertrauliche Dokumente, gebundener Verlauf, harte Kennnummern, vermutete Geheimnisse, Sperrliste, Fehler.</li>
+    <li>Der Freigabe-Wächter entscheidet: Feste Regeln, eine Vorprüfung und Presidio liefern Merkmale, das eigene Raetis-Modell entscheidet.</li>
+    <li>Zum Schluss prüfen PII-Stufe, Zusatzregeln, Schutzstufe der Dokumente und eine letzte Schranke die Cloud-Nutzlast.</li>
+  </ul>
+  <p>Im Zweifel, bei Fehlern, bei vertraulichen Dokumenten und ohne Cloud: lokal. Ohne eingerichtete Cloud läuft Raetis zusätzlich netzgesperrt. <em>Bereich Privacy.</em></p>
+  <h2>4. Ort und Modell wählen</h2>
+  <p>Das Schwierigkeitsmodell gibt die Stufe. Das Betriebsprofil der Firma darf eine erlaubte Cloud-Wahl nur durch eine lokale ersetzen. Je Ort und Stufe wählen Listen, Ersatzlisten, Denkmodus und die dynamische Auswahl nach Messwerten. In der Cloud gelten Datenschutzstufe, Anbietersperren und das Monatsbudget. <em>Bereich Intelligence.</em></p>
+  <h2>5. Antwort erzeugen</h2>
+  <p>Lokal über die Modellrechner oder in der Cloud über den Adapter mit letzter Schranke. Platzhalter werden lokal zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen; fällt ein lokales Modell aus, bleiben Ersatzversuche lokal. <em>Bereich Core.</em></p>
+  <h2>6. Prüfen</h2>
+  <p>Der Antwortschutz markiert fremde Schriftzeichen, Berufungen auf Dokumente ohne Dokument und unbelegte Zahlen. Nach Bedarf folgt eine Qualitätsprüfung mit begrenzter Wiederholung am selben Ort; eskaliert wird nur lokal. <em>Bereich Intelligence.</em></p>
+  <h2>7. Protokollieren</h2>
+  <p>Ohne Frage- und Antworttext: wer, wann, Modell, Grund, Kosten und Anzahl ersetzter Angaben. Die Kosten werden aufs Budget gebucht. <em>Bereiche Core und Enterprise.</em></p>
+  <h2>Merken</h2>
+  <p>Eine Notiz kommt nur nach dem Gedächtnis-Wächter ins persönliche Gedächtnis. Er prüft Regeln, eine eigene Stimme für besondere Kategorien nach Art. 9 und 10 DSGVO, das Raetis-Modell und eine PII-Fremdmeinung, optional mit einer lokalen Sprachmodell-Stimme.</p>
+  <div class="kasten"><p><b>Wichtig:</b> Was die Erkenner nicht finden, etwa seltene Namen, Kürzel oder Umschreibungen, wird nicht ersetzt. Messwerte und Restrisiko stehen unter <a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a> und <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p></div>
+</div>

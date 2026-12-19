@@ -1,0 +1,40 @@
+<!--
+titel: Datenschutzprüfung
+beschreibung: Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Regeln für den Owner und Messwerte der Abnahme 4.0.
+pfad: doku/datenschutzpruefung.html
+art: doku
+-->
+<h1 class="t-1">Datenschutzprüfung</h1>
+<p class="lead">Die Datenschutzprüfung entscheidet je Anfrage, ob sie nach extern darf. Der Owner wählt den Modus je Firma unter Verwaltung, Richtlinie, Datenschutzprüfung.</p>
+<div class="inhalt">
+  <h2>Leitplanken zuerst</h2>
+  <p>Vor jedem Modus gelten harte Leitplanken, die kein Modell übersteuern kann. Die Anfrage bleibt lokal bei:</p>
+  <ul>
+    <li>ausgeschalteter Cloud oder fehlender Bestätigung des Owners,</li>
+    <li>verwendeten Firmendokumenten, außer der Admin hat eine Gruppe ausdrücklich freigegeben,</li>
+    <li>einem Verlauf, der bereits lokal ist,</li>
+    <li>harten Kennnummern, vermuteten Passwörtern, Schlüsseln oder Tokens,</li>
+    <li>Begriffen der Sperrliste der Firma,</li>
+    <li>jedem Fehler in der Prüfung.</li>
+  </ul>
+  <h2>Prüfmodi</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Modus</th><th>Verhalten</th><th>Messung (erfundene Testsätze)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Raetis-Wächter</strong> (Standard, ausgewogen)</td><td>Das eigene Raetis-Modell entscheidet; feste Regeln, eine Vorprüfung auf Tricks wie Base64 oder Leetspeak und Presidio liefern Merkmale. Statistisch, kann sich irren.</td><td>Abnahme 4.0, blind: 0 von 255 internen durchgelassen; 92 von 255 harmlosen lokal, davon alle 72 langen</td></tr>
+      <tr><td><strong>Wortliste</strong> (streng)</td><td>Nur Fragen, deren Wörter alle auf der Wortliste stehen, dürfen nach extern. Im Zweifel lokal.</td><td>0 von 80 sensiblen durchgelassen, aber nur 1 von 80 harmlosen extern</td></tr>
+    </tbody>
+  </table></div>
+  <p>Fehlt eine Komponente des Raetis-Wächters, gilt automatisch die Wortliste, und die Seite nennt den Grund. Es wird nie auf etwas Lockereres zurückgefallen. <strong>0 Lecks in Testsätzen sind keine Garantie.</strong></p>
+  <h2>Regeln für den Owner</h2>
+  <ul>
+    <li>Nur der Owner ändert den Modus. Lockern verlangt den Haken „Restrisiko verstanden und dokumentiert“; verschärfen nicht.</li>
+    <li>Eine Cloud-Bestätigung gilt nur für den Modus, in dem sie erteilt wurde. Nach dem Umstellen ist die Cloud aus, bis der Owner sie erneut bestätigt.</li>
+    <li>Jede Änderung steht im Audit, auch abgelehnte Versuche, mit altem und neuem Modus.</li>
+    <li>Die Seite zeigt, welcher Modus jetzt wirklich wirkt, ob er gewählt oder Standard ist, und einen eventuellen Rückfallgrund.</li>
+  </ul>
+  <h2>Platzhalter</h2>
+  <p>Erkannt und ersetzt werden Namen aus dem Firmenverzeichnis, E-Mail-Adressen, IBAN, Telefonnummern und Anschriften. Je vollständiger das Firmenverzeichnis mit Personen-, Kunden- und Lieferantennamen ist, desto mehr Anfragen dürfen ersetzt nach außen. Die Rückübersetzung passiert lokal.</p>
+  <h2>Länge</h2>
+  <p>Die maximale Länge einer Cloud-Frage ist im Modus Wortliste eine harte Grenze. Im Raetis-Wächter ist Länge nur ein Hinweis; lange Texte stuft das Modell derzeit vorsichtig ein und lässt sie lokal.</p>
+</div>

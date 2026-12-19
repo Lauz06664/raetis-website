@@ -1,0 +1,49 @@
+<!--
+titel: Anmeldung mit Microsoft Entra
+beschreibung: Anmeldung an Raetis mit dem Firmenkonto über OpenID Connect und Microsoft Entra: Einrichtung, Gruppen als Dokumentrechte, geprüfter Stand und Grenzen.
+pfad: doku/sso.html
+art: doku
+-->
+<h1 class="t-1">Anmeldung mit Microsoft Entra</h1>
+<p class="lead">Mitarbeitende melden sich mit ihrem Firmenkonto an. Raetis nutzt dafür OpenID Connect; Microsoft Entra ist gegen einen echten Testmandanten geprüft.</p>
+<div class="inhalt">
+  <h2>Was geprüft ist</h2>
+  <ul>
+    <li>Anmeldung über den Browser, automatische Kontoanlage mit Rolle Benutzer und feste Bindung an Mandanten- und Objekt-ID des Kontos.</li>
+    <li>Gruppen aus Entra steuern die Dokumentrechte: Mitglieder einer Gruppe sehen deren Dokumente, andere nicht.</li>
+    <li>Private Microsoft-Konten werden abgelehnt, ein wiederverwendeter Anmeldecode ebenso.</li>
+    <li>Normale Benutzer erreichen die Verwaltung nicht; Abmelden funktioniert.</li>
+  </ul>
+  <p>Unter 4.0 am 18.12.2026 erneut geprüft, für den Test mit abgeschalteten Sicherheitsstandards im Testmandanten (ohne MFA).</p>
+  <h2>Einrichtung in Entra</h2>
+  <ol>
+    <li>Entra Admin Center, App-Registrierungen, neue Registrierung.</li>
+    <li>Plattform Web, Umleitungs-URI genau <code>https://ki.firma.example/sso/rueckruf</code>.</li>
+    <li>Ein Client-Geheimnis anlegen und sicher in der Umgebung des Dienstes hinterlegen, nie in der Konfiguration.</li>
+    <li>Gruppen-Claim für Sicherheitsgruppen im ID-Token aktivieren.</li>
+    <li>In Raetis den Abschnitt <code>oidc</code> konfigurieren und Entra-Gruppen den Gruppen in Raetis zuordnen.</li>
+  </ol>
+<pre><code>"oidc": {
+  "anbieter": "entra",
+  "entra_tenant_id": "&lt;Mandanten-ID&gt;",
+  "issuer": "https://login.microsoftonline.com/&lt;Mandanten-ID&gt;/v2.0",
+  "client_id": "&lt;Anwendungs-ID&gt;",
+  "client_secret_variable": "KI_OIDC_SECRET",
+  "redirect_uri": "https://ki.firma.example/sso/rueckruf",
+  "erlaubte_email_domains": ["firma.example"],
+  "gruppen_claim": "groups",
+  "gruppen_zuordnung": {"&lt;Objekt-ID der Entra-Gruppe&gt;": "buchhaltung"}
+}</code></pre>
+  <p class="klein">Vereinfachtes Beispiel; alle Schlüssel stehen im Betriebshandbuch.</p>
+  <h2>Open WebUI</h2>
+  <p>Open WebUI hat eine eigene Anmeldung und sollte denselben Anbieter verwenden. Ohne Konto in Raetis bekommt eine Person dort keine Antwort.</p>
+  <h2>Betriebsregel</h2>
+  <div class="kasten"><p><b>Bei Austritt oder Rollenwechsel</b> das Konto in Raetis deaktivieren bzw. die Gruppen entfernen. Entra-Gruppen werden nur bei der Anmeldung an der KI-Schicht übernommen; über Open WebUI zählen die Gruppen, die in Raetis beim Konto stehen.</p></div>
+  <h2>Nicht geprüft</h2>
+  <ul>
+    <li>MFA und bedingter Zugriff auf Entra-Seite</li>
+    <li>Gäste aus fremden Organisationen (nur automatischer Test)</li>
+    <li>eine eigene verifizierte Domain und andere Anbieter als Entra und Keycloak</li>
+    <li>Firmen mit mehr als 200 Gruppen je Person (Entra lässt den Claim dann weg)</li>
+  </ul>
+</div>

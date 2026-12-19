@@ -1,0 +1,34 @@
+<!--
+titel: Betriebsarten und Profile
+beschreibung: Betriebsarten hybrid, nur lokal und nur extern, Betriebsprofile, Routing-Vorschau und automatischer Denkmodus in Raetis.
+pfad: doku/betriebsarten.html
+art: doku
+-->
+<h1 class="t-1">Betriebsarten und Profile</h1>
+<p class="lead">Die Betriebsart legt fest, welche Wege es gibt. Das Betriebsprofil steuert, wie innerhalb dieser Wege gewählt wird.</p>
+<div class="inhalt">
+  <h2>Betriebsarten</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Betriebsart</th><th>Für wen</th><th>Verhalten</th></tr></thead>
+    <tbody>
+      <tr><td><strong>hybrid</strong> (Standard)</td><td>Firmen mit eigener Hardware und Cloud-Zugang</td><td>Prüfung je Anfrage: intern lokal, allgemein extern mit Platzhaltern</td></tr>
+      <tr><td><strong>nur lokal</strong></td><td>höchste Vertraulichkeit, Berufsgeheimnis</td><td>nie extern; ohne Cloud automatisch netzgesperrt</td></tr>
+      <tr><td><strong>nur extern</strong></td><td>Firmen ohne KI-Hardware</td><td>lokal nur Raetis-Modell und Presidio; interne Anfragen nur nach Owner-Freigabe anonymisiert, sonst Ablehnung</td></tr>
+    </tbody>
+  </table></div>
+  <p>Eine von uns in der EU gehostete Variante für interne Anfragen von Firmen ohne eigene Hardware ist geplant, aber nicht gebaut. Offen sind rechtliche Prüfung, AVV-Muster, Rechenzentrum, Sicherheitskonzept und Preis.</p>
+  <h2>Betriebsprofile</h2>
+  <p>In der Verwaltung unter <strong>Betriebsprofil</strong>. Nur der Owner speichert Änderungen; sie gelten ab der nächsten Anfrage. Kein Profil erweitert Rechte, setzt das Budget außer Kraft oder schaltet externe Dienste ein.</p>
+  <ul>
+    <li><strong>Manuell:</strong> Startwert. Die gepflegten Stufenlisten gelten.</li>
+    <li><strong>Maximaler Datenschutz:</strong> Chat-Anfragen bleiben lokal. Das ist keine Netzsperre für unabhängige Dienste wie Entra oder Katalogabrufe.</li>
+    <li><strong>Ausgewogen:</strong> Nach der normalen Freigabe konkurriert eine geeignete lokale Wahl mit dem vorgesehenen Cloud-Modell. Mit steigendem Budgetverbrauch steigt die lokale Präferenz.</li>
+    <li><strong>Leistung:</strong> gewichtet Qualität höher als Kosten. Bei ausgeschöpftem Budget bleibt die Planung lokal.</li>
+  </ul>
+  <h2>Routing testen</h2>
+  <p>Die Vorschau zeigt für die eigenen Gruppen Ort, Aufgabe, Stufe, Modell, Ersatz, Kostenabschätzung und Gründe. Sie schickt nichts in die Cloud und bucht kein Budget. Die nächste echte Entscheidung kann bei veränderter Last abweichen.</p>
+  <h2>Dynamische Modellwahl</h2>
+  <p>Innerhalb des erlaubten Orts wählt Raetis nach Messwerten zu Qualität, Tempo, Speicher und aktueller Last. Die Auswahl ist nicht an ein Fabrikat gebunden. Ein ausdrücklicher Modellwunsch wird nur innerhalb des zulässigen Orts berücksichtigt.</p>
+  <h2>Denkmodus</h2>
+  <p>Modelle mit Denkmodus können je Stufe „aus“, „niedrig“, „mittel“, „hoch“ oder „automatisch“ bekommen. Automatisch richtet sich nach Schwierigkeit und danach, ob die Frage Rechnen oder Logik verlangt. Standard für neue Installationen ist der Modellstandard; das Einschalten ist eine bewusste Entscheidung, weil Denken Zeit und Cloud-Kosten kostet.</p>
+</div>

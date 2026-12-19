@@ -1,0 +1,45 @@
+<!--
+titel: Bekannte Grenzen
+beschreibung: Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.
+pfad: doku/grenzen.html
+art: doku
+-->
+<h1 class="t-1">Bekannte Grenzen</h1>
+<p class="lead">Diese Liste ist ehrlich gemeint. Was hier steht, funktioniert nicht, nur eingeschränkt oder ist noch nicht geprüft.</p>
+<div class="inhalt">
+  <h2>Datenschutzprüfung</h2>
+  <ul>
+    <li>Die Prüfung ist statistisch und keine Garantie. Seltene Namen, Kürzel und Umschreibungen kann sie übersehen; was nicht erkannt wird, wird nicht ersetzt.</li>
+    <li>Alle Messwerte stammen aus erfundenen oder KI-geschriebenen Testsätzen. Echte Anfragen können schlechter ausfallen.</li>
+    <li>Fehlalarme: In der Abnahme 4.0 blieben 92 von 255 harmlosen Anfragen lokal. Lange Texte bleiben vorerst immer lokal, auch harmlose.</li>
+    <li>Mails an namentlich genannte Personen stuft das Raetis-Modell meist als intern ein; sie bleiben lokal.</li>
+    <li>Der Gedächtnis-Wächter lehnte 57 von 242 nützlichen Notizen ab.</li>
+  </ul>
+  <h2>Antworten</h2>
+  <ul>
+    <li>KI-Antworten können falsch sein. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>Lokale Modelle sind schwächer als große Cloud-Modelle und lassen manchmal Teile einer Aufgabe aus.</li>
+    <li>Das Protokoll enthält keine Texte. Fehlentscheidungen lassen sich deshalb nicht anhand des Inhalts nachvollziehen.</li>
+  </ul>
+  <h2>Betrieb</h2>
+  <ul>
+    <li>Kein Dauerbetrieb über Wochen geprüft, keine GPU-Kundenhardware, kein Betrieb mit mehreren Modellrechnern.</li>
+    <li>Die automatische Netzsperre gibt es unter Linux mit systemd. Das Profil „Maximaler Datenschutz“ ist keine Netzsperre.</li>
+    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung.</li>
+    <li>Es gibt noch keinen Referenzkunden.</li>
+  </ul>
+  <h2>Anbindung</h2>
+  <ul>
+    <li>Entra-Gruppen werden bei der Anmeldung an der KI-Schicht übernommen. Über Open WebUI zählen die Gruppen, die in der KI-Schicht beim Konto stehen; ein Entzug in Entra wirkt erst bei der nächsten Anmeldung. Bei Austritt oder Rollenwechsel das Konto in Raetis deaktivieren.</li>
+    <li>Entra mit MFA und bedingtem Zugriff ist auf Entra-Seite nicht geprüft, ebenso Gäste aus fremden Organisationen.</li>
+    <li>Große Dateien in Open WebUI überschreiten die Grenze von 20 000 Zeichen je Nachricht. Wissensdatenbanken in Open WebUI arbeiten ohne Einbettung nur mit vollem Text; die Dokumentsuche mit Rechten bleibt in Raetis.</li>
+    <li>LibreChat ist unter Version 4.0 nicht erneut geprüft.</li>
+  </ul>
+  <h2>Nachweise und Berichte</h2>
+  <ul>
+    <li>Die Zeitersparnis im Monatsbericht ist eine Schätzung (Standard 3 Minuten je Anfrage), kein Messwert.</li>
+    <li>Der KI-Kompetenz-Nachweis belegt nur die Bestätigung, nicht das Verständnis; ob er für Art. 4 KI-VO genügt, ist nicht geprüft.</li>
+    <li>Bei sehr kleinen Firmen lassen auch Gesamtwerte Rückschlüsse auf Einzelne zu.</li>
+    <li>Die Compliance-Vorlagen sind nicht anwaltlich geprüft und keine Rechtsberatung.</li>
+  </ul>
+</div>

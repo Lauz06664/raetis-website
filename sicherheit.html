@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheit und Datenschutz – Raetis</title>
+<meta name="description" content="Wie Raetis Daten schützt: Cloud ab Werk aus, Prüfung je Anfrage, Platzhalter, Netzsperre, Protokoll ohne Texte, DSGVO, Arbeitsrecht und KI-Verordnung. Mit ehrlichen Grenzen.">
+
+<link rel="canonical" href="https://raetis.at/sicherheit.html">
+<meta property="og:title" content="Sicherheit und Datenschutz – Raetis">
+<meta property="og:description" content="Wie Raetis Daten schützt: Cloud ab Werk aus, Prüfung je Anfrage, Platzhalter, Netzsperre, Protokoll ohne Texte, DSGVO, Arbeitsrecht und KI-Verordnung. Mit ehrlichen Grenzen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/sicherheit.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html" aria-current="page">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/">Doku</a><a href="/changelog.html">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<header class="seitenkopf">
+  <div class="gitter" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="t-1">Sicherheit und Datenschutz, ehrlich erklärt.</h1>
+    <p class="lead">Raetis ist dafür gebaut, dass vertrauliche Daten das Haus nicht verlassen. Hier steht, wie das funktioniert, was gemessen ist und wo die Grenzen liegen. Diese Seite ist keine Rechtsberatung.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap">
+    <div class="kopfzeile"><h2 class="t-2">Sechs Grundsätze im Produkt</h2></div>
+    <div class="karten">
+      <article class="karte spot"><h3>Cloud ab Werk aus</h3><p>Die Cloud braucht zwei Schalter in der Konfiguration und die ausdrückliche Bestätigung des Owners, und diese gilt nur für den gewählten Prüfmodus.</p></article>
+      <article class="karte spot"><h3>Im Zweifel lokal</h3><p>Jede Ausnahme, jeder Fehler und jede unsichere Einstufung führt zu „lokal“ oder zum Abbruch. Von lokal wird nie in die Cloud ausgewichen.</p></article>
+      <article class="karte spot"><h3>Eine Stelle entscheidet</h3><p>Datenschutzentscheidungen fallen nur im Bereich Privacy. Ein automatischer Test meldet jeden Import, der diese Grenze verletzt.</p></article>
+      <article class="karte spot"><h3>Netzsperre ohne Cloud</h3><p>Ist keine Cloud eingerichtet, läuft Raetis unter Linux automatisch netzgesperrt, auch bei fehlender oder kaputter Konfiguration.</p></article>
+      <article class="karte spot"><h3>Protokoll ohne Texte</h3><p>Festgehalten wird, wer wann welches Modell warum genutzt hat und was es kostete. Fragen und Antworten werden nicht gespeichert.</p></article>
+      <article class="karte spot"><h3>Kein „nach Hause telefonieren“</h3><p>Im Betrieb beim Kunden hat der Hersteller keinen Datenzugriff, die Software keine Telemetrie. Geprüft per Codesuche, nicht per Netzmitschnitt.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt eng linie">
+  <div class="wrap zweispalt">
+    <nav class="seitennav" aria-label="Abschnitte">
+      <a href="#pruefung">Prüfung je Anfrage</a><a href="#cloud">Cloud-Datenschutz</a><a href="#dsgvo">DSGVO</a><a href="#arbeitsrecht">Arbeitsrecht</a><a href="#ki-vo">KI-Verordnung</a><a href="#technik">Technische Maßnahmen</a><a href="#grenzen">Grenzen</a><a href="#melden">Lücke melden</a>
+    </nav>
+    <div class="inhalt">
+      <h2 id="pruefung">Prüfung je Anfrage</h2>
+      <p>Bevor eine Anfrage die Cloud überhaupt erreichen kann, durchläuft sie mehrere Stufen. Harte Leitplanken gelten zuerst und lassen sich nicht übersteuern: Cloud aus, vertrauliche Dokumente, ein an lokal gebundener Verlauf, österreichische Kennnummern, vermutete Passwörter und Schlüssel, die Sperrliste der Firma und jeder Fehler.</p>
+      <p>Danach entscheidet das eigene Raetis-Modell. Es läuft lokal, wurde nur mit synthetischen Daten trainiert und wägt Merkmale aus festen Regeln, einer Vorprüfung auf Tricks wie Base64 oder Leetspeak und der PII-Erkennung Presidio ab. Personendaten werden durch Platzhalter ersetzt; die Antwort wird erst bei Ihnen zurückübersetzt.</p>
+      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In der blinden Abnahme von Version 4.0 am 18.12.2026 ging keine von 255 internen Testanfragen nach außen. 92 von 255 harmlosen blieben trotzdem lokal, lange Texte bleiben vorerst immer lokal. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
+      <p>Jede Firma wählt den Prüfmodus selbst: „Raetis-Wächter“ (ausgewogen, Standard) oder „Wortliste“ (streng, dann bleiben auch viele harmlose Fragen lokal). Lockern darf nur der Owner, und nur mit dem Haken „Restrisiko verstanden und dokumentiert“. Jede Änderung steht im Audit.</p>
+
+      <h2 id="cloud">Cloud-Datenschutz</h2>
+      <p>Für die Cloud nutzt der Chat ausschließlich OpenRouter, keine direkten Anbieter. Die Stufe legt fest, was Raetis bei jeder Anfrage anfordert:</p>
+      <div class="tabelle"><table>
+        <thead><tr><th>Stufe</th><th>Anforderung</th><th>Wofür</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Streng</strong> (Standard)</td><td>Anbieter ohne Datenspeicherung (Zero Data Retention) und ohne Training</td><td>alle Modelle, die das anbieten; andere werden nicht angeboten</td></tr>
+          <tr><td><strong>Flexibel</strong></td><td>kein Training, kurze Speicherung möglich</td><td>nur Modelle, die der Owner einzeln bestätigt</td></tr>
+          <tr><td><strong>Erweitert</strong></td><td>Speicherung und Training möglich</td><td>nur einzeln angekreuzte Fragen im Firmen-Chat, nie mit Personendaten, Dokumenten oder Verlauf</td></tr>
+        </tbody>
+      </table></div>
+      <p>Diese Filter sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht; Anbieter können Eingaben etwa für eine Missbrauchsprüfung kurz verarbeiten. Ein Monatsbudget begrenzt die Kosten, Anbieter lassen sich sperren. Wer das alles nicht will, lässt die Cloud aus.</p>
+
+      <h2 id="dsgvo">DSGVO</h2>
+      <ul>
+        <li><strong>Pseudonymisierung ist keine Anonymisierung.</strong> Daten mit Platzhaltern gelten rechtlich weiter als personenbezogen. Unsere Vorlagen gehen deshalb davon aus, dass personenbezogene Daten verarbeitet werden.</li>
+        <li><strong>Besondere Kategorien (Art. 9 und 10).</strong> Gesundheits-, Gewerkschafts- oder Strafdaten soll das persönliche Gedächtnis nicht speichern; der Gedächtnis-Wächter lehnt solche Notizen ab. In der Abnahme landete keines von 143 Geheimnissen im Gedächtnis.</li>
+        <li><strong>Betroffenenrechte.</strong> Export und Löschung je Person sind als Befehl und in der Verwaltung vorhanden.</li>
+        <li><strong>Rollen.</strong> Die Kundenfirma ist Verantwortliche. Betreibt ein Systemhaus die Installation, ist es Auftragsverarbeiter. Die Cloud ist nur bei eingeschalteter Cloud Unterauftragsverarbeiter.</li>
+        <li><strong>Compliance-Paket.</strong> 11 Vorlagen: AVV, TOMs, Datenschutz-Folgenabschätzung, Verarbeitungsverzeichnis, Unterauftragsverarbeiter mit Transfer-Folgenabschätzung, Infoblatt für Mitarbeitende, Eckpunkte Betriebsvereinbarung, KI-Kurzschulung, Nutzungsbedingungen und Zweckbestimmung, Ablauf bei Datenpannen. Nicht anwaltlich geprüft, offene Stellen sind markiert.</li>
+      </ul>
+
+      <h2 id="arbeitsrecht">Arbeitsrecht in Österreich</h2>
+      <p>Das Protokoll ist eine Kontrollmaßnahme, die nach § 96 und § 96a ArbVG mitbestimmungs- oder zustimmungspflichtig sein kann. Deshalb liefert Raetis Eckpunkte für eine Betriebsvereinbarung als Vorlage, und deshalb ist das Produkt so gebaut, dass es nicht zur Überwachung Einzelner taugt:</p>
+      <ul>
+        <li>Nutzen-Dashboard und Monatsbericht zeigen nur Summen je Firma, keine Namen, keine Ranglisten.</li>
+        <li>Gruppen erscheinen erst ab fünf aktiven Personen, kleinere werden zusammengefasst.</li>
+        <li>Admins sehen Statistik und Protokoll ohne Texte. Open WebUI ist so gehärtet, dass Administratoren fremde Chats nicht abrufen können.</li>
+      </ul>
+      <p>Bei sehr kleinen Firmen lassen sich trotzdem Rückschlüsse ziehen; die Verwaltung weist darauf hin.</p>
+
+      <h2 id="ki-vo">KI-Verordnung</h2>
+      <p>Wer einen KI-Assistenten im Betrieb einsetzt, muss für ausreichende KI-Kompetenz sorgen (Art. 4) und Nutzer informieren (Art. 50). Raetis hilft dabei mit einem eingebauten Nachweis: Auf Wunsch bestätigen Mitarbeitende eine anpassbare Kurzschulung, bevor sie chatten; die Verwaltung zeigt „x von y geschult“ und exportiert eine CSV.</p>
+      <p>Der Nachweis belegt nur, dass jemand bestätigt hat. Er ersetzt keine echte Schulung, und ob er für Art. 4 genügt, ist nicht geprüft. Raetis ist nicht für Hochrisiko-Anwendungen bestimmt, etwa Bewerberauswahl oder Mitarbeiterbewertung; dafür gibt es bewusst keine Vorlage.</p>
+
+      <h2 id="technik">Technische Maßnahmen</h2>
+      <ul>
+        <li>Passwörter mit scrypt, Sitzungen mit CSRF-Schutz und Herkunftsprüfung, Login-Drosselung, Rate- und Tageslimits.</li>
+        <li>Bindung an <code>127.0.0.1</code> hinter einem Reverse Proxy mit TLS; ohne Proxy startet der Dienst nur mit eigenem Zertifikat und erlaubten Hosts.</li>
+        <li>Cloud-Freigaben gelten nur für das genaue Ziel. Ändert sich Anbieter, Modell, Host oder Pfad, verfällt die Freigabe.</li>
+        <li>Logs enthalten nur Codes: keine Pfade, keine Texte, keine IP-Adressen, keine Schlüssel.</li>
+        <li>Backups mit Prüfsumme, auf Wunsch verschlüsselt. Restore prüft jeden Eintrag gegen eine feste Liste.</li>
+        <li>Open WebUI gehärtet: keine Selbstregistrierung, keine Werkzeuge, keine Codeausführung, keine Websuche, Einbettungen ohne externe Dienste.</li>
+      </ul>
+
+      <h2 id="grenzen">Grenzen</h2>
+      <p>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit und kein Penetrationstest. Es gibt keine Zertifizierung. Dauerbetrieb über Wochen und GPU-Kundenhardware sind noch nicht geprüft; genau dafür ist der Pilot da. Raetis ist erst nach der Abnahme-Checkliste beim Kunden für echte Firmendaten freigegeben.</p>
+      <p><a href="/doku/grenzen.html">Alle bekannten Grenzen in der Doku</a></p>
+
+      <h2 id="melden">Sicherheitslücke melden</h2>
+      <p>Bitte schreiben Sie an <a href="mailto:laurenz.aitzetmueller@gmail.com?subject=Raetis%20Sicherheit">laurenz.aitzetmueller@gmail.com</a>, möglichst mit Version und Schritten zum Nachstellen. Bitte keine echten Personendaten mitschicken.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

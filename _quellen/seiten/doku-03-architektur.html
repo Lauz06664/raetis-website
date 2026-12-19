@@ -1,0 +1,40 @@
+<!--
+titel: Architektur: sechs Bereiche
+beschreibung: Raetis ist ein Programm in einem Prozess mit sechs Bereichen: Core, Optimizer, Privacy, Intelligence, Memory und Enterprise. Grenzen, Abhängigkeiten und Schnittstellen.
+pfad: doku/architektur.html
+art: doku
+-->
+<h1 class="t-1">Architektur: sechs Bereiche</h1>
+<p class="lead">Raetis bleibt ein Programm in einem Prozess, ohne Microservices. Die sechs Bereiche sind Modulgrenzen im Code. Datenschutzentscheidungen fallen nur in Privacy.</p>
+<div class="inhalt">
+  <h2>Die Bereiche</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core</strong></td><td>API und Webseiten, Ablauf einer Anfrage, Modellverwaltung und Knoten, lokale und Cloud-Inferenz, Bilder-OCR, Konfiguration, Datenbank, Installation, Backup, Update und Betrieb</td></tr>
+      <tr><td><strong>Optimizer</strong></td><td>Hardwareerkennung, Benchmarks, Katalog und Downloads, laufende Optimierung, Antwortmodell-Varianten, Auswahl geprüfter Hilfsmodelle</td></tr>
+      <tr><td><strong>Privacy</strong></td><td>Pseudonymisierung, Freigabe durch das Raetis-Modell, PII-Stufe, Betriebsarten, Cloud-Schutzstufen, Netzsperre, Bild-Schwärzung, Gedächtnis-Wächter</td></tr>
+      <tr><td><strong>Intelligence</strong></td><td>Schwierigkeitsmodell, Betriebsprofile, Routing und Modellwahl, Qualitätsprüfung, Antwortschutz</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Persönliches Gedächtnis und Projekt-Notizen, Dokumentsuche (RAG) und Dokumentindex, Einbettungen, Reranker</td></tr>
+      <tr><td><strong>Enterprise</strong></td><td>Mandanten, Benutzer und Rechte, SSO und Entra, Abrechnung, Budget, KI-Kompetenz, Audit, Betroffenenrechte, Richtlinie, Nutzen</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Abhängigkeitsregeln</h2>
+  <p>Jeder Bereich darf sich selbst und gemeinsame Grundbausteine verwenden. Darüber hinaus gilt:</p>
+  <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>darf aufrufen</th></tr></thead>
+    <tbody>
+      <tr><td>Core</td><td>nur Core, ausgenommen Zusammenbau- und Bereichsschnittstellen</td></tr>
+      <tr><td>Privacy</td><td>Core (Konfiguration, Speicher, Protokoll), keinen Fachbereich</td></tr>
+      <tr><td>Optimizer</td><td>Core, Privacy (misst die Datenschutzmodelle)</td></tr>
+      <tr><td>Intelligence</td><td>Core, Privacy, Optimizer (Messwerte für die Modellwahl)</td></tr>
+      <tr><td>Memory</td><td>Core, Privacy (Gedächtnis-Wächter), Enterprise (Rechte)</td></tr>
+      <tr><td>Enterprise</td><td>Core, Privacy</td></tr>
+    </tbody>
+  </table></div>
+  <p>Aufrufe gegen die Abhängigkeitsrichtung laufen nur über Bereichsschnittstellen mit fester Exportliste. So kann jeder Bereich innen umbauen, solange die Exportliste gilt.</p>
+  <h2>Automatisch geprüft</h2>
+  <p>Ein Test liest alle Produktdateien und meldet jeden verbotenen Import, auch Importe innerhalb von Funktionen. Jeder Verstoß lässt den Test fehlschlagen; Ausnahmen gibt es keine. Bei der Umstellung auf die sechs Bereiche waren es 60 Verstöße, seit 17.12.2026 sind es 0.</p>
+  <h2>Kompatibilität</h2>
+  <p>Datenformate, Konfiguration, Datenbank, Dienste und Befehle blieben bei der Umstellung unverändert. Bestehende Dienstvorlagen auf Servern brauchten keine Änderung.</p>
+</div>

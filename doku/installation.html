@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation und Betrieb – Raetis</title>
+<meta name="description" content="Raetis installieren und betreiben: Voraussetzungen, Einrichtung, Konfiguration hinter einem Reverse Proxy, Update, Backup und Restore.">
+
+<link rel="canonical" href="https://raetis.at/doku/installation.html">
+<meta property="og:title" content="Installation und Betrieb – Raetis">
+<meta property="og:description" content="Raetis installieren und betreiben: Voraussetzungen, Einrichtung, Konfiguration hinter einem Reverse Proxy, Update, Backup und Restore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/doku/installation.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/" aria-current="page">Doku</a><a href="/changelog.html">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap doku">
+  <nav class="doku-nav" aria-label="Dokumentation"><h4>Einstieg</h4><a href="/doku/">Überblick</a><a href="/doku/ablauf.html">Ablauf einer Anfrage</a><a href="/doku/architektur.html">Architektur: sechs Bereiche</a><h4>Betrieb</h4><a href="/doku/betriebsarten.html">Betriebsarten und Profile</a><a href="/doku/installation.html" aria-current="page">Installation und Betrieb</a><a href="/doku/hardware.html">Hardware und Modelle</a><h4>Datenschutz</h4><a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a><a href="/doku/cloud.html">Cloud-Datenschutz</a><a href="/doku/grenzen.html">Bekannte Grenzen</a><h4>Anbindung</h4><a href="/doku/oberflaechen.html">Open WebUI und LibreChat</a><a href="/doku/sso.html">Anmeldung mit Microsoft Entra</a><h4>Verwaltung</h4><a href="/doku/verwaltung.html">Verwaltung und Berichte</a></nav>
+  <article class="doku-artikel">
+    <div class="doku-mobil"><label class="sr" for="doku-wahl">Seite der Dokumentation wählen</label><select id="doku-wahl"><option value="/doku/">Einstieg: Überblick</option><option value="/doku/ablauf.html">Einstieg: Ablauf einer Anfrage</option><option value="/doku/architektur.html">Einstieg: Architektur: sechs Bereiche</option><option value="/doku/betriebsarten.html">Betrieb: Betriebsarten und Profile</option><option value="/doku/installation.html" selected>Betrieb: Installation und Betrieb</option><option value="/doku/hardware.html">Betrieb: Hardware und Modelle</option><option value="/doku/datenschutzpruefung.html">Datenschutz: Datenschutzprüfung</option><option value="/doku/cloud.html">Datenschutz: Cloud-Datenschutz</option><option value="/doku/grenzen.html">Datenschutz: Bekannte Grenzen</option><option value="/doku/oberflaechen.html">Anbindung: Open WebUI und LibreChat</option><option value="/doku/sso.html">Anbindung: Anmeldung mit Microsoft Entra</option><option value="/doku/verwaltung.html">Verwaltung: Verwaltung und Berichte</option></select></div>
+    <p class="brot"><a href="/doku/">Dokumentation</a> / Betrieb</p>
+    <h1 class="t-1">Installation und Betrieb</h1>
+<p class="lead">Überblick für Systemhäuser. Die vollständige Anleitung mit allen Einstellungen steht im Betriebshandbuch, das mit der Software geliefert wird.</p>
+<div class="inhalt">
+  <h2 id="voraussetzungen">Voraussetzungen</h2>
+  <ul>
+    <li>Linux (Debian 13 geprüft) oder macOS, Python 3.12 oder 3.13 mit <code>sqlite3</code> und <code>ssl</code>.</li>
+    <li>Ein lokaler Modellserver mit OpenAI-kompatibler Schnittstelle, zum Beispiel llama.cpp oder Ollama.</li>
+    <li>Ein eigener Dienstbenutzer ohne Anmeldung, ein Datenordner nur für ihn, ein Reverse Proxy mit TLS.</li>
+    <li>Für SSO und verschlüsselte Backups das Paket <code>cryptography</code> (wird mit installiert).</li>
+  </ul>
+  <h2 id="einrichten">Einrichten</h2>
+  <p>Das Installationsskript legt nur eine Python-Umgebung an und braucht keine Root-Rechte:</p>
+<pre><code>bash produkt/betrieb/installiere.sh                          # nur Prüfung und Plan
+bash produkt/betrieb/installiere.sh --ausfuehren --mit-zusatz  # Umgebung anlegen</code></pre>
+  <p>Als Dienstbenutzer Datenordner und ersten Owner anlegen. Das Passwort kommt aus der Umgebung, nie als Argument:</p>
+<pre><code>.venv/bin/python -m produkt init --daten /var/lib/produkt --mandant firma \
+    --mandant-name "Firma GmbH" --owner chef
+.venv/bin/python -m produkt prüfe --daten /var/lib/produkt</code></pre>
+  <p><code>prüfe</code> so lange wiederholen, bis 0 Fehler gemeldet werden. Danach Dienst über die mitgelieferte systemd-Unit oder launchd-Vorlage einrichten, Reverse Proxy und Firewall nach den Beispielen konfigurieren und die Abnahme-Checkliste durchgehen.</p>
+  <h2 id="konfiguration-hinter-einem-reverse-proxy">Konfiguration hinter einem Reverse Proxy</h2>
+<pre><code>{
+  "standard_mandant": "firma",
+  "reverse_proxy_bestaetigt": true,
+  "oeffentliches_schema": "https",
+  "erlaubte_hosts": ["ki.firma.example"],
+  "vertrauenswuerdige_proxys": ["127.0.0.1"]
+}</code></pre>
+  <p>Die KI-Schicht bindet an <code>127.0.0.1</code>; der Proxy ist der einzige Weg ins Netz. Unbekannte Schlüssel und falsche Typen verhindern den Start, das ist gewollt.</p>
+  <h2 id="ueberwachen">Überwachen</h2>
+  <p><code>GET /health</code> liefert ohne Anmeldung nur den Zustand. Mehr zeigen die Verwaltung und <code>/admin/health</code> für Admins. Logs enthalten nur Codes: Methode, Route, Status, Dauer, aber keine Texte, Logins, IP-Adressen oder Schlüssel.</p>
+  <h2 id="update">Update</h2>
+  <ol>
+    <li>Änderungsprotokoll und Upgrade-Hinweise der Version lesen.</li>
+    <li>Backup anlegen und Wiederherstellung testen.</li>
+    <li>Neue Version einspielen; die Datenbank migriert beim Start, nur vorwärts.</li>
+    <li><code>prüfe</code> ausführen, Dienst starten, Anmeldung und Chat testen.</li>
+  </ol>
+  <h2 id="backup-und-restore">Backup und Restore</h2>
+<pre><code>.venv/bin/python -m produkt backup --daten /var/lib/produkt --ziel /sicherung/2026-12-19.tar
+.venv/bin/python -m produkt restore --daten /var/lib/produkt-neu --archiv /sicherung/2026-12-19.tar</code></pre>
+  <p>Das Backup läuft im laufenden Betrieb, erzeugt eine Prüfsumme und lässt sich verschlüsseln. Restore prüft Prüfsumme, jeden Eintrag, Schema und Konfiguration, bevor es etwas übernimmt, und schreibt nur in einen leeren Ordner. TLS-Dateien, Umgebungsvariablen und Cloud-Schlüssel sind bewusst nicht enthalten und werden getrennt gesichert.</p>
+  <div class="kasten"><p><b>Vor echten Firmendaten</b> die Abnahme-Checkliste beim Kunden vollständig durchgehen und die rechtlichen Schritte abschließen: AVV, Information der Mitarbeitenden, gegebenenfalls Betriebsrat und DSFA.</p></div>
+</div>
+
+    <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/betriebsarten.html"><small>Zurück</small>Betriebsarten und Profile</a><a class="n" href="/doku/hardware.html"><small>Weiter</small>Hardware und Modelle</a></nav>
+  </article>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><h4>Auf dieser Seite</h4><a href="#voraussetzungen">Voraussetzungen</a><a href="#einrichten">Einrichten</a><a href="#konfiguration-hinter-einem-reverse-proxy">Konfiguration hinter einem Reverse Proxy</a><a href="#ueberwachen">Überwachen</a><a href="#update">Update</a><a href="#backup-und-restore">Backup und Restore</a></aside>
+</div>
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

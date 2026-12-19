@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architektur: sechs Bereiche – Raetis</title>
+<meta name="description" content="Raetis ist ein Programm in einem Prozess mit sechs Bereichen: Core, Optimizer, Privacy, Intelligence, Memory und Enterprise. Grenzen, Abhängigkeiten und Schnittstellen.">
+
+<link rel="canonical" href="https://raetis.at/doku/architektur.html">
+<meta property="og:title" content="Architektur: sechs Bereiche – Raetis">
+<meta property="og:description" content="Raetis ist ein Programm in einem Prozess mit sechs Bereichen: Core, Optimizer, Privacy, Intelligence, Memory und Enterprise. Grenzen, Abhängigkeiten und Schnittstellen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/doku/architektur.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/" aria-current="page">Doku</a><a href="/changelog.html">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap doku">
+  <nav class="doku-nav" aria-label="Dokumentation"><h4>Einstieg</h4><a href="/doku/">Überblick</a><a href="/doku/ablauf.html">Ablauf einer Anfrage</a><a href="/doku/architektur.html" aria-current="page">Architektur: sechs Bereiche</a><h4>Betrieb</h4><a href="/doku/betriebsarten.html">Betriebsarten und Profile</a><a href="/doku/installation.html">Installation und Betrieb</a><a href="/doku/hardware.html">Hardware und Modelle</a><h4>Datenschutz</h4><a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a><a href="/doku/cloud.html">Cloud-Datenschutz</a><a href="/doku/grenzen.html">Bekannte Grenzen</a><h4>Anbindung</h4><a href="/doku/oberflaechen.html">Open WebUI und LibreChat</a><a href="/doku/sso.html">Anmeldung mit Microsoft Entra</a><h4>Verwaltung</h4><a href="/doku/verwaltung.html">Verwaltung und Berichte</a></nav>
+  <article class="doku-artikel">
+    <div class="doku-mobil"><label class="sr" for="doku-wahl">Seite der Dokumentation wählen</label><select id="doku-wahl"><option value="/doku/">Einstieg: Überblick</option><option value="/doku/ablauf.html">Einstieg: Ablauf einer Anfrage</option><option value="/doku/architektur.html" selected>Einstieg: Architektur: sechs Bereiche</option><option value="/doku/betriebsarten.html">Betrieb: Betriebsarten und Profile</option><option value="/doku/installation.html">Betrieb: Installation und Betrieb</option><option value="/doku/hardware.html">Betrieb: Hardware und Modelle</option><option value="/doku/datenschutzpruefung.html">Datenschutz: Datenschutzprüfung</option><option value="/doku/cloud.html">Datenschutz: Cloud-Datenschutz</option><option value="/doku/grenzen.html">Datenschutz: Bekannte Grenzen</option><option value="/doku/oberflaechen.html">Anbindung: Open WebUI und LibreChat</option><option value="/doku/sso.html">Anbindung: Anmeldung mit Microsoft Entra</option><option value="/doku/verwaltung.html">Verwaltung: Verwaltung und Berichte</option></select></div>
+    <p class="brot"><a href="/doku/">Dokumentation</a> / Einstieg</p>
+    <h1 class="t-1">Architektur: sechs Bereiche</h1>
+<p class="lead">Raetis bleibt ein Programm in einem Prozess, ohne Microservices. Die sechs Bereiche sind Modulgrenzen im Code. Datenschutzentscheidungen fallen nur in Privacy.</p>
+<div class="inhalt">
+  <h2 id="die-bereiche">Die Bereiche</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core</strong></td><td>API und Webseiten, Ablauf einer Anfrage, Modellverwaltung und Knoten, lokale und Cloud-Inferenz, Bilder-OCR, Konfiguration, Datenbank, Installation, Backup, Update und Betrieb</td></tr>
+      <tr><td><strong>Optimizer</strong></td><td>Hardwareerkennung, Benchmarks, Katalog und Downloads, laufende Optimierung, Antwortmodell-Varianten, Auswahl geprüfter Hilfsmodelle</td></tr>
+      <tr><td><strong>Privacy</strong></td><td>Pseudonymisierung, Freigabe durch das Raetis-Modell, PII-Stufe, Betriebsarten, Cloud-Schutzstufen, Netzsperre, Bild-Schwärzung, Gedächtnis-Wächter</td></tr>
+      <tr><td><strong>Intelligence</strong></td><td>Schwierigkeitsmodell, Betriebsprofile, Routing und Modellwahl, Qualitätsprüfung, Antwortschutz</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Persönliches Gedächtnis und Projekt-Notizen, Dokumentsuche (RAG) und Dokumentindex, Einbettungen, Reranker</td></tr>
+      <tr><td><strong>Enterprise</strong></td><td>Mandanten, Benutzer und Rechte, SSO und Entra, Abrechnung, Budget, KI-Kompetenz, Audit, Betroffenenrechte, Richtlinie, Nutzen</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="abhaengigkeitsregeln">Abhängigkeitsregeln</h2>
+  <p>Jeder Bereich darf sich selbst und gemeinsame Grundbausteine verwenden. Darüber hinaus gilt:</p>
+  <div class="tabelle"><table>
+    <thead><tr><th>Bereich</th><th>darf aufrufen</th></tr></thead>
+    <tbody>
+      <tr><td>Core</td><td>nur Core, ausgenommen Zusammenbau- und Bereichsschnittstellen</td></tr>
+      <tr><td>Privacy</td><td>Core (Konfiguration, Speicher, Protokoll), keinen Fachbereich</td></tr>
+      <tr><td>Optimizer</td><td>Core, Privacy (misst die Datenschutzmodelle)</td></tr>
+      <tr><td>Intelligence</td><td>Core, Privacy, Optimizer (Messwerte für die Modellwahl)</td></tr>
+      <tr><td>Memory</td><td>Core, Privacy (Gedächtnis-Wächter), Enterprise (Rechte)</td></tr>
+      <tr><td>Enterprise</td><td>Core, Privacy</td></tr>
+    </tbody>
+  </table></div>
+  <p>Aufrufe gegen die Abhängigkeitsrichtung laufen nur über Bereichsschnittstellen mit fester Exportliste. So kann jeder Bereich innen umbauen, solange die Exportliste gilt.</p>
+  <h2 id="automatisch-geprueft">Automatisch geprüft</h2>
+  <p>Ein Test liest alle Produktdateien und meldet jeden verbotenen Import, auch Importe innerhalb von Funktionen. Jeder Verstoß lässt den Test fehlschlagen; Ausnahmen gibt es keine. Bei der Umstellung auf die sechs Bereiche waren es 60 Verstöße, seit 17.12.2026 sind es 0.</p>
+  <h2 id="kompatibilitaet">Kompatibilität</h2>
+  <p>Datenformate, Konfiguration, Datenbank, Dienste und Befehle blieben bei der Umstellung unverändert. Bestehende Dienstvorlagen auf Servern brauchten keine Änderung.</p>
+</div>
+
+    <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/ablauf.html"><small>Zurück</small>Ablauf einer Anfrage</a><a class="n" href="/doku/betriebsarten.html"><small>Weiter</small>Betriebsarten und Profile</a></nav>
+  </article>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><h4>Auf dieser Seite</h4><a href="#die-bereiche">Die Bereiche</a><a href="#abhaengigkeitsregeln">Abhängigkeitsregeln</a><a href="#automatisch-geprueft">Automatisch geprüft</a><a href="#kompatibilitaet">Kompatibilität</a></aside>
+</div>
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

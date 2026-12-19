@@ -1,0 +1,8 @@
+Schriften dieser Website (selbst gehostet, keine Abrufe bei Dritten)
+
+raetis-grotesk.woff2  – abgeleitet von Mona Sans (GitHub), Teilmenge (lateinisch) und eingeschränkte Achsen.
+                        Lizenz: SIL Open Font License 1.1, siehe OFL-MonaSans.txt.
+raetis-mono.woff2     – abgeleitet von Monaspace Krypton (GitHub Next), Teilmenge (lateinisch).
+                        Lizenz: SIL Open Font License 1.1, siehe OFL-Monaspace.txt.
+
+Als veränderte Fassungen tragen die Dateien gemäß OFL nicht die reservierten Namen „Mona“ bzw. „Monaspace“.

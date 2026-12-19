@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware und Modelle – Raetis</title>
+<meta name="description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.">
+
+<link rel="canonical" href="https://raetis.at/doku/hardware.html">
+<meta property="og:title" content="Hardware und Modelle – Raetis">
+<meta property="og:description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/doku/hardware.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/" aria-current="page">Doku</a><a href="/changelog.html">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap doku">
+  <nav class="doku-nav" aria-label="Dokumentation"><h4>Einstieg</h4><a href="/doku/">Überblick</a><a href="/doku/ablauf.html">Ablauf einer Anfrage</a><a href="/doku/architektur.html">Architektur: sechs Bereiche</a><h4>Betrieb</h4><a href="/doku/betriebsarten.html">Betriebsarten und Profile</a><a href="/doku/installation.html">Installation und Betrieb</a><a href="/doku/hardware.html" aria-current="page">Hardware und Modelle</a><h4>Datenschutz</h4><a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a><a href="/doku/cloud.html">Cloud-Datenschutz</a><a href="/doku/grenzen.html">Bekannte Grenzen</a><h4>Anbindung</h4><a href="/doku/oberflaechen.html">Open WebUI und LibreChat</a><a href="/doku/sso.html">Anmeldung mit Microsoft Entra</a><h4>Verwaltung</h4><a href="/doku/verwaltung.html">Verwaltung und Berichte</a></nav>
+  <article class="doku-artikel">
+    <div class="doku-mobil"><label class="sr" for="doku-wahl">Seite der Dokumentation wählen</label><select id="doku-wahl"><option value="/doku/">Einstieg: Überblick</option><option value="/doku/ablauf.html">Einstieg: Ablauf einer Anfrage</option><option value="/doku/architektur.html">Einstieg: Architektur: sechs Bereiche</option><option value="/doku/betriebsarten.html">Betrieb: Betriebsarten und Profile</option><option value="/doku/installation.html">Betrieb: Installation und Betrieb</option><option value="/doku/hardware.html" selected>Betrieb: Hardware und Modelle</option><option value="/doku/datenschutzpruefung.html">Datenschutz: Datenschutzprüfung</option><option value="/doku/cloud.html">Datenschutz: Cloud-Datenschutz</option><option value="/doku/grenzen.html">Datenschutz: Bekannte Grenzen</option><option value="/doku/oberflaechen.html">Anbindung: Open WebUI und LibreChat</option><option value="/doku/sso.html">Anbindung: Anmeldung mit Microsoft Entra</option><option value="/doku/verwaltung.html">Verwaltung: Verwaltung und Berichte</option></select></div>
+    <p class="brot"><a href="/doku/">Dokumentation</a> / Betrieb</p>
+    <h1 class="t-1">Hardware und Modelle</h1>
+<p class="lead">Die KI-Schicht selbst ist genügsam. Die lokalen Modelle bestimmen die Hardware.</p>
+<div class="inhalt">
+  <h2 id="die-ki-schicht">Die KI-Schicht</h2>
+  <p>Unser Linux-Testserver lief mit 4 Kernen und wenigen GB Arbeitsspeicher für die Schicht und Open WebUI; die Modelle lagen auf einem anderen Rechner. Engpass im Betrieb sind die Modellrechner, nicht die Schicht.</p>
+  <h2 id="lokale-modelle">Lokale Modelle</h2>
+  <p>Raetis spricht mit jedem Modellserver, der eine OpenAI-kompatible Schnittstelle bietet. Der Modellkatalog enthält nur Modelle mit geprüfter Lizenz, zum Beispiel:</p>
+  <ul>
+    <li><strong>Antworten:</strong> Gemma 4 (E4B, 12B, 26B-A4B), Qwen, Mistral Small. In der Vorführung laufen Gemma 4 E4B und 12B auf einem Mac mini.</li>
+    <li><strong>Einbettung und Suche:</strong> bge-m3 mit einem Reranker.</li>
+    <li><strong>Prüfung:</strong> das eigene Raetis-Modell und Presidio, beide lokal.</li>
+  </ul>
+  <p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus dem Katalog auf dem Gerät und schlägt eine Belegung vor. Mehrere Rechner werden als Knoten mit Priorität und Kapazität eingetragen.</p>
+  <h2 id="hardware-pakete">Hardware-Pakete</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Paket</th><th>Planwert aktive Personen</th><th>Gerät</th></tr></thead>
+    <tbody>
+      <tr><td>S</td><td>bis 10</td><td>Mac mini, 32 GB</td></tr>
+      <tr><td>M</td><td>11 bis 30</td><td>Mac mini mit Pro-Chip, 64 GB</td></tr>
+      <tr><td>L</td><td>31 bis 80</td><td>Mac Studio mit Max-Chip, 128 GB</td></tr>
+      <tr><td>XL</td><td>81 bis 250</td><td>2 Mac Studio, Linux-Gateway, Switch, USV</td></tr>
+    </tbody>
+  </table></div>
+  <p>Apple Silicon ist die Grundlage, weil wir nur dort echte Messungen haben. Server mit GPU sind möglich, aber noch nicht mit Kundenhardware geprüft. Preise und Konfiguration rechnen wir im Pilot mit den Konditionen des Systemhauses.</p>
+  <h2 id="gemessen">Gemessen</h2>
+  <ul>
+    <li>Sechs gleichzeitige Nutzer mit je fünf gemischten Anfragen auf einem Mac mini mit 32 GB: alle 30 erfolgreich, Median 2,5 s, p90 18 s.</li>
+    <li>Lasttest der Schicht mit 5, 10, 25 und 50 synthetischen Konten und simulierten Modellen (misst die Schicht, nicht die Modellkapazität).</li>
+  </ul>
+  <div class="kasten"><p><b>Ehrlich:</b> Alle Nutzerzahlen für S bis XL sind Schätzungen. Mehrere Modellrechner sind nicht erprobt. Auf macOS ist der für Modelle nutzbare Speicheranteil begrenzt; vor jeder Auslieferung messen.</p></div>
+</div>
+
+    <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/installation.html"><small>Zurück</small>Installation und Betrieb</a><a class="n" href="/doku/datenschutzpruefung.html"><small>Weiter</small>Datenschutzprüfung</a></nav>
+  </article>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><h4>Auf dieser Seite</h4><a href="#die-ki-schicht">Die KI-Schicht</a><a href="#lokale-modelle">Lokale Modelle</a><a href="#hardware-pakete">Hardware-Pakete</a><a href="#gemessen">Gemessen</a></aside>
+</div>
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

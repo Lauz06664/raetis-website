@@ -1,0 +1,141 @@
+<!--
+titel: Funktionen
+beschreibung: Alle Funktionen von Raetis nach den sechs Bereichen Core, Optimizer, Privacy, Intelligence, Memory und Enterprise, mit echten Produktbildern.
+pfad: funktionen.html
+nav: funktionen
+art: seite
+-->
+<header class="seitenkopf">
+  <div class="gitter" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="t-1">Funktionen nach Bereichen.</h1>
+    <p class="lead">Raetis ist ein Programm mit sechs Bereichen. Hier steht, was jeder davon kann, mit Bildern aus der Vorführinstanz. Alle Daten auf den Bildern sind erfunden.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap zweispalt">
+    <nav class="seitennav" aria-label="Bereiche auf dieser Seite">
+      <a href="#core">Core</a><a href="#optimizer">Optimizer</a><a href="#privacy">Privacy</a><a href="#intelligence">Intelligence</a><a href="#memory">Memory</a><a href="#enterprise">Enterprise</a><a href="#oberflaechen">Oberflächen</a><a href="#bilder">Alle Bilder</a>
+    </nav>
+    <div>
+      <section class="bereich-block" id="core" aria-labelledby="h-core">
+        <h2 id="h-core" class="t-2">Core</h2>
+        <p class="wofuer">Der gemeinsame Ablauf jeder Anfrage, Modelle und Betrieb</p>
+        <p class="lead">Firmen-Chat, Open WebUI und die OpenAI-kompatible API laufen durch genau einen Ablauf. Dadurch gelten Rechte, Prüfung und Protokoll überall gleich.</p>
+        <div class="funktionsliste">
+          <div><h4>Firmen-Chat im Browser</h4><p>Deutsche Oberfläche mit Arbeitsvorlagen, formatierten Antworten und einer Anzeige, ob lokal oder in der Cloud beantwortet wurde, mit Begründung.</p></div>
+          <div><h4>OpenAI-kompatible API</h4><p><code>/v1/models</code> und <code>/v1/chat/completions</code> für Open WebUI, LibreChat und eigene Werkzeuge, mit Schlüsseln je Person oder Integration.</p></div>
+          <div><h4>Lokale und Cloud-Modelle</h4><p>Lokale Modelle über einen oder mehrere Rechner (Knoten). Die Cloud nur über OpenRouter, mit einer letzten Schranke vor jedem Aufruf.</p></div>
+          <div><h4>Bilder mit Texterkennung</h4><p>Angehängte Bilder werden lokal gelesen und Personendaten darin irreversibel geschwärzt, bevor etwas weitergeht.</p></div>
+          <div><h4>Backup, Restore, Update</h4><p>Konsistente Sicherung im laufenden Betrieb, optional verschlüsselt, Wiederherstellung mit Prüfsummen. Updates migrieren die Datenbank beim Start.</p></div>
+          <div><h4>Läuft auf Linux und macOS</h4><p>Python 3.12 oder 3.13, Dienstvorlagen für systemd und launchd, Beispiele für Reverse Proxy und Firewall.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div><img src="/assets/shots/chat-cloud-1600.webp" srcset="/assets/shots/chat-cloud-900.webp 900w, /assets/shots/chat-cloud-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Firmen-Chat mit einer Antwort aus der Cloud: Ziel Cloud, Modell GPT-5 nano, Begründung der Datenschutzprüfung und Kosten"></div>
+      </section>
+
+      <section class="bereich-block" id="optimizer" aria-labelledby="h-opt">
+        <h2 id="h-opt" class="t-2">Optimizer</h2>
+        <p class="wofuer">Hardware messen, passende Modelle finden</p>
+        <p class="lead">Welche Modelle auf welchen Rechner passen, schätzt der Optimizer nicht aus Datenblättern, sondern misst es auf Ihrem Gerät.</p>
+        <div class="funktionsliste">
+          <div><h4>Einrichtungsassistent</h4><p>Erkennt Arbeitsspeicher, CPU, Apple Silicon und NVIDIA-Karten und schlägt eine Belegung vor. Downloads und Messungen startet der Betreiber, nicht ein Klick im Browser.</p></div>
+          <div><h4>Lizenzgeprüfter Modellkatalog</h4><p>Nur Modelle, deren Lizenz für den Firmeneinsatz geprüft ist, mit SHA-256-geprüften Dateien.</p></div>
+          <div><h4>Geprüfte Hilfsmodelle</h4><p>Für Suche, Reranking und Texterkennung wählt der Optimizer je Aufgabe ein gemessenes Fremdmodell. Die festen Regeln bleiben immer aktiv.</p></div>
+          <div><h4>Laufende Optimierung</h4><p>Messwerte zu Qualität, Tempo und Speicher fließen in die Modellwahl. Der automatische Denkmodus wird je Modell gemessen.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/optimizer</span></div><img src="/assets/shots/optimizer-1600.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit 32 GB Arbeitsspeicher und gefundene Modellserver"></div>
+      </section>
+
+      <section class="bereich-block" id="privacy" aria-labelledby="h-pri">
+        <h2 id="h-pri" class="t-2">Privacy</h2>
+        <p class="wofuer">Alle Datenschutzentscheidungen an einer Stelle</p>
+        <p class="lead">Ob eine Anfrage das Haus verlassen darf, entscheidet nur dieser Bereich. Standard ist „Cloud aus“; im Zweifel und bei Fehlern bleibt alles lokal.</p>
+        <div class="funktionsliste">
+          <div><h4>Platzhalter statt Personendaten</h4><p>Namen aus dem Firmenverzeichnis, E-Mail-Adressen, IBAN, Telefonnummern und Anschriften werden vor der Cloud durch <code>[PERSON_1]</code> und Co. ersetzt und erst lokal zurückübersetzt.</p></div>
+          <div><h4>Eigenes Raetis-Modell</h4><p>Ein lokal laufendes, nur mit synthetischen Daten trainiertes Modell entscheidet über die Freigabe. Feste Regeln und Presidio liefern Merkmale; harte Leitplanken gelten davor.</p></div>
+          <div><h4>Prüfmodus je Firma</h4><p>„Raetis-Wächter“ (ausgewogen) oder „Wortliste“ (streng). Lockern geht nur mit bestätigtem Restrisiko durch den Owner.</p></div>
+          <div><h4>Cloud-Datenschutzstufen</h4><p>Streng, Flexibel und Erweitert je Firma und Modell, dazu Anbietersperren. Im Standard fordert Raetis Anbieter ohne Datenspeicherung und ohne Training an.</p></div>
+          <div><h4>Netzsperre ohne Cloud</h4><p>Ist keine Cloud eingerichtet, läuft Raetis unter Linux automatisch netzgesperrt, auch wenn die Konfiguration fehlt oder kaputt ist.</p></div>
+          <div><h4>Gedächtnis-Wächter</h4><p>Bevor eine Notiz ins persönliche Gedächtnis kommt, prüft sie ein eigener Wächter auf Geheimnisse und besondere Kategorien nach Art. 9 und 10 DSGVO.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/richtlinie</span></div><img src="/assets/shots/richtlinie-1600.webp" srcset="/assets/shots/richtlinie-900.webp 900w, /assets/shots/richtlinie-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Richtlinie: wirksamer Prüfmodus Raetis-Wächter mit Messwerten der Abnahme 4.0 und Auswahl zwischen Wortliste und Raetis-Wächter"></div>
+      </section>
+
+      <section class="bereich-block" id="intelligence" aria-labelledby="h-int">
+        <h2 id="h-int" class="t-2">Intelligence</h2>
+        <p class="wofuer">Das richtige Modell für jede Frage, und eine zweite Kontrolle</p>
+        <p class="lead">Leichte Fragen brauchen kein großes Modell. Intelligence schätzt die Schwierigkeit und wählt innerhalb des erlaubten Orts.</p>
+        <div class="funktionsliste">
+          <div><h4>Schwierigkeitsmodell</h4><p>Zwei bis fünf Stufen je Ort, mit Ersatzlisten, falls ein Modell nicht erreichbar ist. Ersatz bleibt immer am selben Ort.</p></div>
+          <div><h4>Betriebsprofile</h4><p>Manuell, Maximaler Datenschutz, Ausgewogen oder Leistung. Ein Profil kann eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p></div>
+          <div><h4>Routing testen</h4><p>Eine Vorschau zeigt Ort, Stufe, Modell, Ersatz und Gründe, ohne etwas in die Cloud zu schicken und ohne Budget zu verbrauchen.</p></div>
+          <div><h4>Antwortschutz</h4><p>Markiert unbelegte Zahlen, fremde Schriftzeichen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/statistik</span></div><img src="/assets/shots/statistik-1600.webp" srcset="/assets/shots/statistik-900.webp 900w, /assets/shots/statistik-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Statistik: Kennzahlen zu Routing und Datenschutz sowie zur Qualitätsprüfung"></div>
+      </section>
+
+      <section class="bereich-block" id="memory" aria-labelledby="h-mem">
+        <h2 id="h-mem" class="t-2">Memory</h2>
+        <p class="wofuer">Firmenwissen und persönliches Gedächtnis, mit Rechten</p>
+        <p class="lead">Antworten aus Ihren Handbüchern und Regelwerken, mit Quelle. Die Rechte werden geprüft, bevor überhaupt gesucht wird.</p>
+        <div class="funktionsliste">
+          <div><h4>Dokumente mit Gruppenrechten</h4><p>Markdown, Text, PDF und Word. Jede Person findet nur Dokumente ihrer Gruppen; die Gruppen kommen auf Wunsch aus Microsoft Entra.</p></div>
+          <div><h4>Suche mit Reranker</h4><p>Einbettung mit bge-m3 und ein Reranker sortieren die Treffer. Firmendokumente bleiben standardmäßig im Haus.</p></div>
+          <div><h4>Persönliches Gedächtnis</h4><p>Notizen und Projekt-Notizen nur mit ausdrücklicher Zustimmung je Person, nie für die Cloud genutzt und jederzeit einsehbar und löschbar.</p></div>
+          <div><h4>Keine Firmenregeln erfinden</h4><p>Zu Firmenthemen ohne passendes Dokument antwortet der Assistent, dass kein Dokument vorliegt, statt etwas auszudenken.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">chat.firma.example</span></div><img src="/assets/shots/open-webui-1600.webp" srcset="/assets/shots/open-webui-900.webp 900w, /assets/shots/open-webui-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Open WebUI: Antwort zur Spesenregelung aus dem Firmendokument mit dem Hinweis Lokal beantwortet, mit Firmendokumenten"></div>
+      </section>
+
+      <section class="bereich-block" id="enterprise" aria-labelledby="h-ent">
+        <h2 id="h-ent" class="t-2">Enterprise</h2>
+        <p class="wofuer">Was eine Firma für den geregelten Betrieb braucht</p>
+        <p class="lead">Mandanten, Rechte, Kosten und Nachweise. Mit Rücksicht auf Betriebsrat und Arbeitsrecht in Österreich gebaut.</p>
+        <div class="funktionsliste">
+          <div><h4>Mandanten, Rollen, Gruppen</h4><p>Owner, Admin und Benutzer, mehrere Firmen auf einer Installation, Sperren, Rate- und Tageslimits.</p></div>
+          <div><h4>Anmeldung mit Microsoft Entra</h4><p>OpenID Connect gegen einen echten Testmandanten geprüft, Gruppen steuern die Dokumentrechte. Optional ein Abgleich mit Entra.</p></div>
+          <div><h4>Arbeitsvorlagen</h4><p>20 Standardvorlagen in 7 Bereichen, eigene Vorlagen je Firma und Gruppe, Export als Kurzbefehle für Open WebUI. Bewusst keine Vorlage zur Bewerberauswahl.</p></div>
+          <div><h4>KI-Kompetenz-Nachweis</h4><p>Pflicht je Firma einschaltbar: Kurzschulung bestätigen, bevor gechattet wird. Übersicht „x von y geschult“ und CSV-Export. Ein Nachweis der Bestätigung, kein Beweis für Verständnis.</p></div>
+          <div><h4>Nutzen-Dashboard und Monatsbericht</h4><p>Aktive Personen, im Haus gebliebene Anfragen, Cloud-Kosten und eine klar als Schätzung gekennzeichnete Zeitersparnis. Keine Ranglisten, Gruppen erst ab fünf Personen.</p></div>
+          <div><h4>Protokoll, Audit, Abrechnung</h4><p>Wer, wann, welches Modell und warum, ohne Texte. Audit der Admin-Aktionen, Monatsbudget für die Cloud und Monatsabschluss mit CSV.</p></div>
+        </div>
+        <div class="fenster zeige"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/nutzen</span></div><img src="/assets/shots/nutzen-1600.webp" srcset="/assets/shots/nutzen-900.webp 900w, /assets/shots/nutzen-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Nutzen: Gesamtwerte des Monats mit aktiven Personen, im Haus gebliebenen Anfragen, Cloud-Kosten und geschätzter Zeitersparnis"></div>
+      </section>
+
+      <section class="bereich-block" id="oberflaechen" aria-labelledby="h-ob">
+        <h2 id="h-ob" class="t-2">Oberflächen</h2>
+        <p class="wofuer">Was Ihr Team im Browser sieht</p>
+        <div class="raster-2" style="margin-top:24px">
+          <div class="karte spot"><h3>Open WebUI (Standard)</h3><p>Bekannte Chat-Oberfläche, auf Deutsch voreingestellt und gehärtet: keine Selbstregistrierung, keine Werkzeuge, keine Websuche, kein Admin-Zugriff auf fremde Chats. Hochgeladene Dateien gehen nicht an externe Einbettungsdienste.</p></div>
+          <div class="karte spot"><h3>LibreChat (Alternative)</h3><p>Unter MIT-Lizenz, wenn ein eigenes Logo gewünscht ist. Angebunden wie Open WebUI über einen Integrationsschlüssel. Unter Version 4.0 noch nicht erneut geprüft.</p></div>
+        </div>
+      </section>
+
+      <section class="bereich-block" id="bilder" aria-labelledby="h-bild">
+        <h2 id="h-bild" class="t-2">Alle Bilder</h2>
+        <p class="wofuer">Zum Vergrößern anklicken. Vorführinstanz, erfundene Daten.</p>
+        <div class="galerie" style="margin-top:24px">
+          <figure><button type="button" data-gross="/assets/shots/chat-lokal-1600.webp" data-text="Firmen-Chat: Notiz mit IBAN, lokal beantwortet. Begründung: IBAN erkannt."><img src="/assets/shots/chat-lokal-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit lokal beantworteter Anfrage, die eine IBAN enthält"></button><figcaption><b>Lokal beantwortet</b>IBAN erkannt, Anfrage bleibt im Haus</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/chat-cloud-1600.webp" data-text="Firmen-Chat: allgemeine Frage, über OpenRouter beantwortet, mit Kosten."><img src="/assets/shots/chat-cloud-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit Antwort aus der Cloud"></button><figcaption><b>Cloud mit Begründung</b>Ziel, Modell, Kosten und Grund sichtbar</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/cloud-datenschutz-1600.webp" data-text="Cloud-Datenschutz: Stufe Streng mit Regeln je Modell und Anbietersperren."><img src="/assets/shots/cloud-datenschutz-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung, Cloud-Datenschutz mit Stufen Streng, Flexibel und Erweitert"></button><figcaption><b>Cloud-Datenschutz</b>Streng, Flexibel, Erweitert je Modell</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/modelle-1600.webp" data-text="Statistik: meistgenutzte Modelle und Gründe, warum Anfragen intern geblieben sind."><img src="/assets/shots/modelle-900.webp" width="900" height="563" loading="lazy" alt="Statistik mit meistgenutzten Modellen und Gründen für lokale Bearbeitung"></button><figcaption><b>Warum intern geblieben</b>Gründe gezählt, ohne Inhalte</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/vorlagen-1600.webp" data-text="Arbeitsvorlagen: 20 Standardvorlagen in 7 Bereichen, Export für Open WebUI."><img src="/assets/shots/vorlagen-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung der Arbeitsvorlagen"></button><figcaption><b>Arbeitsvorlagen</b>20 Vorlagen, eigene je Firma</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/ki-kompetenz-1600.webp" data-text="KI-Kompetenz: Status je Person, Pflicht ein- und ausschaltbar, Schulungstext mit Versionen."><img src="/assets/shots/ki-kompetenz-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung, KI-Kompetenz-Nachweis mit Status je Person"></button><figcaption><b>KI-Kompetenz</b>Nachweis nach Art. 4 KI-VO</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/audit-1600.webp" data-text="Audit: Admin-Aktionen des Mandanten, ohne Inhalte, auch abgelehnte Zugriffe."><img src="/assets/shots/audit-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung, Audit der Admin-Aktionen"></button><figcaption><b>Audit</b>Admin-Aktionen nachvollziehbar</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/betriebsprofil-1600.webp" data-text="Betriebsprofil: Profilwahl und Routing-Vorschau ohne Cloudversand."><img src="/assets/shots/betriebsprofil-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung, Betriebsprofil mit Routing-Vorschau"></button><figcaption><b>Betriebsprofil</b>mit Routing-Vorschau</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/nutzen-1600.webp" data-text="Nutzen-Dashboard: nur Gesamtwerte, keine Auswertung einzelner Personen."><img src="/assets/shots/nutzen-900.webp" width="900" height="563" loading="lazy" alt="Nutzen-Dashboard mit Gesamtwerten"></button><figcaption><b>Nutzen-Dashboard</b>für das Gespräch mit der Geschäftsführung</figcaption></figure>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt eng">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2 class="t-1">Lieber live sehen?</h2><p class="lead" style="margin-top:18px">In 15 Minuten zeigen wir den Firmen-Chat, die Verwaltung und Open WebUI, mit erfundenen Daten oder mit Fragen aus Ihrem Alltag.</p></div>
+      <div class="held-aktionen"><a class="knopf" href="/pilot.html" data-magnet>Vorführung anfragen <span class="pfeil" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>

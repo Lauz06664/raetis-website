@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versionen – Raetis</title>
+<meta name="description" content="Was sich in Raetis geändert hat: Version 4.0.1 vom 19.12.2026, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+
+<link rel="canonical" href="https://raetis.at/changelog.html">
+<meta property="og:title" content="Versionen – Raetis">
+<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.0.1 vom 19.12.2026, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/changelog.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/">Doku</a><a href="/changelog.html" aria-current="page">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<header class="seitenkopf">
+  <div class="gitter" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="t-1">Versionen.</h1>
+    <p class="lead">Die wichtigsten Änderungen, für Kunden formuliert. Neueste Version oben. Jedes Update, das die Datenbank ändert, migriert beim Start; vorher wird gesichert.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap versionen">
+    <article class="version neu"><div class="v">4.0.1<small>19.12.2026</small></div><div>
+      <h3>Fehlerbehebungen nach 4.0</h3>
+      <ul>
+        <li><strong>Open WebUI ohne externe Einbettung:</strong> Die Dienstvorlage konnte hochgeladene Chat-Dateien ohne Netzsperre an einen externen Einbettungsdienst schicken. Neu gehen Dateien nur noch als Teil der Anfrage an Raetis und werden dort geprüft; externe Standardadressen sind gesperrt. Bestehende Installationen ziehen die Vorlage nach, die Übergabeprüfung meldet alte Einstellungen.</li>
+        <li><strong>Cloud-Modelle mit Denkmodus:</strong> größere Ausgabegrenzen, damit lange Denkschritte nicht mehr abbrechen.</li>
+        <li><strong>Kosten von Fehlversuchen</strong> stehen jetzt mit den echten Werten des Anbieters im Protokoll statt mit 0 EUR.</li>
+        <li><strong>Stufe „Streng“:</strong> Modelle ohne Endpunkt ohne Datenspeicherung werden nicht mehr angeboten.</li>
+        <li>Verwaltung zeigt in der Richtlinie den Stand von 4.0 mit den Abnahme-Werten; die Begründung der Modellwahl ist klarer.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.0.0<small>18.12.2026</small></div><div>
+      <h3>Eigenes Raetis-Modell, Optimizer, Netzsperre ohne Cloud</h3>
+      <ul>
+        <li><strong>Eigenes Raetis-Modell</strong> entscheidet über Freigabe, Schwierigkeit und Gedächtnis. Lokal, nur mit synthetischen Daten trainiert. Blinde Abnahme: 0 von 255 internen Testanfragen nach außen.</li>
+        <li><strong>Sechs Bereiche:</strong> Core, Optimizer, Privacy, Intelligence, Memory und Enterprise mit festen Grenzen, automatisch geprüft. Weiterhin ein Programm in einem Prozess.</li>
+        <li><strong>Betriebsarten</strong> hybrid, nur lokal und nur extern.</li>
+        <li><strong>Optimizer</strong> mit Hardwareerkennung, Messungen und geprüften Hilfsmodellen für Suche, Reranking und Texterkennung.</li>
+        <li><strong>Automatische Netzsperre</strong> unter Linux, wenn keine Cloud eingerichtet ist.</li>
+        <li><strong>Persönliches Gedächtnis</strong> und Projekt-Notizen mit Zustimmung je Person, immer lokal, mit Gedächtnis-Wächter.</li>
+        <li><strong>Bilder</strong> mit lokaler Texterkennung und irreversibler Schwärzung.</li>
+        <li><strong>Automatischer Denkmodus</strong> je nach Schwierigkeit.</li>
+        <li>Ältere Hilfsmodelle entfernt; weniger bewegliche Teile.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">3.11<small>13.12.2026</small></div><div>
+      <h3>Abrechnung, Betriebsstatus, Übergabe</h3>
+      <ul><li>Monatsabschluss mit CSV, getrennt nach tatsächlicher Nutzung und Mindestberechnung.</li><li>Betriebsstatus mit Speicher, Modellen und Wartungswarnungen.</li><li>Übergabeprüfung der aktiven Konfiguration vor dem Einsatz beim Kunden.</li><li>Einrichtung und Modellvergleich verbessert.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.10<small>13.12.2026</small></div><div>
+      <h3>Datenschutzprüfung je Firma, Produktname Raetis</h3>
+      <ul><li>Der Owner wählt den Prüfmodus je Firma; Lockern nur mit bestätigtem Restrisiko, jede Änderung im Audit.</li><li>Produktname Raetis, Vorlagen ohne Testadressen, Aufbewahrung des Schulungsnachweises.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.9<small>13.12.2026</small></div><div>
+      <h3>Nutzen-Dashboard und Monatsbericht</h3>
+      <ul><li>Gesamtwerte für die Geschäftsführung, PDF-Monatsbericht, keine Auswertung einzelner Personen.</li><li>Formatierte Antworten im Firmen-Chat, deutsche Startvorschläge in Open WebUI.</li><li>Budget zählt abgelehnte Cloud-Aufrufe nicht mehr.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.8<small>13.12.2026</small></div><div>
+      <h3>Arbeitsvorlagen</h3>
+      <ul><li>20 Standardvorlagen in 7 Bereichen, eigene Vorlagen je Firma und Gruppe, Export als Kurzbefehle für Open WebUI.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.7<small>13.12.2026</small></div><div>
+      <h3>KI-Kompetenz-Nachweis</h3>
+      <ul><li>Pflicht je Firma einschaltbar, Kurzschulung mit Versionen, Übersicht und CSV-Export, Hinweis mit Link auch in Open WebUI.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.6<small>12.12.2026</small></div><div>
+      <h3>Cloud-Datenschutz je Firma</h3>
+      <ul><li>Stufen Streng, Flexibel und Erweitert je Firma und Modell, Anbietersperren, Chat-Cloud nur über OpenRouter.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.3 bis 3.5<small>12.12.2026</small></div><div>
+      <h3>Modellwahl und Einrichtung</h3>
+      <ul><li>Dynamische lokale Modellwahl und Aufnahme lokaler Modelle.</li><li>Betriebsprofile mit Routing-Vorschau, Management-Statistik.</li><li>Einrichtungsassistent mit Hardwareerkennung und Modellmessung.</li></ul>
+    </div></article>
+    <article class="version"><div class="v">3.0 bis 3.2<small>9. bis 12.12.2026</small></div><div>
+      <h3>Pseudonymisierung, Entra, Linux</h3>
+      <ul><li>Platzhalter statt Personendaten, Schutzstufen je Gruppe, einfache Modellwahl.</li><li>Zwei bis fünf Stufen, Ersatzmodelle, Denkmodus.</li><li>Betrieb unter Linux, Anmeldung mit Microsoft Entra, optionaler Entra-Abgleich, gebundene Cloud-Freigaben.</li></ul>
+    </div></article>
+  </div>
+</section>
+
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

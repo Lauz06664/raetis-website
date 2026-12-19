@@ -1,0 +1,44 @@
+<!--
+titel: Verwaltung und Berichte
+beschreibung: Die Verwaltung von Raetis: Rollen, Benutzer und Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll, Audit und Abrechnung.
+pfad: doku/verwaltung.html
+art: doku
+-->
+<h1 class="t-1">Verwaltung und Berichte</h1>
+<p class="lead">Die Verwaltung ist Teil der KI-Schicht und läuft im Browser. Was jemand sieht und ändern darf, hängt von der Rolle ab.</p>
+<div class="inhalt">
+  <h2>Rollen</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Rolle</th><th>Darf</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Owner</strong></td><td>alles für die eigene Firma, insbesondere Datenschutz: Prüfmodus, Cloud, Cloud-Datenschutzstufe, Betriebsprofil, KI-Kompetenz-Pflicht, Integrationsschlüssel</td></tr>
+      <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll</td></tr>
+      <tr><td><strong>Benutzer</strong></td><td>chatten, eigenes Protokoll ohne Texte, Gedächtnis, Passwort</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Bereiche der Verwaltung</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Gruppe</th><th>Seiten</th></tr></thead>
+    <tbody>
+      <tr><td>Übersicht</td><td>Übersicht, Statistik, Nutzen, Abrechnung</td></tr>
+      <tr><td>Zugang</td><td>Benutzer, Gruppen, API-Schlüssel, Personen (Auskunft und Löschung)</td></tr>
+      <tr><td>Wissen</td><td>Dokumente, Schutzstufen, Dokumentsuche, Arbeitsvorlagen</td></tr>
+      <tr><td>Betrieb</td><td>Systemhaus-Dashboard, Modell-Pool, Rechner und Knoten, Modellwahl, Protokoll, Kosten, Audit</td></tr>
+      <tr><td>Regeln</td><td>Richtlinie (Datenschutzprüfung, Cloud, Wortliste, Sperrliste, Firmenverzeichnis), KI-Kompetenz</td></tr>
+      <tr><td>Weitere</td><td>Cloud-Datenschutz, KI einrichten, Optimizer, Betriebsprofil</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Nutzen-Dashboard und Monatsbericht</h2>
+  <p>„Auf einen Blick“ für die Geschäftsführung: aktive Personen, Anfragen, im Haus gebliebene Anfragen, ersetzte Personendaten, lokal und Cloud, Cloud-Kosten, Budget, Schulungsstand und eine geschätzte Zeitersparnis. Der Monatsbericht steht als PDF und Druckansicht bereit; der Abruf wird im Audit vermerkt.</p>
+  <p>Keine Auswertung einzelner Personen, keine Ranglisten, Gruppen erst ab fünf aktiven Personen. Die Zeitersparnis ist eine Schätzung (erfolgreiche Anfragen mal Minuten je Anfrage, Standard 3,0), kein Messwert.</p>
+  <h2>Arbeitsvorlagen</h2>
+  <p>20 Standardvorlagen in 7 Bereichen: Allgemein und Büro, Vertrieb, Einkauf, Buchhaltung, Personal, Technik und IT, Geschäftsführung. Standardvorlagen lassen sich ein- und ausschalten oder auf Gruppen beschränken; eigene Vorlagen legt die Firma selbst an. Jede Anfrage aus einer Vorlage läuft ganz normal durch die Datenschutzprüfung.</p>
+  <h2>KI-Kompetenz</h2>
+  <p>Pflicht je Firma ein- und ausschaltbar. Der Schulungstext ist anpassbar und versioniert; eine neue Version verlangt eine erneute Bestätigung. Die Übersicht zeigt den Status je Person, ein CSV-Export dient den Unterlagen.</p>
+  <h2>Protokoll und Audit</h2>
+  <p>Das Anfrage-Protokoll hält wer, wann, Zugang, Ziel, Modell, Grund, Kosten, Dauer und Status fest, ohne Texte; Standard-Aufbewahrung 90 Tage. Das Audit protokolliert Admin-Aktionen wie Modellfreigaben, Exporte und abgelehnte Zugriffe.</p>
+  <h2>Abrechnung und Budget</h2>
+  <p>Der Monatsabschluss trennt tatsächliche Nutzung und Mindestberechnung und liefert eine CSV. Aktiv ist, wer im Kalendermonat mindestens eine erfolgreiche Anfrage stellt; Dienstkonten zählen nicht. Ein Monatsbudget begrenzt die Cloud-Kosten je Firma.</p>
+  <h2>Betroffenenrechte</h2>
+  <p>Auskunft und Löschung je Person sind in der Verwaltung unter Personen und als Befehl verfügbar (<code>benutzer-export</code>, <code>benutzer-loeschen</code>).</p>
+</div>

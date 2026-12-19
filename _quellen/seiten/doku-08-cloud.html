@@ -1,0 +1,29 @@
+<!--
+titel: Cloud-Datenschutz
+beschreibung: Cloud in Raetis: nur über OpenRouter, Stufen Streng, Flexibel und Erweitert, Anbietersperren, gebundene Freigaben, Monatsbudget und Restrisiken.
+pfad: doku/cloud.html
+art: doku
+-->
+<h1 class="t-1">Cloud-Datenschutz</h1>
+<p class="lead">Die Cloud ist ab Werk aus. Wenn sie eingeschaltet ist, nutzt der Chat ausschließlich OpenRouter und fordert bei jeder Anfrage die eingestellte Datenschutzstufe an.</p>
+<div class="inhalt">
+  <h2>Einschalten</h2>
+  <p>Die Cloud braucht zwei Schalter in der Konfiguration, einen hinterlegten Schlüssel und die ausdrückliche Bestätigung des Owners in der Richtlinie. Zusätzlich muss jedes Cloud-Modell im Modell-Pool freigegeben sein. Eine Freigabe gilt nur für das genaue Ziel: Ändern sich Anbieter, Modell, Host, Pfad oder Protokoll, verfällt sie.</p>
+  <h2>Stufen</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Stufe</th><th>Anforderung an OpenRouter</th><th>Geltung</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Streng</strong> (Standard)</td><td>ohne Datenspeicherung (ZDR), ohne Training</td><td>alle Modelle; Modelle ohne ZDR-Endpunkt werden nicht angeboten</td></tr>
+      <tr><td><strong>Flexibel</strong></td><td>ohne Training, Speicherung möglich</td><td>nur einzeln bestätigte Modelle</td></tr>
+      <tr><td><strong>Erweitert</strong></td><td>Speicherung und Training möglich</td><td>nur einzeln angekreuzte Fragen im Firmen-Chat; nie bei Verlauf, Dokumenten, ersetzten Daten, über API oder Open WebUI</td></tr>
+    </tbody>
+  </table></div>
+  <p>Nach einem Fehler lockert Raetis nie automatisch. Ohne passenden Endpunkt antwortet ein anderes freigegebenes Modell oder die Anfrage bleibt lokal.</p>
+  <h2>Anbieter sperren</h2>
+  <p>Die Sperrliste nimmt genaue OpenRouter-Anbieterkennungen auf. Raetis übermittelt sie bei jeder Anfrage und blockiert zusätzlich passende Hostnamen und Modellpräfixe. Konzernzugehörigkeit oder Aliasnamen werden nicht automatisch ermittelt.</p>
+  <h2>Kosten</h2>
+  <p>Ein Monatsbudget je Firma begrenzt die Cloud-Kosten. Jede Anfrage reserviert vorab, nach der Antwort wird auf die echten Kosten korrigiert. Kosten von Fehlversuchen stehen mit den Werten des Anbieters im Protokoll. Bei ausgeschöpftem Budget bleibt alles lokal.</p>
+  <h2>Katalog prüfen</h2>
+  <p>Auf Klick des Owners ruft Raetis die öffentliche Modellliste von OpenRouter ab, ohne Chatdaten. Eine Listung belegt weder die Verfügbarkeit mit ZDR noch Löschfristen.</p>
+  <div class="kasten c"><p><b>Restrisiko:</b> Die Stufen sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht. Anbieter können Eingaben für eine Missbrauchsprüfung kurz verarbeiten. Ob ein Modell einen ZDR-Endpunkt hat, pflegt der Betreiber im Katalog von Hand.</p></div>
+</div>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bekannte Grenzen – Raetis</title>
+<meta name="description" content="Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.">
+
+<link rel="canonical" href="https://raetis.at/doku/grenzen.html">
+<meta property="og:title" content="Bekannte Grenzen – Raetis">
+<meta property="og:description" content="Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raetis.at/doku/grenzen.html">
+<meta property="og:image" content="https://raetis.at/assets/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="theme-color" content="#0e1a1d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
+      <a href="/">Produkt</a><a href="/funktionen.html">Funktionen</a><a href="/sicherheit.html">Sicherheit</a><a href="/systemhaeuser.html">Für Systemhäuser</a><a href="/doku/" aria-current="page">Doku</a><a href="/changelog.html">Versionen</a><a href="/faq.html">FAQ</a>
+      <a class="knopf klein-k nur-mobil" href="/pilot.html">Pilot anfragen</a>
+    </nav>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet>Pilot anfragen</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap doku">
+  <nav class="doku-nav" aria-label="Dokumentation"><h4>Einstieg</h4><a href="/doku/">Überblick</a><a href="/doku/ablauf.html">Ablauf einer Anfrage</a><a href="/doku/architektur.html">Architektur: sechs Bereiche</a><h4>Betrieb</h4><a href="/doku/betriebsarten.html">Betriebsarten und Profile</a><a href="/doku/installation.html">Installation und Betrieb</a><a href="/doku/hardware.html">Hardware und Modelle</a><h4>Datenschutz</h4><a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a><a href="/doku/cloud.html">Cloud-Datenschutz</a><a href="/doku/grenzen.html" aria-current="page">Bekannte Grenzen</a><h4>Anbindung</h4><a href="/doku/oberflaechen.html">Open WebUI und LibreChat</a><a href="/doku/sso.html">Anmeldung mit Microsoft Entra</a><h4>Verwaltung</h4><a href="/doku/verwaltung.html">Verwaltung und Berichte</a></nav>
+  <article class="doku-artikel">
+    <div class="doku-mobil"><label class="sr" for="doku-wahl">Seite der Dokumentation wählen</label><select id="doku-wahl"><option value="/doku/">Einstieg: Überblick</option><option value="/doku/ablauf.html">Einstieg: Ablauf einer Anfrage</option><option value="/doku/architektur.html">Einstieg: Architektur: sechs Bereiche</option><option value="/doku/betriebsarten.html">Betrieb: Betriebsarten und Profile</option><option value="/doku/installation.html">Betrieb: Installation und Betrieb</option><option value="/doku/hardware.html">Betrieb: Hardware und Modelle</option><option value="/doku/datenschutzpruefung.html">Datenschutz: Datenschutzprüfung</option><option value="/doku/cloud.html">Datenschutz: Cloud-Datenschutz</option><option value="/doku/grenzen.html" selected>Datenschutz: Bekannte Grenzen</option><option value="/doku/oberflaechen.html">Anbindung: Open WebUI und LibreChat</option><option value="/doku/sso.html">Anbindung: Anmeldung mit Microsoft Entra</option><option value="/doku/verwaltung.html">Verwaltung: Verwaltung und Berichte</option></select></div>
+    <p class="brot"><a href="/doku/">Dokumentation</a> / Datenschutz</p>
+    <h1 class="t-1">Bekannte Grenzen</h1>
+<p class="lead">Diese Liste ist ehrlich gemeint. Was hier steht, funktioniert nicht, nur eingeschränkt oder ist noch nicht geprüft.</p>
+<div class="inhalt">
+  <h2 id="datenschutzpruefung">Datenschutzprüfung</h2>
+  <ul>
+    <li>Die Prüfung ist statistisch und keine Garantie. Seltene Namen, Kürzel und Umschreibungen kann sie übersehen; was nicht erkannt wird, wird nicht ersetzt.</li>
+    <li>Alle Messwerte stammen aus erfundenen oder KI-geschriebenen Testsätzen. Echte Anfragen können schlechter ausfallen.</li>
+    <li>Fehlalarme: In der Abnahme 4.0 blieben 92 von 255 harmlosen Anfragen lokal. Lange Texte bleiben vorerst immer lokal, auch harmlose.</li>
+    <li>Mails an namentlich genannte Personen stuft das Raetis-Modell meist als intern ein; sie bleiben lokal.</li>
+    <li>Der Gedächtnis-Wächter lehnte 57 von 242 nützlichen Notizen ab.</li>
+  </ul>
+  <h2 id="antworten">Antworten</h2>
+  <ul>
+    <li>KI-Antworten können falsch sein. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>Lokale Modelle sind schwächer als große Cloud-Modelle und lassen manchmal Teile einer Aufgabe aus.</li>
+    <li>Das Protokoll enthält keine Texte. Fehlentscheidungen lassen sich deshalb nicht anhand des Inhalts nachvollziehen.</li>
+  </ul>
+  <h2 id="betrieb">Betrieb</h2>
+  <ul>
+    <li>Kein Dauerbetrieb über Wochen geprüft, keine GPU-Kundenhardware, kein Betrieb mit mehreren Modellrechnern.</li>
+    <li>Die automatische Netzsperre gibt es unter Linux mit systemd. Das Profil „Maximaler Datenschutz“ ist keine Netzsperre.</li>
+    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung.</li>
+    <li>Es gibt noch keinen Referenzkunden.</li>
+  </ul>
+  <h2 id="anbindung">Anbindung</h2>
+  <ul>
+    <li>Entra-Gruppen werden bei der Anmeldung an der KI-Schicht übernommen. Über Open WebUI zählen die Gruppen, die in der KI-Schicht beim Konto stehen; ein Entzug in Entra wirkt erst bei der nächsten Anmeldung. Bei Austritt oder Rollenwechsel das Konto in Raetis deaktivieren.</li>
+    <li>Entra mit MFA und bedingtem Zugriff ist auf Entra-Seite nicht geprüft, ebenso Gäste aus fremden Organisationen.</li>
+    <li>Große Dateien in Open WebUI überschreiten die Grenze von 20 000 Zeichen je Nachricht. Wissensdatenbanken in Open WebUI arbeiten ohne Einbettung nur mit vollem Text; die Dokumentsuche mit Rechten bleibt in Raetis.</li>
+    <li>LibreChat ist unter Version 4.0 nicht erneut geprüft.</li>
+  </ul>
+  <h2 id="nachweise-und-berichte">Nachweise und Berichte</h2>
+  <ul>
+    <li>Die Zeitersparnis im Monatsbericht ist eine Schätzung (Standard 3 Minuten je Anfrage), kein Messwert.</li>
+    <li>Der KI-Kompetenz-Nachweis belegt nur die Bestätigung, nicht das Verständnis; ob er für Art. 4 KI-VO genügt, ist nicht geprüft.</li>
+    <li>Bei sehr kleinen Firmen lassen auch Gesamtwerte Rückschlüsse auf Einzelne zu.</li>
+    <li>Die Compliance-Vorlagen sind nicht anwaltlich geprüft und keine Rechtsberatung.</li>
+  </ul>
+</div>
+
+    <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/cloud.html"><small>Zurück</small>Cloud-Datenschutz</a><a class="n" href="/doku/oberflaechen.html"><small>Weiter</small>Open WebUI und LibreChat</a></nav>
+  </article>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><h4>Auf dieser Seite</h4><a href="#datenschutzpruefung">Datenschutzprüfung</a><a href="#antworten">Antworten</a><a href="#betrieb">Betrieb</a><a href="#anbindung">Anbindung</a><a href="#nachweise-und-berichte">Nachweise und Berichte</a></aside>
+</div>
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="marke" href="/" aria-label="Raetis – Startseite"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/><path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>Raetis</a>
+        <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
+      </div>
+      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:laurenz.aitzetmueller@gmail.com">E-Mail schreiben</a></li></ul></div>
+    </div>
+    <div class="fuss-unten">
+      <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
+      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+    </div>
+  </div>
+</footer>
+<dialog class="lupe" aria-label="Bild vergrößert"><button class="zu" type="button" aria-label="Schließen">×</button><img alt=""><p></p></dialog>
+</body>
+</html>

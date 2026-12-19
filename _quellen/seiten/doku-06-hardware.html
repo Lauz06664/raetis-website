@@ -1,0 +1,37 @@
+<!--
+titel: Hardware und Modelle
+beschreibung: Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.
+pfad: doku/hardware.html
+art: doku
+-->
+<h1 class="t-1">Hardware und Modelle</h1>
+<p class="lead">Die KI-Schicht selbst ist genügsam. Die lokalen Modelle bestimmen die Hardware.</p>
+<div class="inhalt">
+  <h2>Die KI-Schicht</h2>
+  <p>Unser Linux-Testserver lief mit 4 Kernen und wenigen GB Arbeitsspeicher für die Schicht und Open WebUI; die Modelle lagen auf einem anderen Rechner. Engpass im Betrieb sind die Modellrechner, nicht die Schicht.</p>
+  <h2>Lokale Modelle</h2>
+  <p>Raetis spricht mit jedem Modellserver, der eine OpenAI-kompatible Schnittstelle bietet. Der Modellkatalog enthält nur Modelle mit geprüfter Lizenz, zum Beispiel:</p>
+  <ul>
+    <li><strong>Antworten:</strong> Gemma 4 (E4B, 12B, 26B-A4B), Qwen, Mistral Small. In der Vorführung laufen Gemma 4 E4B und 12B auf einem Mac mini.</li>
+    <li><strong>Einbettung und Suche:</strong> bge-m3 mit einem Reranker.</li>
+    <li><strong>Prüfung:</strong> das eigene Raetis-Modell und Presidio, beide lokal.</li>
+  </ul>
+  <p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus dem Katalog auf dem Gerät und schlägt eine Belegung vor. Mehrere Rechner werden als Knoten mit Priorität und Kapazität eingetragen.</p>
+  <h2>Hardware-Pakete</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Paket</th><th>Planwert aktive Personen</th><th>Gerät</th></tr></thead>
+    <tbody>
+      <tr><td>S</td><td>bis 10</td><td>Mac mini, 32 GB</td></tr>
+      <tr><td>M</td><td>11 bis 30</td><td>Mac mini mit Pro-Chip, 64 GB</td></tr>
+      <tr><td>L</td><td>31 bis 80</td><td>Mac Studio mit Max-Chip, 128 GB</td></tr>
+      <tr><td>XL</td><td>81 bis 250</td><td>2 Mac Studio, Linux-Gateway, Switch, USV</td></tr>
+    </tbody>
+  </table></div>
+  <p>Apple Silicon ist die Grundlage, weil wir nur dort echte Messungen haben. Server mit GPU sind möglich, aber noch nicht mit Kundenhardware geprüft. Preise und Konfiguration rechnen wir im Pilot mit den Konditionen des Systemhauses.</p>
+  <h2>Gemessen</h2>
+  <ul>
+    <li>Sechs gleichzeitige Nutzer mit je fünf gemischten Anfragen auf einem Mac mini mit 32 GB: alle 30 erfolgreich, Median 2,5 s, p90 18 s.</li>
+    <li>Lasttest der Schicht mit 5, 10, 25 und 50 synthetischen Konten und simulierten Modellen (misst die Schicht, nicht die Modellkapazität).</li>
+  </ul>
+  <div class="kasten"><p><b>Ehrlich:</b> Alle Nutzerzahlen für S bis XL sind Schätzungen. Mehrere Modellrechner sind nicht erprobt. Auf macOS ist der für Modelle nutzbare Speicheranteil begrenzt; vor jeder Auslieferung messen.</p></div>
+</div>

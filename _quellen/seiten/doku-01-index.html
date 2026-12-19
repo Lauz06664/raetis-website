@@ -1,0 +1,34 @@
+<!--
+titel: Dokumentation
+beschreibung: Dokumentation zu Raetis: Überblick, Ablauf einer Anfrage, Architektur, Betriebsarten, Installation, Datenschutzprüfung, Cloud, Open WebUI, Entra und Verwaltung.
+pfad: doku/index.html
+art: doku
+-->
+<h1 class="t-1">Dokumentation</h1>
+<p class="lead">Raetis ist eine private KI-Schicht zwischen Mitarbeitenden und KI-Modellen. Diese öffentliche Doku erklärt, wie sie arbeitet und wie sie betrieben wird. Die vollständigen Betriebs- und Admin-Handbücher erhalten Pilotpartner mit der Software.</p>
+<div class="inhalt">
+  <div class="doku-start">
+    <a class="spot" href="/doku/ablauf.html"><b>Ablauf einer Anfrage</b><span>Die sieben Schritte von der Anmeldung bis zum Protokoll.</span></a>
+    <a class="spot" href="/doku/architektur.html"><b>Architektur</b><span>Sechs Bereiche in einem Programm, mit festen Grenzen.</span></a>
+    <a class="spot" href="/doku/installation.html"><b>Installation und Betrieb</b><span>Voraussetzungen, Einrichtung, Update, Backup.</span></a>
+    <a class="spot" href="/doku/datenschutzpruefung.html"><b>Datenschutzprüfung</b><span>Prüfmodi, Leitplanken und Messwerte.</span></a>
+    <a class="spot" href="/doku/oberflaechen.html"><b>Open WebUI und LibreChat</b><span>Anbindung über die API, Identität je Person, Härtung.</span></a>
+    <a class="spot" href="/doku/grenzen.html"><b>Bekannte Grenzen</b><span>Was nicht oder nur eingeschränkt funktioniert.</span></a>
+  </div>
+  <h2>Was Raetis ist</h2>
+  <p>Ein Dienst im Unternehmen, der für jede Anfrage entscheidet, ob sie im Haus bleibt (lokales Modell) oder an einen externen Anbieter darf. Er ersetzt Personendaten vorher durch Platzhalter, gibt Firmendokumente nur nach Gruppenrechten frei und protokolliert ohne Frage- und Antworttexte.</p>
+  <p>Raetis ist ein Programm in einem Prozess, geschrieben in Python. Dazu kommen lokale Modellserver mit OpenAI-kompatibler Schnittstelle (zum Beispiel llama.cpp oder Ollama), ein lokaler Dienst für die PII-Erkennung (Presidio) und auf Wunsch ein Dienst für geprüfte Hilfsmodelle. Als Oberfläche dienen der eingebaute Firmen-Chat oder Open WebUI.</p>
+  <h2>Bestandteile</h2>
+  <div class="tabelle"><table>
+    <thead><tr><th>Teil</th><th>Aufgabe</th><th>Läuft</th></tr></thead>
+    <tbody>
+      <tr><td>KI-Schicht</td><td>Firmen-Chat, Verwaltung, API, Prüfung, Modellwahl, Protokoll</td><td>beim Kunden, nur über Reverse Proxy mit TLS erreichbar</td></tr>
+      <tr><td>Lokale Modelle</td><td>Antworten, Einbettung, Reranking</td><td>auf einem oder mehreren Rechnern im Haus</td></tr>
+      <tr><td>Presidio-Dienst</td><td>Erkennung von Personendaten</td><td>lokal, nur Loopback</td></tr>
+      <tr><td>Oberfläche</td><td>Open WebUI (Standard) oder LibreChat</td><td>beim Kunden</td></tr>
+      <tr><td>Cloud (optional)</td><td>Allgemeine Fragen mit Platzhaltern</td><td>über OpenRouter, ab Werk aus</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Stand</h2>
+  <p>Diese Doku beschreibt Raetis {{VERSION}} vom 19.12.2026. Raetis ist in der Pilotphase und erst nach der Abnahme-Checkliste beim Kunden für echte Firmendaten freigegeben. Die Grenzen stehen offen in <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p>
+</div>

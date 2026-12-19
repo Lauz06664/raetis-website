@@ -1,0 +1,106 @@
+<!--
+titel: Für Systemhäuser
+beschreibung: Raetis für IT-Systemhäuser und MSPs in Österreich: private KI beim Kunden betreiben, mandantenfähig, mit Hardware-Paketen, Compliance-Vorlagen und Pilot.
+pfad: systemhaeuser.html
+nav: systemhaeuser
+art: seite
+-->
+<header class="seitenkopf">
+  <div class="gitter" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="t-1">Private KI für Ihre Kunden, betrieben von Ihnen.</h1>
+    <p class="lead">Ihre Kunden haben längst KI im Haus, nur nicht von Ihnen. Raetis gibt Ihnen ein Produkt, das Sie beim Kunden einrichten, betreiben und betreuen, statt einen Eigenbau aus fünf Open-Source-Teilen zu pflegen.</p>
+    <p style="margin-top:28px" class="held-aktionen"><a class="knopf" href="/pilot.html" data-magnet>Pilotpartner werden <span class="pfeil" aria-hidden="true">→</span></a><a class="knopf zweit" href="/doku/installation.html">Installation ansehen</a></p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap raster-2">
+    <div class="inhalt">
+      <h2>Das Problem beim Kunden</h2>
+      <p>Mitarbeitende kopieren Angebote, Kundenlisten und Gehaltstabellen in öffentliche Chat-Dienste, weil es schnell geht. Ein Verbot wird umgangen, und die Geschäftsführung hat danach weder Überblick noch Alternative. Gleichzeitig wollen Firmen mit 5 bis 250 Mitarbeitenden keinen Bausatz betreuen.</p>
+      <h2>Was Sie anbieten</h2>
+      <p>Einen Firmen-Chat mit Datenschutz-Schicht, der je Anfrage entscheidet: lokal oder Cloud. Mandantenfähig, mit Anmeldung über Microsoft Entra, Protokoll ohne Texte, Kostenübersicht und Monatsbericht für die Geschäftsführung.</p>
+    </div>
+    <div>
+      <ul class="liste">
+        <li><b>Wiederkehrender Umsatz.</b> Grundgebühr und Betreuung je Kunde, dazu Einrichtung, Hardware-Verkauf oder -Miete und Zusatzstunden. Konditionen besprechen wir im Pilot.</li>
+        <li><b>Betrieb in Ihrer Hand.</b> Sie hosten oder administrieren; der Hersteller hat nur über Sie Zugriff.</li>
+        <li><b>Ein Produkt statt Bausatz.</b> Verwaltung, Mandanten, Benutzer, Gruppen, Statistik, Backup und Handbücher aus einer Hand.</li>
+        <li><b>Fertige Unterlagen.</b> Betriebs- und Admin-Handbuch, Abnahme-Checkliste, Demo-Anleitung und 11 Compliance-Vorlagen.</li>
+        <li><b>Verlängerungsgespräch mit Zahlen.</b> Der Monatsbericht zeigt Nutzung, im Haus gebliebene Anfragen und Kosten, ohne einzelne Personen auszuwerten.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt eng linie">
+  <div class="wrap">
+    <div class="kopfzeile"><h2 class="t-2">Betriebsmodelle</h2><p class="lead">Wer die Installation betreibt, bestimmt die Rollen im Datenschutz.</p></div>
+    <div class="karten">
+      <article class="karte spot"><h3>A: Kunde betreibt</h3><p>Die Installation steht beim Kunden, sein IT-Team betreibt sie. Der Hersteller liefert nur Software und Updates und hat keinen Zugriff auf Server, Protokoll oder Backups.</p></article>
+      <article class="karte spot"><h3>B: Systemhaus betreibt</h3><p>Sie hosten oder administrieren die Installation für den Kunden und sind sein Auftragsverarbeiter. Der Hersteller hat nur über Sie Zugriff. Das ist der Normalfall.</p></article>
+      <article class="karte spot"><h3>C: Gehostet</h3><p>Betrieb durch den Hersteller in einem Rechenzentrum in der EU. In Vorbereitung und derzeit nicht im Angebot; rechtliche Prüfung und Sicherheitskonzept sind offen.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt eng linie">
+  <div class="wrap">
+    <div class="kopfzeile"><h2 class="t-2">Hardware-Pakete</h2><p class="lead">Richtgrößen auf Apple Silicon, weil wir nur dort echte Messungen haben. Preise und Konfiguration rechnen wir mit Ihren Einkaufskonditionen im Pilot.</p></div>
+    <div class="inhalt" style="max-width:none">
+      <div class="tabelle"><table>
+        <thead><tr><th>Paket</th><th>Planwert aktive Personen</th><th>Gerät</th><th>Lokale Modelle (Beispiel)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S</strong></td><td>bis 10</td><td>Mac mini, 32 GB</td><td>eine Leistungsstufe (Gemma 4 26B-A4B), Einbettung bge-m3</td></tr>
+          <tr><td><strong>M</strong></td><td>11 bis 30</td><td>Mac mini mit Pro-Chip, 64 GB</td><td>drei Leistungsstufen, zwei Modelle parallel geladen</td></tr>
+          <tr><td><strong>L</strong></td><td>31 bis 80</td><td>Mac Studio mit Max-Chip, 128 GB</td><td>drei Leistungsstufen mit mehr Platz für parallele Anfragen</td></tr>
+          <tr><td><strong>XL</strong></td><td>81 bis 250</td><td>2 Mac Studio, Linux-Gateway, Switch, USV</td><td>bis zu fünf Leistungsstufen auf zwei Rechnern (Mehrrechnerbetrieb noch nicht erprobt)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kasten"><p><b>Ehrlich dazu:</b> Gemessen ist bisher ein Mac mini mit 32 GB (sechs gleichzeitige Nutzer mit je fünf Anfragen: alle erfolgreich, Median 2,5 s, p90 18 s). Die Nutzerzahlen für S bis XL sind Schätzungen. GPU-Server und andere Hardware sind nicht getestet, aber grundsätzlich möglich, wenn ein Modellserver mit OpenAI-kompatibler Schnittstelle läuft. Die KI-Schicht selbst ist genügsam; die Modelle bestimmen die Hardware.</p></div>
+      <p><a href="/doku/hardware.html">Mehr zu Hardware und Modellen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt eng linie">
+  <div class="wrap ablauf" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div>
+      <h2 class="t-2">Der Pilot in 12 Wochen</h2>
+      <p class="lead" style="margin-top:16px">Mit einem Ihrer Kunden und einer kleinen Gruppe von 10 bis 20 Personen. Die Ziele legen wir gemeinsam vor dem Start fest; es sind Ziele, keine Zusagen.</p>
+      <p style="margin-top:24px"><a class="knopf" href="/pilot.html" data-magnet>Pilot anfragen <span class="pfeil" aria-hidden="true">→</span></a></p>
+    </div>
+    <ol class="schritte">
+      <li class="schritt aktiv"><h3>Woche 1 bis 2: Start</h3><p>Kick-off, Betriebsmodell, Hardware und Cloud an oder aus festlegen. Installation, Entra-Anbindung, Test mit Testkonten.</p></li>
+      <li class="schritt aktiv"><h3>Woche 3 bis 4: Einrichten</h3><p>Firmenverzeichnis, Dokumente und Gruppen, Abnahme-Checkliste, KI-Kompetenz-Pflicht, Einweisung. Echte Daten erst nach AVV, Information und Abnahme.</p></li>
+      <li class="schritt aktiv"><h3>Woche 5 bis 10: Betrieb</h3><p>Begleiteter Betrieb mit kurzer Rückmeldung je Woche, Zwischenbilanz mit dem Monatsbericht, Anpassungen.</p></li>
+      <li class="schritt aktiv"><h3>Woche 11 bis 12: Entscheidung</h3><p>Auswertung der Kennzahlen und Befragung, dann Verlängerung, Echtbetrieb oder Ende mit Löschung.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="abschnitt eng linie">
+  <div class="wrap raster-2">
+    <div class="inhalt">
+      <h2>Was geliefert wird</h2>
+      <ul>
+        <li>Software und Updates, Installationsskript, Dienstvorlagen für systemd und launchd</li>
+        <li>Betriebshandbuch, Admin-Handbuch, Abnahme-Checkliste</li>
+        <li>20 Arbeitsvorlagen und Schulungstext für den KI-Kompetenz-Nachweis</li>
+        <li>Compliance-Paket mit 11 Vorlagen (keine Rechtsberatung)</li>
+        <li>Demo-Anleitung und Einweisung im Pilot</li>
+      </ul>
+    </div>
+    <div class="inhalt">
+      <h2>Was noch offen ist</h2>
+      <ul>
+        <li>Es gibt noch keinen Referenzkunden.</li>
+        <li>Dauerbetrieb über Wochen und GPU-Kundenhardware sind nicht geprüft.</li>
+        <li>Entra mit MFA und bedingtem Zugriff ist auf Entra-Seite noch nicht geprüft.</li>
+        <li>Das gehostete Betriebsmodell C wird nicht angeboten.</li>
+      </ul>
+      <p>Genau das wollen wir mit zwei bis drei Pilotpartnern klären.</p>
+    </div>
+  </div>
+</section>
