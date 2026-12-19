@@ -212,12 +212,19 @@ if (arten) {
 
 // Seiten-Navigation (aktiver Abschnitt) für Funktionen und Doku
 const tocLinks = [...document.querySelectorAll('.seitennav a, .doku-toc a')];
-if (tocLinks.length && 'IntersectionObserver' in window) {
+if (tocLinks.length) {
   const ziele = tocLinks.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) tocLinks.forEach(a => a.classList.toggle('aktiv', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-20% 0px -70% 0px' });
-  ziele.forEach(z => io.observe(z));
+  let tick = false;
+  const markiere = () => {
+    tick = false;
+    const grenze = innerHeight * 0.3;
+    let akt = null;
+    for (const z of ziele) if (z.getBoundingClientRect().top < grenze) akt = z;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) akt = ziele[ziele.length - 1];
+    tocLinks.forEach(a => a.classList.toggle('aktiv', !!akt && a.hash === '#' + akt.id));
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(markiere); } }, { passive: true });
+  markiere();
 }
 
 // Doku: Auswahl auf dem Handy, Kopieren von Codeblöcken

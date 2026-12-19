@@ -278,6 +278,7 @@ dialog.lupe .zu{position:absolute;right:8px;top:8px;width:40px;height:40px;borde
 /* Unterseiten-Kopf */
 .seitenkopf{padding:clamp(64px,9vw,120px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .seitenkopf .lead{margin-top:22px}
+.seitenkopf h1,.inhalt h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .seitenkopf .gitter{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 90% at 90% 0%,#000,transparent 70%);mask:radial-gradient(70% 90% at 90% 0%,#000,transparent 70%)}
 .seitenkopf{isolation:isolate}
 .brot{font-size:14.5px;color:var(--text-3);margin-bottom:18px}
@@ -339,7 +340,7 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 .doku-toc a.aktiv{color:var(--text);border-left-color:var(--lokal)}
 .doku-artikel{min-width:0}
 .doku-artikel .inhalt{max-width:44em}
-.doku-artikel h1{margin-bottom:14px}
+.doku-artikel h1{margin-bottom:14px;font-size:clamp(32px,3.4vw,50px);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .doku-artikel .lead{margin-bottom:40px}
 .doku-weiter{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px;max-width:44em}
 .doku-weiter a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-decoration:none;transition:border-color .2s}
