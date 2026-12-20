@@ -29,10 +29,11 @@ DOKU = [('Einstieg', [('doku/index.html', 'Überblick'), ('doku/ablauf.html', 'A
         ('Anbindung', [('doku/oberflaechen.html', 'Open WebUI und LibreChat'), ('doku/sso.html', 'Anmeldung mit Microsoft Entra')]),
         ('Verwaltung', [('doku/verwaltung.html', 'Verwaltung und Berichte')])]
 
-MARKE = ('<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h11" stroke="#a9bcb9" stroke-width="2" stroke-linecap="round"/>'
-         '<path d="M13 13c5 0 6-7 11-7" stroke="#8cd2f0" stroke-width="2" fill="none" stroke-linecap="round"/>'
-         '<path d="M13 13c5 0 6 7 11 7" stroke="#f3b54a" stroke-width="2" fill="none" stroke-linecap="round"/>'
-         '<path d="M13 3v20" stroke="#e3ecea" stroke-width="2.4" stroke-linecap="round"/></svg>')
+MARKE = ('<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-linecap="round">'
+         '<path d="M2 13h11" style="stroke:var(--text-3)" stroke-width="2"/>'
+         '<path d="M13 13c5 0 6-7 11-7" style="stroke:var(--cloud)" stroke-width="2"/>'
+         '<path d="M13 13c5 0 6 7 11 7" style="stroke:var(--lokal)" stroke-width="2"/>'
+         '<path d="M13 3v20" style="stroke:var(--text)" stroke-width="2.4"/></svg>')
 
 
 def kopf_lesen(text):
@@ -71,7 +72,6 @@ def kopfbereich(meta):
     url = DOMAIN + '/' + (pfad[:-10] if pfad.endswith('index.html') else pfad)
     titel = meta['titel'] if meta.get('art') == 'start' else meta['titel'] + ' – Raetis'
     robots = '<meta name="robots" content="noindex">' if meta.get('noindex') else ''
-    zusatz = '<script type="module" src="/assets/js/held.js"></script>' if meta.get('art') == 'start' else ''
     return f'''<!doctype html>
 <html lang="de">
 <head>
@@ -87,12 +87,11 @@ def kopfbereich(meta):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAIN}/assets/og.jpg">
 <meta property="og:locale" content="de_AT">
-<meta name="theme-color" content="#0e1a1d">
+<meta name="theme-color" content="#161719">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-{zusatz}
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -115,7 +114,6 @@ def navigation(aktiv):
     </nav>
     <a class="knopf klein-k kopf-cta" href="/pilot.html"{cur}>Pilot anfragen</a>
   </div>
-  <span class="kopf-fortschritt" aria-hidden="true"></span>
 </header>
 '''
 

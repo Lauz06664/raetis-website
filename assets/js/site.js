@@ -54,32 +54,6 @@ if (aussage && scrollZeit && !ruhig) {
   aussage.classList.add('wortweise');
 }
 
-// Text-Scramble für ausgewählte Überschriften (einmal, kurz)
-const ZEICHEN = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789[]/<>_';
-function scramble(el) {
-  const ziel = el.dataset.text || el.textContent;
-  el.dataset.text = ziel;
-  el.setAttribute('aria-label', ziel);
-  const n = ziel.length; let f = 0; const dauer = Math.min(34, 14 + n * 0.6);
-  const kinder = document.createElement('span'); kinder.setAttribute('aria-hidden', 'true');
-  el.textContent = ''; el.appendChild(kinder);
-  (function schritt() {
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      const fertig = f >= (i / n) * dauer + 4;
-      const c = ziel[i];
-      s += fertig || c === ' ' ? c : ZEICHEN[(Math.random() * ZEICHEN.length) | 0];
-    }
-    kinder.textContent = s;
-    if (f++ < dauer + 6) requestAnimationFrame(schritt); else { el.textContent = ziel; el.removeAttribute('aria-label'); }
-  })();
-}
-const scr = document.querySelectorAll('[data-scramble]');
-if (!ruhig && 'IntersectionObserver' in window) {
-  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); io2.unobserve(e.target); } }), { threshold: .6 });
-  scr.forEach(s => io2.observe(s));
-}
-
 // Spotlight auf Karten und Kacheln (nur Maus)
 if (fein && !ruhig) {
   let ziel = null, px = 0, py = 0, geplant = false;
@@ -95,19 +69,6 @@ if (fein && !ruhig) {
       ziel.style.setProperty('--my', (py - r.top) + 'px');
     });
   }, { passive: true });
-}
-
-// Magnetische Knöpfe (nur die zwei Haupt-Aktionen), über die eigene translate-Eigenschaft
-if (fein && !ruhig) {
-  document.querySelectorAll('[data-magnet]').forEach(b => {
-    const st = 0.22;
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.classList.add('magnet-an');
-      b.style.translate = `${((e.clientX - r.left - r.width / 2) * st).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * st).toFixed(1)}px`;
-    });
-    b.addEventListener('pointerleave', () => { b.classList.remove('magnet-an'); b.style.translate = ''; });
-  });
 }
 
 // Videos: nur abspielen, wenn sichtbar; Poster verborgener Reiter erst bei Bedarf laden; Fortschrittslinie
@@ -137,8 +98,7 @@ document.querySelectorAll('.video-steuer').forEach(btn => {
   zeige();
 });
 
-// Reiter (Produkt-Tour): Marke gleitet per clip-path, Schein in der Farbe des Wegs, dezente Neigung zur Maus
-const SCHEIN = { l: 'rgba(243,181,74,.16)', c: 'rgba(140,210,240,.17)', n: 'rgba(227,236,234,.07)' };
+// Reiter (Produkt-Tour und Hero-Beispiele): Marke gleitet per clip-path, dezente Neigung zur Maus
 document.querySelectorAll('[role="tablist"]').forEach(liste => {
   const tabs = [...liste.querySelectorAll('[role="tab"]')];
   const marke = liste.querySelector('.reiter-marke');
@@ -165,20 +125,18 @@ document.querySelectorAll('[role="tablist"]').forEach(liste => {
       const v = p.querySelector('video');
       if (v) { posterLaden(v); if (an && !ruhig && !v.dataset.pausiert) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
     });
-    if (buehne) buehne.style.setProperty('--schein-farbe', SCHEIN[t.dataset.ton] || SCHEIN.n);
     markeSetzen(t);
     if (fokus) t.focus();
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => waehle(t));
     t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
       if (d) { e.preventDefault(); waehle(tabs[(i + d + tabs.length) % tabs.length], true); }
       if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); waehle(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true); }
     });
   });
   const aktiv = () => tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
-  if (buehne) buehne.style.setProperty('--schein-farbe', SCHEIN[aktiv().dataset.ton] || SCHEIN.n);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => markeSetzen(aktiv(), true));
   new ResizeObserver(() => markeSetzen(aktiv(), true)).observe(liste);
   if (buehne && fein && !ruhig) {
