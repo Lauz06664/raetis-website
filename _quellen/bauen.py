@@ -108,13 +108,14 @@ def navigation(aktiv):
     return f'''<header class="kopf">
   <div class="wrap">
     <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}Raetis</a>
-    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><span>Menü</span></button>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><i aria-hidden="true"></i><span>Menü</span></button>
     <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
       {''.join(punkte)}
       <a class="knopf klein-k nur-mobil" href="/pilot.html"{cur}>Pilot anfragen</a>
     </nav>
-    <a class="knopf klein-k kopf-cta" href="/pilot.html" data-magnet{cur}>Pilot anfragen</a>
+    <a class="knopf klein-k kopf-cta" href="/pilot.html"{cur}>Pilot anfragen</a>
   </div>
+  <span class="kopf-fortschritt" aria-hidden="true"></span>
 </header>
 '''
 

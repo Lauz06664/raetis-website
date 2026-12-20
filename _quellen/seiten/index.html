@@ -9,53 +9,73 @@ art: start
   <canvas id="held-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="held-text">
-      <h1 id="held-titel" class="t-hero"><span>KI für Ihr Team.</span><span>Die Daten bleiben im Haus.</span></h1>
-      <p class="lead">Raetis ist eine private KI-Schicht für kleine und mittlere Unternehmen. Sie prüft jede Anfrage auf Ihrem eigenen Rechner: Vertrauliches beantwortet ein lokales Modell, Allgemeines darf, wenn Sie es erlauben, mit Platzhaltern statt Namen in die Cloud.</p>
-      <div class="held-aktionen">
+      <h1 id="held-titel" class="t-hero auftritt"><span>KI für Ihr Team.</span><span>Die Daten bleiben im&nbsp;Haus.</span></h1>
+      <p class="lead auftritt" style="--v:90ms">Raetis ist eine private KI-Schicht für kleine und mittlere Unternehmen. Sie prüft jede Anfrage auf Ihrem eigenen Rechner: Vertrauliches beantwortet ein lokales Modell, Allgemeines darf, wenn Sie es erlauben, mit Platzhaltern statt Namen in die Cloud.</p>
+      <div class="held-aktionen auftritt" style="--v:170ms">
         <a class="knopf" href="/pilot.html" data-magnet>Pilot anfragen <span class="pfeil" aria-hidden="true">→</span></a>
         <a class="knopf zweit" href="#ablauf">So funktioniert es</a>
       </div>
-      <div class="held-fuss"><span><b>Raetis {{VERSION}}</b> vom 19.12.2026</span><span>Betrieben von Ihrem IT-Partner</span><span>Cloud ab Werk ausgeschaltet</span></div>
+      <div class="held-fuss auftritt" style="--v:240ms"><span><b>Raetis {{VERSION}}</b> vom 19.12.2026</span><span>Betrieben von Ihrem IT-Partner</span><span>Cloud ab Werk ausgeschaltet</span></div>
     </div>
   </div>
   <p class="sr">Animation: Anfragen fließen durch die Raetis-Prüfschicht. Vertrauliche Anfragen werden bernsteinfarben und bleiben im Haus, allgemeine werden eisblau und gehen mit Platzhaltern in die Cloud.</p>
-  <div class="legende" aria-hidden="true"><span><i class="punkt l"></i>bleibt im Haus</span><span><i class="punkt c"></i>geht geschützt in die Cloud</span><span class="fein">Mauszeiger zeigt Inhalte</span></div>
+  <div class="legende" aria-hidden="true"><span><i class="punkt l"></i>bleibt im Haus</span><span><i class="punkt c"></i>geht geschützt in die Cloud</span><span class="fein">Mauszeiger ist eine Lupe</span></div>
 </section>
 
 <section class="abschnitt">
   <div class="wrap">
-    <p class="aussage zeige">Ihr Team nutzt KI längst: im Browser, am Handy, privat. Dabei landen Angebote, Kundennamen und Gehälter bei fremden Anbietern. <span class="gedaempft">Ein Verbot hält erfahrungsgemäß nicht. Eine bessere Alternative schon.</span></p>
+    <p class="aussage" data-wortweise>Ihr Team nutzt KI längst: im Browser, am Handy, privat. Dabei landen Angebote, Kundennamen und Gehälter bei fremden Anbietern. <span class="gedaempft">Ein Verbot hält erfahrungsgemäß nicht. Eine bessere Alternative schon.</span></p>
   </div>
 </section>
 
 <section class="abschnitt linie" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="wrap">
     <div class="kopfzeile">
-      <h2 id="ablauf-titel" class="t-1">Was mit einer Anfrage passiert.</h2>
-      <p class="lead">Firmen-Chat, Open WebUI und die API laufen durch denselben Ablauf. Jede Ausnahme führt zu „lokal“ oder zum Abbruch, nie in die Cloud. Die Beispielzeilen stammen aus einer echten Anfrage unserer Vorführung.</p>
+      <h2 id="ablauf-titel" class="t-1 zeige">Was mit einer Anfrage passiert.</h2>
+      <p class="lead zeige" style="--i:1">Firmen-Chat, Open WebUI und die API laufen durch denselben Ablauf. Jede Ausnahme führt zu „lokal“ oder zum Abbruch, nie in die Cloud. Die Protokollzeilen stammen aus einer echten Anfrage unserer Vorführung, die Bilder aus derselben Vorführinstanz. Alle Daten sind erfunden.</p>
     </div>
-    <div class="ablauf">
+    <div class="weg">
+      <div class="schritte-huelle">
+      <span class="spur" aria-hidden="true"><i></i></span>
       <ol class="schritte">
-        <li class="schritt"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
-        <li class="schritt"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  dokumente=1  nur Gruppen von anna</code></li>
-        <li class="schritt"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Namen, E-Mail-Adressen und Kontonummern werden durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
-        <li class="schritt"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
-        <li class="schritt"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,74 s</code></li>
-        <li class="schritt"><h3>Antwort prüfen</h3><p>Der Antwortschutz markiert unbelegte Zahlen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
-        <li class="schritt"><h3>Protokollieren, ohne mitzulesen</h3><p>Wer, wann, welches Modell, warum und zu welchen Kosten. Der Text von Frage und Antwort wird nicht gespeichert.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">protokoll  ziel=lokal  grund=iban  kosten=0  (ohne Text)</code></li>
+        <li class="schritt" data-bild="kompetenz" data-fokus=".195 .15 .55 .40" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
+        <li class="schritt" data-bild="owui" data-fokus=".16 .165 .56 .15" data-etikett="Mit Firmendokumenten"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  dokumente=1  nur Gruppen von anna</code></li>
+        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .21 .5 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Namen, E-Mail-Adressen und Kontonummern werden durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .285 .6 .215" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .07 .55 .205" data-etikett="Lokal erzeugt in 1,74 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,74 s</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .55 .55 .20" data-etikett="Qualitätsprüfung bestanden"><h3>Antwort prüfen</h3><p>Der Antwortschutz markiert unbelegte Zahlen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
+        <li class="schritt" data-bild="modelle" data-fokus=".195 .45 .6 .5" data-etikett="Gründe und Zahlen, ohne Text"><h3>Protokollieren, ohne mitzulesen</h3><p>Wer, wann, welches Modell, warum und zu welchen Kosten. Der Text von Frage und Antwort wird nicht gespeichert.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">protokoll  ziel=lokal  grund=iban  kosten=0  (ohne Text)</code></li>
       </ol>
-      <div class="terminal" aria-hidden="true">
-        <div class="terminal-kopf"><i></i><i></i><i></i><span>Ablauf einer Anfrage, Vorführinstanz, erfundene Daten</span></div>
-<pre><span class="z" data-s="0"><span class="k">frage</span>   „Schreib eine kurze Notiz an die Buchhaltung:
-        Die Rechnung über 1.250 Euro bitte auf
-        IBAN <span class="geh">AT61 1904 3002 3457 3201</span> überweisen.“
-
-<span class="k">[1]</span> anmeldung    konto=anna  rolle=user  schulung=ok</span><span class="z" data-s="1"><span class="k">[2]</span> kontext      Spesenregelung (Gruppe: alle)</span><span class="z" data-s="2"><span class="k">[3]</span> prüfung      IBAN erkannt, lange Ziffernfolge
-                 → <span class="l">lokal</span></span><span class="z" data-s="3"><span class="k">[4]</span> modellwahl   ort=lokal  stufe=1/3  Gemma 4 E4B</span><span class="z" data-s="4"><span class="k">[5]</span> antwort      lokal erzeugt in 1,74 s, 0 EUR API</span><span class="z" data-s="5"><span class="k">[6]</span> kontrolle    antwortschutz=ok  qualität=bestanden</span><span class="z" data-s="6"><span class="k">[7]</span> protokoll    wer=anna  ziel=<span class="l">lokal</span>  grund=iban
-                 kosten=0  <span class="k">(ohne Text)</span>
-
-<span class="k">zum Vergleich</span>  „Erkläre, was ein Deadlock ist.“
-                 → <span class="c">Cloud</span>, GPT-5 nano, 3,0 s, 0,000043 EUR</span></pre>
+      </div>
+      <div class="buehne" aria-hidden="true">
+        <div class="fenster">
+          <div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse" data-adresse>ki.firma.example/admin</span></div>
+          <div class="buehne-bild">
+            <div class="kamera an" data-name="kompetenz" data-adresse="ki.firma.example/admin/ki-kompetenz"><img src="/assets/shots/ki-kompetenz-900.webp" srcset="/assets/shots/ki-kompetenz-900.webp 900w, /assets/shots/ki-kompetenz-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 680px" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <div class="kamera" data-name="owui" data-adresse="chat.firma.example"><img data-src="/assets/shots/open-webui-900.webp" data-srcset="/assets/shots/open-webui-900.webp 900w, /assets/shots/open-webui-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 680px" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <div class="kamera" data-name="richtlinie" data-adresse="ki.firma.example/admin/richtlinie"><img data-src="/assets/shots/richtlinie-900.webp" data-srcset="/assets/shots/richtlinie-900.webp 900w, /assets/shots/richtlinie-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 680px" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <div class="kamera" data-name="lokal" data-adresse="ki.firma.example"><img data-src="/assets/shots/chat-lokal-900.webp" data-srcset="/assets/shots/chat-lokal-900.webp 900w, /assets/shots/chat-lokal-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 680px" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <div class="kamera" data-name="modelle" data-adresse="ki.firma.example/admin/statistik"><img data-src="/assets/shots/modelle-900.webp" data-srcset="/assets/shots/modelle-900.webp 900w, /assets/shots/modelle-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 680px" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <div class="buehne-dimm"></div>
+            <div class="sucher"><i></i><i></i><i></i><i></i><b>Rolle und KI-Kompetenz</b></div>
+          </div>
+        </div>
+        <div class="protokoll">
+          <div class="protokoll-kopf"><span>Protokoll der Vorführinstanz, erfundene Daten</span><b class="ziffern" data-schritt>01 / 07</b></div>
+          <div class="protokoll-fenster">
+            <ol class="protokoll-zeilen">
+              <li data-s="0"><span class="k">frage</span>  Notiz an die Buchhaltung, mit IBAN und Betrag</li>
+              <li data-s="0"><span class="k">[1]</span> anmeldung   konto=anna  rolle=user  schulung=ok</li>
+              <li data-s="1"><span class="k">[2]</span> kontext     Spesenregelung (Gruppe: alle)</li>
+              <li data-s="2"><span class="k">[3]</span> prüfung     IBAN erkannt → <span class="l">lokal</span></li>
+              <li data-s="3"><span class="k">[4]</span> modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</li>
+              <li data-s="4"><span class="k">[5]</span> antwort     lokal erzeugt in 1,74 s, 0 EUR API</li>
+              <li data-s="5"><span class="k">[6]</span> kontrolle   antwortschutz=ok  qualität=bestanden</li>
+              <li data-s="6"><span class="k">[7]</span> protokoll   ziel=<span class="l">lokal</span>  grund=iban  kosten=0 <span class="k">(ohne Text)</span></li>
+              <li data-s="6"><span class="k">zum Vergleich</span>  „Erkläre, was ein Deadlock ist.“ → <span class="c">Cloud</span>, GPT-5 nano, 3,0 s</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -64,43 +84,48 @@ art: start
 <section class="abschnitt linie" id="tour" aria-labelledby="tour-titel">
   <div class="wrap tour">
     <div class="kopfzeile">
-      <h2 id="tour-titel" class="t-1">Echte Aufnahmen, erfundene Daten.</h2>
-      <p class="lead">Aufgenommen auf unserer Vorführinstanz mit Raetis 4.0, lokalen Modellen auf einem Mac mini und OpenRouter für die Cloud. Wartezeiten sind im Video gekürzt; die echten Zeiten stehen darunter.</p>
+      <h2 id="tour-titel" class="t-1 zeige">Echte Aufnahmen, erfundene Daten.</h2>
+      <p class="lead zeige" style="--i:1">Aufgenommen auf unserer Vorführinstanz mit Raetis 4.0, lokalen Modellen auf einem Mac mini und OpenRouter für die Cloud. Wartezeiten sind im Video gekürzt; die echten Zeiten stehen darunter.</p>
     </div>
     <div class="reiter" role="tablist" aria-label="Produkt-Tour">
-      <button role="tab" id="t-lokal" aria-controls="p-lokal" aria-selected="true"><i class="punkt l"></i>Firmen-Chat lokal</button>
-      <button role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="false" tabindex="-1"><i class="punkt c"></i>Firmen-Chat Cloud</button>
-      <button role="tab" id="t-owui" aria-controls="p-owui" aria-selected="false" tabindex="-1">Open WebUI</button>
-      <button role="tab" id="t-admin" aria-controls="p-admin" aria-selected="false" tabindex="-1">Verwaltung</button>
+      <span class="reiter-marke" aria-hidden="true"></span>
+      <button type="button" role="tab" id="t-lokal" aria-controls="p-lokal" aria-selected="true" data-ton="l"><i class="punkt l"></i>Firmen-Chat lokal</button>
+      <button type="button" role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="false" tabindex="-1" data-ton="c"><i class="punkt c"></i>Firmen-Chat Cloud</button>
+      <button type="button" role="tab" id="t-owui" aria-controls="p-owui" aria-selected="false" tabindex="-1" data-ton="l">Open WebUI</button>
+      <button type="button" role="tab" id="t-admin" aria-controls="p-admin" aria-selected="false" tabindex="-1" data-ton="n">Verwaltung</button>
     </div>
-    <figure class="tour-feld" role="tabpanel" id="p-lokal" aria-labelledby="t-lokal">
-      <div class="fenster"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
-        <div class="video-huelle"><video data-auto muted loop playsinline preload="metadata" poster="/assets/video/chat-lokal-poster.webp" aria-label="Video: Eine Notiz mit IBAN wird im Firmen-Chat gestellt und lokal beantwortet"><source src="/assets/video/chat-lokal.webm" type="video/webm"><source src="/assets/video/chat-lokal.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button></div></div>
-      <figcaption><span>Notiz mit IBAN: Raetis erkennt die Kontonummer und lässt die Anfrage im Haus. Gemma 4 E4B antwortet lokal in 1,74 s.</span><span class="klein">Begründung laut Anzeige: IBAN erkannt</span></figcaption>
-    </figure>
-    <figure class="tour-feld" role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden>
-      <div class="fenster"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
-        <div class="video-huelle"><video data-auto muted loop playsinline preload="none" poster="/assets/video/chat-cloud-poster.webp" aria-label="Video: Eine allgemeine Fachfrage geht geschützt in die Cloud"><source src="/assets/video/chat-cloud.webm" type="video/webm"><source src="/assets/video/chat-cloud.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button></div></div>
-      <figcaption><span>Allgemeine Fachfrage: Keine Leitplanke greift, das Raetis-Modell stuft sie als allgemein ein. GPT-5 nano antwortet über OpenRouter in 3,0 s.</span><span class="klein">Kosten laut Protokoll: 0,000043 EUR</span></figcaption>
-    </figure>
-    <figure class="tour-feld" role="tabpanel" id="p-owui" aria-labelledby="t-owui" hidden>
-      <div class="fenster"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">chat.firma.example</span></div>
-        <div class="video-huelle"><video data-auto muted loop playsinline preload="none" poster="/assets/video/open-webui-poster.webp" aria-label="Video: Frage zur Spesenregelung in Open WebUI, Antwort aus dem Firmendokument, lokal beantwortet"><source src="/assets/video/open-webui.webm" type="video/webm"><source src="/assets/video/open-webui.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button></div></div>
-      <figcaption><span>Open WebUI als Oberfläche: Die Antwort stammt aus dem Firmendokument und trägt den Hinweis „Lokal beantwortet“.</span><span class="klein">Open WebUI 0.13.4, angebunden über die /v1-API</span></figcaption>
-    </figure>
-    <figure class="tour-feld" role="tabpanel" id="p-admin" aria-labelledby="t-admin" hidden>
-      <div class="fenster"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin</span></div>
-        <div class="video-huelle"><video data-auto muted loop playsinline preload="none" poster="/assets/video/verwaltung-poster.webp" aria-label="Video: Rundgang durch die Verwaltung mit Richtlinie, Cloud-Datenschutz und Nutzen-Dashboard"><source src="/assets/video/verwaltung.webm" type="video/webm"><source src="/assets/video/verwaltung.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button></div></div>
-      <figcaption><span>Verwaltung: Datenschutzprüfung in der Richtlinie, Cloud-Datenschutz je Modell und das Nutzen-Dashboard, das keine einzelnen Personen auswertet.</span><span class="klein">Nur der Owner ändert Datenschutz-Einstellungen</span></figcaption>
-    </figure>
+    <div class="tour-buehne aufrichten">
+      <div class="schein" aria-hidden="true"></div>
+      <figure class="tour-feld" role="tabpanel" id="p-lokal" aria-labelledby="t-lokal">
+        <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="metadata" poster="/assets/video/chat-lokal-poster.webp" width="1600" height="1000" aria-label="Video: Eine Notiz mit IBAN wird im Firmen-Chat gestellt und lokal beantwortet"><source src="/assets/video/chat-lokal.webm" type="video/webm"><source src="/assets/video/chat-lokal.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Notiz mit IBAN: Raetis erkennt die Kontonummer und lässt die Anfrage im Haus. Gemma 4 E4B antwortet lokal in 1,74 s.</span><span class="klein">Begründung laut Anzeige: IBAN erkannt</span></figcaption>
+      </figure>
+      <figure class="tour-feld" role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden>
+        <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/chat-cloud-poster.webp" width="1600" height="1000" aria-label="Video: Eine allgemeine Fachfrage geht geschützt in die Cloud"><source src="/assets/video/chat-cloud.webm" type="video/webm"><source src="/assets/video/chat-cloud.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit c" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Allgemeine Fachfrage: Keine Leitplanke greift, das Raetis-Modell stuft sie als allgemein ein. GPT-5 nano antwortet über OpenRouter in 3,0 s.</span><span class="klein">Kosten laut Protokoll: 0,000043 EUR</span></figcaption>
+      </figure>
+      <figure class="tour-feld" role="tabpanel" id="p-owui" aria-labelledby="t-owui" hidden>
+        <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">chat.firma.example</span></div>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/open-webui-poster.webp" width="1600" height="1000" aria-label="Video: Frage zur Spesenregelung in Open WebUI, Antwort aus dem Firmendokument, lokal beantwortet"><source src="/assets/video/open-webui.webm" type="video/webm"><source src="/assets/video/open-webui.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Open WebUI als Oberfläche: Die Antwort stammt aus dem Firmendokument und trägt den Hinweis „Lokal beantwortet“.</span><span class="klein">Open WebUI 0.13.4, angebunden über die /v1-API</span></figcaption>
+      </figure>
+      <figure class="tour-feld" role="tabpanel" id="p-admin" aria-labelledby="t-admin" hidden>
+        <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin</span></div>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/verwaltung-poster.webp" width="1600" height="1000" aria-label="Video: Rundgang durch die Verwaltung mit Richtlinie, Cloud-Datenschutz und Nutzen-Dashboard"><source src="/assets/video/verwaltung.webm" type="video/webm"><source src="/assets/video/verwaltung.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Verwaltung: Datenschutzprüfung in der Richtlinie, Cloud-Datenschutz je Modell und das Nutzen-Dashboard, das keine einzelnen Personen auswertet.</span><span class="klein">Nur der Owner ändert Datenschutz-Einstellungen</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
+
 
 <section class="abschnitt linie" id="bereiche" aria-labelledby="bereiche-titel">
   <div class="wrap">
     <div class="kopfzeile">
       <h2 id="bereiche-titel" class="t-1" data-scramble>Sechs Bereiche, ein Programm.</h2>
-      <p class="lead">Raetis läuft als ein Dienst in einem Prozess, ohne Microservices. Innen ist es in sechs Bereiche mit festen Grenzen gegliedert, und Datenschutzentscheidungen fallen nur an einer Stelle. Wählen Sie einen Bereich, um zu sehen, wen er aufrufen darf.</p>
+      <p class="lead zeige" style="--i:1">Raetis läuft als ein Dienst in einem Prozess, ohne Microservices. Innen ist es in sechs Bereiche mit festen Grenzen gegliedert, und Datenschutzentscheidungen fallen nur an einer Stelle. Wählen Sie einen Bereich, um zu sehen, wen er aufrufen darf.</p>
     </div>
     <div class="arch">
       <div class="arch-plan" role="group" aria-label="Die sechs Bereiche">
@@ -112,11 +137,13 @@ art: start
         <button type="button" class="modul m-ent" data-m="enterprise" aria-pressed="false"><b>Enterprise</b><span>Mandanten, SSO, Audit, Abrechnung</span></button>
         <button type="button" class="modul m-core" data-m="core" aria-pressed="false"><b>Core</b><span>Ablauf jeder Anfrage, API, Weboberfläche, Modelle, Betrieb</span></button>
       </div>
-      <div class="arch-detail" aria-live="polite">
+      <div class="arch-detail">
+        <div class="inhalt-wechsel" aria-live="polite">
         <h3 class="t-3">Privacy</h3>
         <p class="rolle leise"></p>
         <ul></ul>
         <p class="darf"></p>
+        </div>
         <a class="knopf zweit klein-k" href="/doku/architektur.html">Architektur in der Doku</a>
       </div>
     </div>
@@ -135,9 +162,10 @@ art: start
   <div class="wrap arten">
     <div>
       <h2 id="arten-titel" class="t-1" data-scramble>Hybrid, nur lokal, nur extern.</h2>
-      <p class="lead" style="margin-top:18px">Die Betriebsart legt fest, welche Wege es überhaupt gibt. Sie gilt für die ganze Installation.</p>
+      <p class="lead zeige" style="margin-top:18px;--i:1">Die Betriebsart legt fest, welche Wege es überhaupt gibt. Sie gilt für die ganze Installation.</p>
       <div style="margin-top:28px">
         <div class="schalter" role="radiogroup" aria-label="Betriebsart wählen">
+          <span class="daumen" aria-hidden="true"></span>
           <input type="radio" name="art" id="a-hybrid" value="hybrid" checked><label for="a-hybrid">Hybrid</label>
           <input type="radio" name="art" id="a-lokal" value="lokal"><label for="a-lokal">Nur lokal</label>
           <input type="radio" name="art" id="a-extern" value="extern"><label for="a-extern">Nur extern</label>
@@ -149,7 +177,7 @@ art: start
         </div>
       </div>
     </div>
-    <div class="art-bild" aria-hidden="true">
+    <div class="art-bild zeige" style="--i:2" aria-hidden="true">
       <svg viewBox="0 0 560 300">
         <g class="knoten"><rect x="14" y="118" width="118" height="64" rx="12"/><text class="titel" x="73" y="146" text-anchor="middle">Ihr Team</text><text x="73" y="166" text-anchor="middle">Chat, API</text></g>
         <g><rect x="230" y="60" width="18" height="180" rx="9" fill="#e3ecea" opacity=".9"/><text class="titel" x="239" y="40" text-anchor="middle">Raetis</text><text x="239" y="270" text-anchor="middle">Prüfung, immer lokal</text></g>
@@ -176,14 +204,14 @@ art: start
 <section class="abschnitt linie" aria-labelledby="ehrlich-titel">
   <div class="wrap ehrlich">
     <div>
-      <h2 id="ehrlich-titel" class="t-1">Ehrliche Zahlen statt Versprechen.</h2>
+      <h2 id="ehrlich-titel" class="t-1 zeige">Ehrliche Zahlen statt Versprechen.</h2>
       <p class="lead" style="margin-top:18px">Die Prüfung ist streng, aber keine Garantie. Gemessen haben wir blind, mit erfundenen und teils KI-geschriebenen Testsätzen. Echte Anfragen können anders aussehen. Wer kein Restrisiko will, lässt die Cloud aus.</p>
       <p style="margin-top:26px"><a class="knopf zweit" href="/doku/grenzen.html">Alle bekannten Grenzen</a></p>
     </div>
     <div class="zahlen">
       <div class="zahl l zeige"><b>0 <small>von 255</small></b><span>internen Testanfragen gingen in der Abnahme von Version 4.0 nach außen (18.12.2026, blind gemessen).</span></div>
-      <div class="zahl zeige"><b>92 <small>von 255</small></b><span>harmlosen Anfragen blieben trotzdem lokal. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität. Lange Texte bleiben vorerst immer im Haus.</span></div>
-      <div class="zahl zeige"><b>0 <small>von 143</small></b><span>Geheimnissen landeten im persönlichen Gedächtnis. Dafür lehnte der Wächter 57 von 242 nützlichen Notizen ab.</span></div>
+      <div class="zahl zeige" style="--i:1"><b>92 <small>von 255</small></b><span>harmlosen Anfragen blieben trotzdem lokal. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität. Lange Texte bleiben vorerst immer im Haus.</span></div>
+      <div class="zahl zeige" style="--i:2"><b>0 <small>von 143</small></b><span>Geheimnissen landeten im persönlichen Gedächtnis. Dafür lehnte der Wächter 57 von 242 nützlichen Notizen ab.</span></div>
     </div>
   </div>
 </section>
@@ -191,16 +219,19 @@ art: start
 <section class="abschnitt linie" aria-labelledby="funk-titel">
   <div class="wrap">
     <div class="kopfzeile">
-      <h2 id="funk-titel" class="t-1">Für den Büroalltag gebaut.</h2>
+      <h2 id="funk-titel" class="t-1 zeige">Für den Büroalltag gebaut.</h2>
       <p class="lead">Ein Assistent, der so einfach ist wie die bekannten Chat-Dienste, aber nach Ihren Regeln arbeitet.</p>
     </div>
-    <div class="karten">
-      <article class="karte spot"><h3>Arbeitsvorlagen</h3><p>20 Vorlagen in 7 Bereichen, von der Zahlungserinnerung bis zum Besprechungsprotokoll. Eigene Vorlagen je Firma, auf Wunsch nur für bestimmte Gruppen.</p></article>
-      <article class="karte spot"><h3>Antworten aus Ihren Dokumenten</h3><p>Handbücher und Regelwerke mit Quellenangabe. Jede Person sieht nur, was sie auch sonst sehen darf; die Gruppen kommen aus Microsoft Entra.</p></article>
-      <article class="karte spot"><h3>Überblick ohne Mitlesen</h3><p>Nutzen-Dashboard und Monatsbericht als PDF: Nutzung, im Haus gebliebene Anfragen, Kosten. Keine Auswertung einzelner Personen, Gruppen erst ab fünf aktiven Personen.</p></article>
-      <article class="karte spot"><h3>KI-Kompetenz-Nachweis</h3><p>Auf Wunsch bestätigen Mitarbeitende vor der ersten Nutzung eine Kurzschulung nach Art. 4 KI-Verordnung. Übersicht und CSV-Export für Ihre Unterlagen.</p></article>
-      <article class="karte spot"><h3>Cloud nach Ihren Regeln</h3><p>Streng, Flexibel oder Erweitert, je Firma und Modell. Im Standard werden Anbieter ohne Datenspeicherung und ohne Training angefordert. Monatsbudget inklusive.</p></article>
-      <article class="karte spot"><h3>Passend zur Hardware</h3><p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus einem lizenzgeprüften Katalog und schlägt eine Belegung vor.</p></article>
+    <div class="kacheln">
+      <article class="kachel gross spot zeige"><div><h3>Arbeitsvorlagen</h3><p>20 Vorlagen in 7 Bereichen, von der Zahlungserinnerung bis zum Besprechungsprotokoll. Eigene Vorlagen je Firma, auf Wunsch nur für bestimmte Gruppen.</p></div>
+        <div class="kachel-bild"><img src="/assets/shots/vorlagen-900.webp" srcset="/assets/shots/vorlagen-900.webp 900w, /assets/shots/vorlagen-1600.webp 1600w" sizes="(max-width: 960px) 90vw, 760px" width="900" height="562" loading="lazy" decoding="async" alt="Verwaltung, Seite Arbeitsvorlagen: mitgelieferte Standardvorlagen, gegliedert nach Allgemein/Büro, Vertrieb, Einkauf und Buchhaltung"></div></article>
+      <article class="kachel hoch spot zeige" style="--i:1"><div><h3>Antworten aus Ihren Dokumenten</h3><p>Handbücher und Regelwerke mit Quellenangabe. Jede Person sieht nur, was sie auch sonst sehen darf; die Gruppen kommen aus Microsoft Entra.</p></div>
+        <div class="kachel-ui" aria-hidden="true"><span class="chip l">lokal</span><p>Die Tagesspesen bei Dienstreisen betragen 42 Euro pro Tag.</p><dl><dt>Quellen</dt><dd>test-spesenregelung, Abschnitt Spesenregelung</dd><dt>Gruppe</dt><dd>alle</dd></dl><small>Nachgebaut aus der Vorführinstanz, erfundenes Testdokument</small></div></article>
+      <article class="kachel spot zeige"><h3>Überblick ohne Mitlesen</h3><p>Nutzen-Dashboard und Monatsbericht als PDF: Nutzung, im Haus gebliebene Anfragen, Kosten. Keine Auswertung einzelner Personen, Gruppen erst ab fünf aktiven Personen.</p></article>
+      <article class="kachel spot zeige" style="--i:1"><h3>KI-Kompetenz-Nachweis</h3><p>Auf Wunsch bestätigen Mitarbeitende vor der ersten Nutzung eine Kurzschulung nach Art. 4 KI-Verordnung. Übersicht und CSV-Export für Ihre Unterlagen.</p></article>
+      <article class="kachel spot zeige" style="--i:2"><h3>Cloud nach Ihren Regeln</h3><p>Streng, Flexibel oder Erweitert, je Firma und Modell. Im Standard werden Anbieter ohne Datenspeicherung und ohne Training angefordert. Monatsbudget inklusive.</p></article>
+      <article class="kachel breit spot zeige"><div><h3>Passend zur Hardware</h3><p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus einem lizenzgeprüften Katalog und schlägt eine Belegung vor.</p></div>
+        <div class="kachel-bild"><img src="/assets/shots/optimizer-900.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 90vw, 640px" width="900" height="562" loading="lazy" decoding="async" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit Arbeitsspeicher, CPU-Kernen und gefundenen Modellservern"></div></article>
     </div>
     <p style="margin-top:36px"><a class="knopf zweit" href="/funktionen.html">Alle Funktionen nach Bereichen</a></p>
   </div>
@@ -209,11 +240,11 @@ art: start
 <section class="abschnitt linie" aria-labelledby="sh-titel">
   <div class="wrap raster-2">
     <div>
-      <h2 id="sh-titel" class="t-1">Gebaut für IT-Systemhäuser.</h2>
+      <h2 id="sh-titel" class="t-1 zeige">Gebaut für IT-Systemhäuser.</h2>
       <p class="lead" style="margin-top:18px">Ihre Kunden wollen KI, aber keinen Eigenbau aus fünf Open-Source-Teilen. Sie auch nicht. Raetis ist ein Produkt, das Sie beim Kunden betreiben und betreuen: mandantenfähig, mit Protokoll, Kostenübersicht und fertigen Unterlagen.</p>
       <p style="margin-top:26px"><a class="knopf" href="/systemhaeuser.html" data-magnet>Partnermodell ansehen <span class="pfeil" aria-hidden="true">→</span></a></p>
     </div>
-    <ul class="liste" style="align-self:center">
+    <ul class="liste zeige" style="align-self:center;--i:1">
       <li><b>Betrieb in Ihrer Hand.</b> Sie hosten oder administrieren; der Hersteller hat nur über Sie Zugriff.</li>
       <li><b>Wiederkehrender Umsatz</b> aus Betreuung und Hardware, dazu die Einrichtung.</li>
       <li><b>Hardware-Pakete S bis XL</b> mit Vorinstallations-Checkliste.</li>
@@ -225,7 +256,7 @@ art: start
 
 <section class="abschnitt eng">
   <div class="wrap">
-    <div class="cta">
+    <div class="cta zeige">
       <div>
         <h2 class="t-1">Drei Monate testen, dann entscheiden.</h2>
         <p class="lead" style="margin-top:18px">Wir suchen zwei bis drei Pilotpartner: Systemhäuser mit einem passenden Kunden oder Unternehmen mit 5 bis 250 Mitarbeitenden. Am Anfang steht eine 15-minütige Vorführung.</p>
