@@ -29,11 +29,8 @@ DOKU = [('Einstieg', [('doku/index.html', 'Überblick'), ('doku/ablauf.html', 'A
         ('Anbindung', [('doku/oberflaechen.html', 'Open WebUI und LibreChat'), ('doku/sso.html', 'Anmeldung mit Microsoft Entra')]),
         ('Verwaltung', [('doku/verwaltung.html', 'Verwaltung und Berichte')])]
 
-MARKE = ('<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke-linecap="round">'
-         '<path d="M2 13h11" style="stroke:var(--text-3)" stroke-width="2"/>'
-         '<path d="M13 13c5 0 6-7 11-7" style="stroke:var(--cloud)" stroke-width="2"/>'
-         '<path d="M13 13c5 0 6 7 11 7" style="stroke:var(--lokal)" stroke-width="2"/>'
-         '<path d="M13 3v20" style="stroke:var(--text)" stroke-width="2.4"/></svg>')
+# Logo (Runen-R + Schriftzug, Text in Pfaden) – erzeugt von _quellen/logo/assets_bauen.py
+MARKE = open(os.path.join(WURZEL, '_quellen', 'logo', 'marke-inline.svg'), encoding='utf-8').read().strip()
 
 
 def kopf_lesen(text):
@@ -86,9 +83,15 @@ def kopfbereich(meta):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAIN}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raetis-Logo: Runen-R und Schriftzug raetis">
 <meta property="og:locale" content="de_AT">
 <meta name="theme-color" content="#161719">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
@@ -106,7 +109,7 @@ def navigation(aktiv):
     cur = ' aria-current="page"' if aktiv == 'pilot' else ''
     return f'''<header class="kopf">
   <div class="wrap">
-    <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}Raetis</a>
+    <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}</a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnav"><i aria-hidden="true"></i><span>Menü</span></button>
     <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
       {''.join(punkte)}
@@ -122,7 +125,7 @@ FUSS = f'''<footer class="fuss">
   <div class="wrap">
     <div class="fuss-raster">
       <div>
-        <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}Raetis</a>
+        <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}</a>
         <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
       </div>
       <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
