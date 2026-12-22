@@ -665,3 +665,5 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 }
 .produktvideo video:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .dg-feld{scroll-margin-top:calc(var(--kopf-h) + 16px)}
+.tour-fig{margin:0}
+pre code{font-size:inherit}
