@@ -45,7 +45,7 @@ def vtupel(v):
 def seiten():
     for ordner, _, dateien in os.walk(WURZEL):
         rel = os.path.relpath(ordner, WURZEL)
-        if rel.split(os.sep)[0] in ('.git', '_quellen', 'assets', '.github'):
+        if rel.split(os.sep)[0] in ('.git', '_quellen', 'assets', '.github', '.work'):
             continue
         for d in dateien:
             if d.endswith('.html'):
