@@ -68,8 +68,8 @@
     <div class="inhalt">
       <h2 id="pruefung">Prüfung je Anfrage</h2>
       <p>Bevor eine Anfrage die Cloud überhaupt erreichen kann, durchläuft sie mehrere Stufen. Harte Leitplanken gelten zuerst und lassen sich nicht übersteuern: Cloud aus, vertrauliche Dokumente, ein an lokal gebundener Verlauf, österreichische Kennnummern, vermutete Passwörter und Schlüssel, die Sperrliste der Firma und jeder Fehler.</p>
-      <p>Danach entscheidet das eigene Raetis-Modell. Es läuft lokal, wurde nur mit synthetischen Daten trainiert und wägt Merkmale aus festen Regeln, einer Vorprüfung auf Tricks wie Base64 oder Leetspeak und der PII-Erkennung Presidio ab. Personendaten werden durch Platzhalter ersetzt; die Antwort wird erst bei Ihnen zurückübersetzt.</p>
-      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In der blinden Abnahme von Version 4.0 am 18.12.2026 ging keine von 255 internen Testanfragen nach außen. 92 von 255 harmlosen blieben trotzdem lokal, lange Texte bleiben vorerst immer lokal. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
+      <p>Danach entscheidet das eigene Raetis-Modell. Es läuft lokal, wurde nur mit synthetischen Daten trainiert und wägt Merkmale aus festen Regeln, einer Vorprüfung auf Tricks wie Base64 oder Leetspeak und der PII-Erkennung Presidio ab. Erkannte Personendaten werden durch Platzhalter ersetzt (Pseudonymisierung, keine Anonymisierung); die Antwort wird erst bei Ihnen zurückübersetzt.</p>
+      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In der blinden Abnahme von Version 4.0 am 18.12.2026 ging keine von 255 internen Testanfragen nach außen. 92 von 255 harmlosen blieben trotzdem lokal, darunter alle 72 langen; lange Dokumente bleiben deshalb derzeit meist lokal. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
       <p>Jede Firma wählt den Prüfmodus selbst: „Raetis-Wächter“ (ausgewogen, Standard) oder „Wortliste“ (streng, dann bleiben auch viele harmlose Fragen lokal). Lockern darf nur der Owner, und nur mit dem Haken „Restrisiko verstanden und dokumentiert“. Jede Änderung steht im Audit.</p>
 
       <h2 id="cloud">Cloud-Datenschutz</h2>
@@ -77,20 +77,20 @@
       <div class="tabelle"><table>
         <thead><tr><th>Stufe</th><th>Anforderung</th><th>Wofür</th></tr></thead>
         <tbody>
-          <tr><td><strong>Streng</strong> (Standard)</td><td>Anbieter ohne Datenspeicherung (Zero Data Retention) und ohne Training</td><td>alle Modelle, die das anbieten; andere werden nicht angeboten</td></tr>
+          <tr><td><strong>Streng</strong> (Standard)</td><td>Zero Data Retention (ZDR) und kein Training</td><td>alle Modelle, die das anbieten; andere werden nicht angeboten</td></tr>
           <tr><td><strong>Flexibel</strong></td><td>kein Training, kurze Speicherung möglich</td><td>nur Modelle, die der Owner einzeln bestätigt</td></tr>
           <tr><td><strong>Erweitert</strong></td><td>Speicherung und Training möglich</td><td>nur einzeln angekreuzte Fragen im Firmen-Chat, nie mit Personendaten, Dokumenten oder Verlauf</td></tr>
         </tbody>
       </table></div>
-      <p>Diese Filter sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht; Anbieter können Eingaben etwa für eine Missbrauchsprüfung kurz verarbeiten. Ein Monatsbudget begrenzt die Kosten, Anbieter lassen sich sperren. Wer das alles nicht will, lässt die Cloud aus.</p>
+      <p>Diese Filter sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht; Auch mit ZDR-Anforderung lässt OpenRouter je nach Kontoeinstellung Anbieter zu, die Anfragen zur Missbrauchsprüfung aufbewahren dürfen (laut OpenRouter bei Google bis zu 90 Tage). Ausgeschlossen sind sie erst mit der Kontoeinstellung „ZDR only“ bei OpenRouter; das richtet der Betreiber ein, Raetis prüft es nicht. Ein Monatsbudget begrenzt die Kosten, Anbieter lassen sich sperren. Wer das alles nicht will, lässt die Cloud aus.</p>
 
       <h2 id="dsgvo">DSGVO</h2>
       <ul>
         <li><strong>Pseudonymisierung ist keine Anonymisierung.</strong> Daten mit Platzhaltern gelten rechtlich weiter als personenbezogen. Unsere Vorlagen gehen deshalb davon aus, dass personenbezogene Daten verarbeitet werden.</li>
-        <li><strong>Besondere Kategorien (Art. 9 und 10).</strong> Gesundheits-, Gewerkschafts- oder Strafdaten soll das persönliche Gedächtnis nicht speichern; der Gedächtnis-Wächter lehnt solche Notizen ab. In der Abnahme landete keines von 143 Geheimnissen im Gedächtnis.</li>
+        <li><strong>Besondere Kategorien (Art. 9 und 10).</strong> Gesundheits-, Gewerkschafts- oder Strafdaten soll das persönliche Gedächtnis nicht speichern; der Gedächtnis-Wächter lehnt solche Notizen ab. In der Abnahme 4.0 landete keines von 143 Geheimnissen im Gedächtnis; Art.-9-Fälle enthielt dieser Prüfsatz nicht. Frühere Messungen zeigen, dass frei umschriebene Angaben ohne typisches Stichwort durchrutschen können.</li>
         <li><strong>Betroffenenrechte.</strong> Export und Löschung je Person sind als Befehl und in der Verwaltung vorhanden.</li>
         <li><strong>Rollen.</strong> Die Kundenfirma ist Verantwortliche. Betreibt ein Systemhaus die Installation, ist es Auftragsverarbeiter. Die Cloud ist nur bei eingeschalteter Cloud Unterauftragsverarbeiter.</li>
-        <li><strong>Compliance-Paket.</strong> 11 Vorlagen: AVV, TOMs, Datenschutz-Folgenabschätzung, Verarbeitungsverzeichnis, Unterauftragsverarbeiter mit Transfer-Folgenabschätzung, Infoblatt für Mitarbeitende, Eckpunkte Betriebsvereinbarung, KI-Kurzschulung, Nutzungsbedingungen und Zweckbestimmung, Ablauf bei Datenpannen. Nicht anwaltlich geprüft, offene Stellen sind markiert.</li>
+        <li><strong>Compliance-Paket.</strong> 10 Vorlagen: AVV, TOMs, Datenschutz-Folgenabschätzung, Verarbeitungsverzeichnis, Unterauftragsverarbeiter mit Transfer-Folgenabschätzung, Infoblatt für Mitarbeitende, Eckpunkte Betriebsvereinbarung, KI-Kurzschulung, Nutzungsbedingungen und Zweckbestimmung, Ablauf bei Datenpannen. Nicht anwaltlich geprüft, offene Stellen sind markiert.</li>
       </ul>
 
       <h2 id="arbeitsrecht">Arbeitsrecht in Österreich</h2>

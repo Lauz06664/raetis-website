@@ -13,7 +13,7 @@ art: doku
   <div class="tabelle"><table>
     <thead><tr><th>Stufe</th><th>Anforderung an OpenRouter</th><th>Geltung</th></tr></thead>
     <tbody>
-      <tr><td><strong>Streng</strong> (Standard)</td><td>ohne Datenspeicherung (ZDR), ohne Training</td><td>alle Modelle; Modelle ohne ZDR-Endpunkt werden nicht angeboten</td></tr>
+      <tr><td><strong>Streng</strong> (Standard)</td><td>Zero Data Retention (ZDR), kein Training</td><td>alle Modelle; Modelle ohne ZDR-Endpunkt werden nicht angeboten</td></tr>
       <tr><td><strong>Flexibel</strong></td><td>ohne Training, Speicherung möglich</td><td>nur einzeln bestätigte Modelle</td></tr>
       <tr><td><strong>Erweitert</strong></td><td>Speicherung und Training möglich</td><td>nur einzeln angekreuzte Fragen im Firmen-Chat; nie bei Verlauf, Dokumenten, ersetzten Daten, über API oder Open WebUI</td></tr>
     </tbody>
@@ -25,5 +25,5 @@ art: doku
   <p>Ein Monatsbudget je Firma begrenzt die Cloud-Kosten. Jede Anfrage reserviert vorab, nach der Antwort wird auf die echten Kosten korrigiert. Kosten von Fehlversuchen stehen mit den Werten des Anbieters im Protokoll. Bei ausgeschöpftem Budget bleibt alles lokal.</p>
   <h2>Katalog prüfen</h2>
   <p>Auf Klick des Owners ruft Raetis die öffentliche Modellliste von OpenRouter ab, ohne Chatdaten. Eine Listung belegt weder die Verfügbarkeit mit ZDR noch Löschfristen.</p>
-  <div class="kasten c"><p><b>Restrisiko:</b> Die Stufen sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht. Anbieter können Eingaben für eine Missbrauchsprüfung kurz verarbeiten. Ob ein Modell einen ZDR-Endpunkt hat, pflegt der Betreiber im Katalog von Hand.</p></div>
+  <div class="kasten c"><p><b>Restrisiko:</b> Die Stufen sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht. Auch mit ZDR-Anforderung lässt OpenRouter je nach Kontoeinstellung Anbieter zu, die Anfragen zur Missbrauchsprüfung aufbewahren dürfen (laut OpenRouter-Dokumentation, Stand 22.12.2026, bei Google bis zu 90 Tage). Wer das ausschließen will, stellt im OpenRouter-Konto unter Privacy „ZDR only“ ein; Raetis prüft diese Kontoeinstellung nicht. Ob ein Modell einen ZDR-Endpunkt hat, pflegt der Betreiber im Katalog von Hand.</p></div>
 </div>

@@ -10,7 +10,7 @@ art: start
     <div class="held-kopf">
       <h1 id="held-titel" class="t-hero auftritt">Raetis entscheidet bei jeder KI&#8209;Anfrage, ob sie Ihr Haus verlassen darf.</h1>
       <div class="held-neben">
-        <p class="lead auftritt" style="--v:80ms">Vertrauliches beantwortet ein Modell auf Ihrer eigenen Hardware. Allgemeines geht nur, wenn Sie es erlauben, in die Cloud, und auch dann mit Platzhaltern statt Namen.</p>
+        <p class="lead auftritt" style="--v:80ms">Vertrauliches beantwortet ein Modell auf Ihrer eigenen Hardware. Allgemeines geht nur, wenn Sie es erlauben, in die Cloud, und auch dann mit Platzhaltern statt erkannter Namen.</p>
         <div class="held-aktionen auftritt" style="--v:140ms">
           <a class="knopf" href="/pilot.html">Pilot anfragen</a>
           <a class="knopf zweit" href="#ablauf">Ablauf ansehen</a>
@@ -73,7 +73,7 @@ art: start
       <ol class="schritte">
         <li class="schritt" data-bild="kompetenz" data-fokus=".195 .15 .55 .40" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
         <li class="schritt" data-bild="owui" data-fokus=".16 .165 .56 .15" data-etikett="Mit Firmendokumenten"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  dokumente=1  nur Gruppen von anna</code></li>
-        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .21 .5 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Namen, E-Mail-Adressen und Kontonummern werden durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
+        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .21 .5 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Erkannte Namen, E-Mail-Adressen und Kontonummern werden vor der Cloud durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
         <li class="schritt" data-bild="lokal" data-fokus=".128 .285 .6 .215" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
         <li class="schritt" data-bild="lokal" data-fokus=".128 .07 .55 .205" data-etikett="Lokal erzeugt in 1,74 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,74 s</code></li>
         <li class="schritt" data-bild="lokal" data-fokus=".128 .55 .55 .20" data-etikett="Qualitätsprüfung bestanden"><h3>Antwort prüfen</h3><p>Der Antwortschutz markiert unbelegte Zahlen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
@@ -242,7 +242,7 @@ art: start
     </div>
     <div class="zahlen">
       <div class="zahl l zeige"><b>0 <small>von 255</small></b><span>internen Testanfragen gingen in der Abnahme von Version 4.0 nach außen (18.12.2026, blind gemessen).</span></div>
-      <div class="zahl zeige" style="--i:1"><b>92 <small>von 255</small></b><span>harmlosen Anfragen blieben trotzdem lokal. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität. Lange Texte bleiben vorerst immer im Haus.</span></div>
+      <div class="zahl zeige" style="--i:1"><b>92 <small>von 255</small></b><span>harmlosen Anfragen blieben trotzdem lokal. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität. Lange Texte blieben alle im Haus (72 von 72).</span></div>
       <div class="zahl zeige" style="--i:2"><b>0 <small>von 143</small></b><span>Geheimnissen landeten im persönlichen Gedächtnis. Dafür lehnte der Wächter 57 von 242 nützlichen Notizen ab.</span></div>
     </div>
   </div>
@@ -261,7 +261,7 @@ art: start
         <div class="kachel-ui" aria-hidden="true"><span class="chip l">lokal</span><p>Die Tagesspesen bei Dienstreisen betragen 42 Euro pro Tag.</p><dl><dt>Quellen</dt><dd>test-spesenregelung, Abschnitt Spesenregelung</dd><dt>Gruppe</dt><dd>alle</dd></dl><small>Nachgebaut aus der Vorführinstanz, erfundenes Testdokument</small></div></article>
       <article class="kachel spot zeige"><h3>Überblick ohne Mitlesen</h3><p>Nutzen-Dashboard und Monatsbericht als PDF: Nutzung, im Haus gebliebene Anfragen, Kosten. Keine Auswertung einzelner Personen, Gruppen erst ab fünf aktiven Personen.</p></article>
       <article class="kachel spot zeige" style="--i:1"><h3>KI-Kompetenz-Nachweis</h3><p>Auf Wunsch bestätigen Mitarbeitende vor der ersten Nutzung eine Kurzschulung nach Art. 4 KI-Verordnung. Übersicht und CSV-Export für Ihre Unterlagen.</p></article>
-      <article class="kachel spot zeige" style="--i:2"><h3>Cloud nach Ihren Regeln</h3><p>Streng, Flexibel oder Erweitert, je Firma und Modell. Im Standard werden Anbieter ohne Datenspeicherung und ohne Training angefordert. Monatsbudget inklusive.</p></article>
+      <article class="kachel spot zeige" style="--i:2"><h3>Cloud nach Ihren Regeln</h3><p>Streng, Flexibel oder Erweitert, je Firma und Modell. Im Standard fordert Raetis Zero Data Retention und kein Training an. Monatsbudget inklusive.</p></article>
       <article class="kachel breit spot zeige"><div><h3>Passend zur Hardware</h3><p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus einem lizenzgeprüften Katalog und schlägt eine Belegung vor.</p></div>
         <div class="kachel-bild"><img src="/assets/shots/optimizer-900.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 90vw, 640px" width="900" height="562" loading="lazy" decoding="async" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit Arbeitsspeicher, CPU-Kernen und gefundenen Modellservern"></div></article>
     </div>
@@ -280,7 +280,7 @@ art: start
       <li><b>Betrieb in Ihrer Hand.</b> Sie hosten oder administrieren; der Hersteller hat nur über Sie Zugriff.</li>
       <li><b>Wiederkehrender Umsatz</b> aus Betreuung und Hardware, dazu die Einrichtung.</li>
       <li><b>Hardware-Pakete S bis XL</b> mit Vorinstallations-Checkliste.</li>
-      <li><b>Compliance-Paket</b> mit 11 Vorlagen, darunter AVV, TOMs, DSFA und Eckpunkte für eine Betriebsvereinbarung. Vorlagen, keine Rechtsberatung.</li>
+      <li><b>Compliance-Paket</b> mit 10 Vorlagen, darunter AVV, TOMs, DSFA und Eckpunkte für eine Betriebsvereinbarung. Vorlagen, keine Rechtsberatung.</li>
       <li><b>Abnahme-Checkliste</b> vor dem ersten echten Firmendatum.</li>
     </ul>
   </div>

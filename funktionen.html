@@ -60,7 +60,7 @@
           <div><h4>Firmen-Chat im Browser</h4><p>Deutsche Oberfläche mit Arbeitsvorlagen, formatierten Antworten und einer Anzeige, ob lokal oder in der Cloud beantwortet wurde, mit Begründung.</p></div>
           <div><h4>OpenAI-kompatible API</h4><p><code>/v1/models</code> und <code>/v1/chat/completions</code> für Open WebUI, LibreChat und eigene Werkzeuge, mit Schlüsseln je Person oder Integration.</p></div>
           <div><h4>Lokale und Cloud-Modelle</h4><p>Lokale Modelle über einen oder mehrere Rechner (Knoten). Die Cloud nur über OpenRouter, mit einer letzten Schranke vor jedem Aufruf.</p></div>
-          <div><h4>Bilder mit Texterkennung</h4><p>Angehängte Bilder werden lokal gelesen und Personendaten darin irreversibel geschwärzt, bevor etwas weitergeht.</p></div>
+          <div><h4>Bilder mit Texterkennung</h4><p>Angehängte Bilder werden lokal gelesen, erkannte Personendaten darin irreversibel geschwärzt. Ist die Erkennung unsicher, bleibt die Anfrage lokal; was sie übersieht, wird nicht geschwärzt.</p></div>
           <div><h4>Backup, Restore, Update</h4><p>Konsistente Sicherung im laufenden Betrieb, optional verschlüsselt, Wiederherstellung mit Prüfsummen. Updates migrieren die Datenbank beim Start.</p></div>
           <div><h4>Läuft auf Linux und macOS</h4><p>Python 3.12 oder 3.13, Dienstvorlagen für systemd und launchd, Beispiele für Reverse Proxy und Firewall.</p></div>
         </div>
@@ -75,7 +75,7 @@
           <div><h4>Einrichtungsassistent</h4><p>Erkennt Arbeitsspeicher, CPU, Apple Silicon und NVIDIA-Karten und schlägt eine Belegung vor. Downloads und Messungen startet der Betreiber, nicht ein Klick im Browser.</p></div>
           <div><h4>Lizenzgeprüfter Modellkatalog</h4><p>Nur Modelle, deren Lizenz für den Firmeneinsatz geprüft ist, mit SHA-256-geprüften Dateien.</p></div>
           <div><h4>Geprüfte Hilfsmodelle</h4><p>Für Suche, Reranking und Texterkennung wählt der Optimizer je Aufgabe ein gemessenes Fremdmodell. Die festen Regeln bleiben immer aktiv.</p></div>
-          <div><h4>Laufende Optimierung</h4><p>Messwerte zu Qualität, Tempo und Speicher fließen in die Modellwahl. Der automatische Denkmodus wird je Modell gemessen.</p></div>
+          <div><h4>Laufende Optimierung</h4><p>Messwerte zu Qualität, Tempo und Speicher fließen in die Modellwahl. Ob der Denkmodus bei einem Modell hilft, lässt sich messen; ab Werk gilt der Modellstandard des Modells.</p></div>
         </div>
         <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/optimizer</span></div><img src="/assets/shots/optimizer-1600.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit 32 GB Arbeitsspeicher und gefundene Modellserver"></div>
       </section>
@@ -88,7 +88,7 @@
           <div><h4>Platzhalter statt Personendaten</h4><p>Namen aus dem Firmenverzeichnis, E-Mail-Adressen, IBAN, Telefonnummern und Anschriften werden vor der Cloud durch <code>[PERSON_1]</code> und Co. ersetzt und erst lokal zurückübersetzt.</p></div>
           <div><h4>Eigenes Raetis-Modell</h4><p>Ein lokal laufendes, nur mit synthetischen Daten trainiertes Modell entscheidet über die Freigabe. Feste Regeln und Presidio liefern Merkmale; harte Leitplanken gelten davor.</p></div>
           <div><h4>Prüfmodus je Firma</h4><p>„Raetis-Wächter“ (ausgewogen) oder „Wortliste“ (streng). Lockern geht nur mit bestätigtem Restrisiko durch den Owner.</p></div>
-          <div><h4>Cloud-Datenschutzstufen</h4><p>Streng, Flexibel und Erweitert je Firma und Modell, dazu Anbietersperren. Im Standard fordert Raetis Anbieter ohne Datenspeicherung und ohne Training an.</p></div>
+          <div><h4>Cloud-Datenschutzstufen</h4><p>Streng, Flexibel und Erweitert je Firma und Modell, dazu Anbietersperren. Im Standard fordert Raetis Zero Data Retention und kein Training an; eine Aufbewahrung zur Missbrauchsprüfung beim Anbieter schließt erst die Kontoeinstellung „ZDR only“ bei OpenRouter aus.</p></div>
           <div><h4>Netzsperre ohne Cloud</h4><p>Ist keine Cloud eingerichtet, läuft Raetis unter Linux automatisch netzgesperrt, auch wenn die Konfiguration fehlt oder kaputt ist.</p></div>
           <div><h4>Gedächtnis-Wächter</h4><p>Bevor eine Notiz ins persönliche Gedächtnis kommt, prüft sie ein eigener Wächter auf Geheimnisse und besondere Kategorien nach Art. 9 und 10 DSGVO.</p></div>
         </div>

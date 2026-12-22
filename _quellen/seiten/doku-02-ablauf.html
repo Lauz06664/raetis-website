@@ -10,11 +10,11 @@ art: doku
   <h2>1. Anmelden und Rechte</h2>
   <p>Sitzung, API- oder Integrationsschlüssel, Mandant und Rolle werden geprüft, dazu Sperre, Rate- und Tageslimit. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier mit einem Hinweis und einem Link zur Schulung. <em>Bereich Enterprise.</em></p>
   <h2>2. Kontext holen</h2>
-  <p>Firmendokumente kommen über die Dokumentsuche dazu, aber nur aus den Gruppen der Person. Mit Zustimmung kommt das persönliche Gedächtnis dazu. Beides wird schon in der Datenbankabfrage auf die Rechte gefiltert. Erinnerungen halten die Anfrage immer lokal. Angehängte Bilder werden lokal gelesen und Personendaten darin irreversibel geschwärzt. <em>Bereich Memory, Bilder in Core und Privacy.</em></p>
+  <p>Firmendokumente kommen über die Dokumentsuche dazu, aber nur aus den Gruppen der Person. Mit Zustimmung kommt das persönliche Gedächtnis dazu. Beides wird schon in der Datenbankabfrage auf die Rechte gefiltert. Erinnerungen halten die Anfrage immer lokal. Angehängte Bilder werden lokal gelesen und erkannte Personendaten darin irreversibel geschwärzt; ist die Erkennung unsicher, bleibt die Anfrage lokal. <em>Bereich Memory, Bilder in Core und Privacy.</em></p>
   <h2>3. Datenschutzentscheidung</h2>
   <p>Nur wenn die Cloud überhaupt möglich ist:</p>
   <ul>
-    <li>Personendaten in allen Texten werden durch Platzhalter ersetzt (<code>[PERSON_1]</code>, <code>[EMAIL_1]</code> …).</li>
+    <li>Erkannte Personendaten in allen Texten werden durch Platzhalter ersetzt (<code>[PERSON_1]</code>, <code>[EMAIL_1]</code> …).</li>
     <li>Harte Leitplanken greifen zuerst: Cloud aus, vertrauliche Dokumente, gebundener Verlauf, harte Kennnummern, vermutete Geheimnisse, Sperrliste, Fehler.</li>
     <li>Der Freigabe-Wächter entscheidet: Feste Regeln, eine Vorprüfung und Presidio liefern Merkmale, das eigene Raetis-Modell entscheidet.</li>
     <li>Zum Schluss prüfen PII-Stufe, Zusatzregeln, Schutzstufe der Dokumente und eine letzte Schranke die Cloud-Nutzlast.</li>

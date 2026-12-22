@@ -11,8 +11,9 @@ art: doku
   <ul>
     <li>Die Prüfung ist statistisch und keine Garantie. Seltene Namen, Kürzel und Umschreibungen kann sie übersehen; was nicht erkannt wird, wird nicht ersetzt.</li>
     <li>Alle Messwerte stammen aus erfundenen oder KI-geschriebenen Testsätzen. Echte Anfragen können schlechter ausfallen.</li>
-    <li>Fehlalarme: In der Abnahme 4.0 blieben 92 von 255 harmlosen Anfragen lokal. Lange Texte bleiben vorerst immer lokal, auch harmlose.</li>
+    <li>Fehlalarme: In der Abnahme 4.0 blieben 92 von 255 harmlosen Anfragen lokal. Darunter alle 72 langen harmlosen Texte (über 1.000 Zeichen): Wer lange Dokumente zusammenfassen lässt, bekommt die Antwort derzeit meist vom lokalen Modell.</li>
     <li>Betriebsart „nur extern“ mit Owner-Freigabe: In der Abnahme 4.0 (simuliertes Routing, erfundene Texte) wurden 15 von 61 Anfragen, die gar nicht hätten hinausgehen dürfen, nur pseudonymisiert statt gesperrt. Für vertrauliche Inhalte empfehlen wir deshalb hybrid oder nur lokal.</li>
+    <li>Cloud-Stufe „Streng“: ZDR ist eine Anforderung an OpenRouter. Je nach Kontoeinstellung dürfen Anbieter Anfragen trotzdem zur Missbrauchsprüfung aufbewahren; strenges ZDR erst mit „ZDR only“ im OpenRouter-Konto.</li>
     <li>Mails an namentlich genannte Personen stuft das Raetis-Modell meist als intern ein; sie bleiben lokal.</li>
     <li>Der Gedächtnis-Wächter lehnte 57 von 242 nützlichen Notizen ab.</li>
   </ul>
