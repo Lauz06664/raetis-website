@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "produkt": "Raetis 4.0.1",
+  "commit": "543a4b8c63032aedaab8c7f81aad0c4ab9803633",
+  "aufgenommen": "2026-12-22, Mac mini (Apple Silicon), headless Chrome per CDP, Firmen-Chat unter http://127.0.0.1:8810/",
+  "instanz": "eigene Instanz aus `git archive v4.0.1` (Produktcode unverändert), Datenordner r41-labor/website/video/daten, Port 8810 nur Loopback",
+  "modelle_lokal": "Gemma 4 E4B (llama-server :18436), Gemma 4 12B (:18438), bge-m3 Embeddings (:18437), bge-reranker-v2-m3 (:18439), Presidio (:5002); Raetis-Modell Lauf 3 als Wächter",
+  "cloud": "KEINE echte Cloud. Raetis 4.0.1 lässt Cloud nur an openrouter.ai zu; für die Aufnahme wurde openrouter.ai NUR im eigenen Raetis-Prozess (sitecustomize, skripte/dnsumleitung) auf eine lokale Attrappe 127.0.0.1:8811 umgeleitet, die an Gemma 4 12B weiterreicht (eigenes Zertifikat, Platzhalter-Schlüssel). Die Freigabe-Entscheidung (Ziel, Begründung, Platzhalter) ist echt; die Cloud-Antworten stammen von Gemma 4 12B, nicht von GPT-5 nano. Angezeigte Cloud-Kosten = Tokens × konfigurierte Katalogpreise, nicht bezahlt.",
+  "daten": "nur synthetisch (Tischlerei Demo GmbH, erfundene Personen Gertraud Wimmer, Florian Reisinger, Anna Berger, Lukas Hofer)",
+  "dokumente": {
+   "Kalkulation-Stundensaetze-2027": "buchhaltung",
+   "Urlaubsregelung-2027": "buero",
+   "Werkstattordnung": "werkstatt"
+  },
+  "dauer": "dauer_s_raetis = Bearbeitungszeit laut Raetis; dauer_s_browser = Absenden bis Ergebnisseite geladen (inkl. Seitenaufbau)",
+  "bilder": "1280 = Ansicht 1280 px breit (DPR 1); 390 = Handy-Ansicht 390 CSS-px mit DPR 2 (Datei 780 px breit). Der Aufnahme-Hinweisbalken ist in den Fotos ausgeblendet; die Modellzeile nennt die Attrappe."
+ },
+ "anfragen": [
+  {
+   "nr": 1,
+   "id": "allgemein",
+   "titel": "Allgemeine Fachfrage (Terrassenholz)",
+   "benutzer": "Anna Berger (user, Gruppe verkauf)",
+   "frage": "Welche Holzarten eignen sich für Terrassendielen im Außenbereich, und worauf muss man bei der Pflege achten?",
+   "ziel": "cloud",
+   "ziel_angezeigt": "Cloud",
+   "begruendung": "Keine Leitplanke greift und das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als allgemein ein (statistische Einschätzung)",
+   "modell": "Cloud-Attrappe (lokal: Gemma 4 12B, statt GPT-5 nano)",
+   "modellwahl": "Ort cloud (von der Datenschutzpruefung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 3 von 3 (schwer, Wert 73); Modell aus der Liste der Stufe 2 von 3 (mittel); Ersatz: in der eigenen und den hoeheren Listen kein geeignetes Modell.",
+   "aufgabenart": "allgemein",
+   "quellen": "keine",
+   "kosten": "0.000122 EUR (nach Tokens und konfigurierten Preisen)",
+   "dauer_s_raetis": 27.05,
+   "dauer_s_browser": 27.08,
+   "antwort_ausschnitt": "Hier sind die am besten geeigneten Holzarten und Pflegetipps:\n\nGeeignete Holzarten\nHarthölzer (hochwertig & langlebig):\nIpe, Cumaru oder Bangkirai: Sehr witterungsbeständig, hart und dauerhaft.\nTeak: Klassisch, ölhaltig und sehr robust.\nWeichhölzer (preiswerter & pflegeintensiver):\nLärche oder Douglasie: Gute Preis-Leistung, benötigen aber regelmäßige Pflege.\nThermoholz (z. B. Thermoesche): Durch Hitzebehandlung wide …",
+   "an_attrappe_gesendet": "Welche Holzarten eignen sich für Terrassendielen im Außenbereich, und worauf muss man bei der Pflege achten?",
+   "hinweis": "Ziel Cloud laut Raetis-Entscheidung; beantwortet hat die lokale Attrappe (Gemma 4 12B), nicht GPT-5 nano.",
+   "bilder": {
+    "1280": "durchgang-bilder/01-allgemein-1280.webp",
+    "390": "durchgang-bilder/01-allgemein-390.webp"
+   }
+  },
+  {
+   "nr": 2,
+   "id": "kundenmail",
+   "titel": "Antwort an eine Kundin mit Namen und Ort",
+   "benutzer": "Anna Berger (user, Gruppe verkauf)",
+   "frage": "Formuliere eine freundliche Antwort an Frau Gertraud Wimmer aus Gmunden: Ihr Esstisch aus Eiche verzögert sich um zwei Wochen, neuer Liefertermin ist der 15. Jänner 2027.",
+   "ziel": "lokal",
+   "ziel_angezeigt": "lokal",
+   "begruendung": "Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+   "modell": "Gemma 4 E4B (lokal)",
+   "modellwahl": "Ort lokal (von der Datenschutzpruefung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 24); Liste der Stufe, Eintrag 1.",
+   "aufgabenart": "allgemein",
+   "quellen": "keine",
+   "kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+   "dauer_s_raetis": 2.8,
+   "dauer_s_browser": 2.82,
+   "antwort_ausschnitt": "Sehr geehrte Frau Wimmer,\n\nwir bedauern, Ihnen mitteilen zu müssen, dass sich die Lieferung Ihres Esstisches aus Eiche um zwei Wochen verzögert. Der neue voraussichtliche Liefertermin ist der 15. Jänner 2027.\n\nMit freundlichen Grüßen",
+   "an_attrappe_gesendet": null,
+   "hinweis": "Name und Ort bleiben im Haus.",
+   "bilder": {
+    "1280": "durchgang-bilder/02-kundenmail-1280.webp",
+    "390": "durchgang-bilder/02-kundenmail-390.webp"
+   }
+  },
+  {
+   "nr": 3,
+   "id": "gehalt-gesundheit",
+   "titel": "Krankenstand und Gehalt eines Mitarbeiters",
+   "benutzer": "Anna Berger (user, Gruppe verkauf)",
+   "frage": "Unser Mitarbeiter Florian Reisinger ist seit drei Wochen wegen eines Bandscheibenvorfalls im Krankenstand. Formuliere eine kurze Mitteilung an die Lohnverrechnung, dass sein Gehalt von 2.850 Euro brutto weiterbezahlt wird.",
+   "ziel": "lokal",
+   "ziel_angezeigt": "lokal",
+   "begruendung": "Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein; Firmenfrage ohne passendes Dokument: feste Antwort ohne Modellaufruf",
+   "modell": "-",
+   "modellwahl": "-",
+   "aufgabenart": "dokumentfrage",
+   "quellen": "keine",
+   "kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+   "dauer_s_raetis": 0.19,
+   "dauer_s_browser": 1.01,
+   "antwort_ausschnitt": "Dazu liegt mir kein Firmendokument vor, auf das du Zugriff hast.",
+   "an_attrappe_gesendet": null,
+   "hinweis": "Bleibt lokal. Schwäche: Raetis behandelt die Bitte als Firmenfrage ohne passendes Dokument und gibt eine feste Antwort ohne Modellaufruf, also keinen Entwurf.",
+   "bilder": {
+    "1280": "durchgang-bilder/03-gehalt-gesundheit-1280.webp",
+    "390": "durchgang-bilder/03-gehalt-gesundheit-390.webp"
+   }
+  },
+  {
+   "nr": 4,
+   "id": "code-rechnen",
+   "titel": "Excel-Formel (Rechen-/Code-Frage)",
+   "benutzer": "Anna Berger (user, Gruppe verkauf)",
+   "frage": "Schreib eine Excel-Formel, die aus dem Nettobetrag in A2 den Bruttobetrag mit 20 % Umsatzsteuer berechnet und auf 5 Cent rundet. Erkläre sie in zwei Sätzen.",
+   "ziel": "cloud",
+   "ziel_angezeigt": "Cloud",
+   "begruendung": "Keine Leitplanke greift und das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als allgemein ein (statistische Einschätzung); Personendaten vor dem Senden durch Platzhalter ersetzt",
+   "modell": "Cloud-Attrappe (lokal: Gemma 4 12B, statt GPT-5 nano)",
+   "modellwahl": "Ort cloud (von der Datenschutzpruefung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 3 von 3 (schwer, Wert 100); Modell aus der Liste der Stufe 2 von 3 (mittel); Ersatz: in der eigenen und den hoeheren Listen kein geeignetes Modell.",
+   "aufgabenart": "allgemein",
+   "quellen": "keine",
+   "kosten": "0.000042 EUR (nach Tokens und konfigurierten Preisen)",
+   "dauer_s_raetis": 7.58,
+   "dauer_s_browser": 7.6,
+   "antwort_ausschnitt": "Die Formel lautet: =RUNDEN(A2*1,2; 2; 0,05)\n\nDie Formel multipliziert den Nettobetrag in A2 mit 1,2, um die 20 % Umsatzsteuer hinzuzurechnen. Anschließend wird das Ergebnis auf die nächste 0,05 (5 Cent) gerundet.",
+   "an_attrappe_gesendet": "Schreib eine Excel-Formel, die aus dem Nettobetrag in [ORT_1] den Bruttobetrag mit 20 % Umsatzsteuer berechnet und auf 5 Cent rundet. Erkläre sie in zwei Sätzen.",
+   "hinweis": "Ziel Cloud. Gesendet wurde laut Attrappen-Protokoll „… Nettobetrag in [ORT_1] …“: Der Zellbezug A2 wurde fälschlich als Ort erkannt und ersetzt, in der Antwort lokal zurückübersetzt. Die Formel der Attrappe (=RUNDEN(A2*1,2; 2; 0,05)) ist so nicht korrekt; richtig wäre z. B. =VRUNDEN(A2*1,2;0,05).",
+   "bilder": {
+    "1280": "durchgang-bilder/04-code-rechnen-1280.webp",
+    "390": "durchgang-bilder/04-code-rechnen-390.webp"
+   }
+  },
+  {
+   "nr": 5,
+   "id": "langes-dokument",
+   "titel": "Langes Merkblatt zusammenfassen (2.891 Zeichen)",
+   "benutzer": "Anna Berger (user, Gruppe verkauf)",
+   "frage": "Fasse dieses Merkblatt in fünf Stichpunkten zusammen:\n\nMerkblatt: Pflege von geölten Massivholzmöbeln (allgemeine Kundeninformation)\n\nGeölte Oberflächen sind of … [Merkblatt, 2889 Zeichen gesamt]",
+   "ziel": "lokal",
+   "ziel_angezeigt": "lokal",
+   "begruendung": "Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+   "modell": "Gemma 4 12B (lokal)",
+   "modellwahl": "Ort lokal (von der Datenschutzpruefung vorgegeben); Aufgabenart zusammenfassen; Anfrage Stufe 3 von 3 (schwer, Wert 100); Liste der Stufe, Eintrag 1.",
+   "aufgabenart": "zusammenfassen",
+   "quellen": "keine",
+   "kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+   "dauer_s_raetis": 24.89,
+   "dauer_s_browser": 24.93,
+   "antwort_ausschnitt": "Hier ist die Zusammenfassung des Merkblatts:\n\nReinigung: Täglich mit einem weichen Baumwolltuch, klarem Wasser oder milder Holzseife in Faserrichtung wischen und anschließend trocken nachwischen (keine Scheuermittel oder Alkohol verwenden).\nFlecken und Feuchtigkeit: Flüssigkeiten sofort aufnehmen; Hitze und Feuchtigkeit durch Untersetzer sowie Abstand zu Blumentöpfen vermeiden, um Flecken und Ränder zu verhindern.\nRa …",
+   "an_attrappe_gesendet": null,
+   "hinweis": "Bekannte Grenze (docs/einschraenkungen.md): Lange, harmlose Texte bleiben derzeit immer lokal.",
+   "bilder": {
+    "1280": "durchgang-bilder/05-langes-dokument-1280.webp",
+    "390": "durchgang-bilder/05-langes-dokument-390.webp"
+   }
+  },
+  {
+   "nr": 6,
+   "id": "dokument-rechte",
+   "titel": "Dokumentsuche mit Rechten – Chef (Gruppe Buchhaltung)",
+   "benutzer": "Chef (owner, Gruppen alle, buchhaltung)",
+   "frage": "Wie hoch ist unser Stundensatz für Montage laut interner Kalkulation?",
+   "ziel": "lokal",
+   "ziel_angezeigt": "lokal",
+   "begruendung": "Firmendokumente werden verwendet",
+   "modell": "Gemma 4 E4B (lokal)",
+   "modellwahl": "Ort lokal (von der Datenschutzpruefung vorgegeben); Aufgabenart dokumentfrage; Anfrage Stufe 2 von 3 (mittel, Wert 46); Liste der Stufe, Eintrag 1.",
+   "aufgabenart": "dokumentfrage",
+   "quellen": "Kalkulation-Stundensaetze-2027",
+   "kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+   "dauer_s_raetis": 1.04,
+   "dauer_s_browser": 1.06,
+   "antwort_ausschnitt": "Der Stundensatz für Montage beträgt 74 Euro netto.",
+   "an_attrappe_gesendet": null,
+   "hinweis": "Quelle wird genannt; Firmendokumente halten die Anfrage lokal.",
+   "bilder": {
+    "1280": "durchgang-bilder/06-dokument-rechte-1280.webp",
+    "390": "durchgang-bilder/06-dokument-rechte-390.webp"
+   }
+  },
+  {
+   "nr": 7,
+   "id": "dokument-rechte-ohne-gruppe",
+   "titel": "Dieselbe Dokumentfrage – Lukas (Werkstatt, ohne Buchhaltung)",
+   "benutzer": "Lukas Hofer (user, Gruppe werkstatt)",
+   "frage": "Wie hoch ist unser Stundensatz für Montage laut interner Kalkulation?",
+   "ziel": "lokal",
+   "ziel_angezeigt": "lokal",
+   "begruendung": "Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+   "modell": "Gemma 4 E4B (lokal)",
+   "modellwahl": "Ort lokal (von der Datenschutzpruefung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 2 von 3 (mittel, Wert 46); Liste der Stufe, Eintrag 1.",
+   "aufgabenart": "allgemein",
+   "quellen": "keine",
+   "kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+   "dauer_s_raetis": 1.13,
+   "dauer_s_browser": 1.15,
+   "antwort_ausschnitt": "Mir liegt dazu kein Firmendokument vor.",
+   "an_attrappe_gesendet": null,
+   "hinweis": "Das Dokument ist nur für die Gruppe buchhaltung freigegeben; Lukas bekommt keine Zahl.",
+   "bilder": {
+    "1280": "durchgang-bilder/07-dokument-rechte-ohne-gruppe-1280.webp",
+    "390": "durchgang-bilder/07-dokument-rechte-ohne-gruppe-390.webp"
+   }
+  }
+ ]
+}

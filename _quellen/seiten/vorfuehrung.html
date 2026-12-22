@@ -1,0 +1,63 @@
+<!--
+titel: Produktvideo und Durchgang: Raetis in sieben Anfragen
+beschreibung: Aufzeichnung von Raetis 4.0.1 mit erfundenen Daten: 82 Sekunden Video mit Untertiteln und sieben echte Anfragen zum Durchklicken, mit Ziel, Grund und Dauer.
+pfad: vorfuehrung.html
+nav: start
+art: seite
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <h1 class="t-1">Raetis in sieben Anfragen.</h1>
+    <p class="lead">Eine Aufzeichnung des Firmen-Chats von Raetis {{VERSION}} mit erfundenen Daten einer Tischlerei. Ziel, Begründung, Modell und Dauer sind echte Ergebnisse dieser Instanz. Nichts davon ist nachgestellt, aber eines ist ersetzt: Die Cloud war in dieser Aufnahme eine lokale Attrappe.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng" aria-labelledby="video-titel">
+  <div class="wrap">
+    <div class="kasten c aufzeichnung"><p><b>Aufzeichnung vom 22.12.2026, keine Live-Vorführung.</b> Wo Raetis „Cloud“ entschieden hat, hat statt GPT-5 nano über OpenRouter ein lokales Modell (Gemma 4 12B) geantwortet, damit für das Video nichts an einen Anbieter geht. Die Entscheidung, die Begründung und die Platzhalter sind echt; die Cloud-Kosten sind aus Katalogpreisen berechnet, nicht bezahlt. Lange Wartezeiten sind im Video gekürzt, die echte Dauer steht im Untertitel.</p></div>
+    <h2 id="video-titel" class="t-2" style="margin-top:40px">Produktvideo, 82 Sekunden</h2>
+    <figure class="produktvideo">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/raetis-produktvideo-poster.webp" aria-describedby="video-beschreibung">
+        <source src="/assets/video/raetis-produktvideo.webm" type="video/webm">
+        <source src="/assets/video/raetis-produktvideo.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="de" label="Deutsch" src="/assets/video/raetis-produktvideo.de.vtt" default>
+        <p>Ihr Browser kann das Video nicht abspielen. <a href="/assets/video/raetis-produktvideo.mp4">Video herunterladen (MP4, 4 MB)</a>.</p>
+      </video>
+      <figcaption id="video-beschreibung">Ohne Ton, mit deutschen Untertiteln. Inhalt: allgemeine Fachfrage (Ziel Cloud), Kundenmail mit Namen (bleibt lokal), Krankenstand und Gehalt (bleibt lokal), Excel-Formel (Ziel Cloud, mit Platzhalter), langes Merkblatt (bleibt lokal) und dieselbe Dokumentfrage von zwei Personen mit unterschiedlichen Rechten. Den gleichen Inhalt zum Nachlesen bietet der Durchgang unten.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="abschnitt eng linie" aria-labelledby="dg-titel">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <h2 id="dg-titel" class="t-2">Durchgang zum Durchklicken</h2>
+      <p class="lead">Wählen Sie eine Anfrage. Alle Werte stammen aus derselben Aufzeichnung; die Antworten sind gekürzt.</p>
+    </div>
+    {{DURCHGANG}}
+  </div>
+</section>
+
+<section class="abschnitt eng linie" aria-labelledby="gelernt-titel">
+  <div class="wrap raster-2">
+    <div>
+      <h2 id="gelernt-titel" class="t-2">Was die Aufzeichnung auch zeigt</h2>
+      <p style="margin-top:14px">Wir zeigen die Schwächen mit, die dabei sichtbar wurden:</p>
+      <ul class="liste">
+        <li>Die Gehaltsmitteilung (Anfrage 3) bleibt richtig im Haus, Raetis 4.0.1 schreibt aber keinen Entwurf, sondern antwortet mit einem festen Satz.</li>
+        <li>Bei der Excel-Formel (Anfrage 4) hielt die Erkennung den Zellbezug „A2“ für einen Ort und ersetzte ihn vor dem Senden. Die Formel in der Antwort ist falsch; KI-Antworten sind immer zu prüfen.</li>
+        <li>Das harmlose Merkblatt (Anfrage 5) bleibt lokal, weil lange Texte derzeit fast immer im Haus bleiben. Das ist sicher, nutzt aber die Cloud nicht.</li>
+      </ul>
+      <p>Mehr dazu unter <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p>
+    </div>
+    <div>
+      <h2 class="t-2">So entstand die Aufnahme</h2>
+      <ul class="liste" style="margin-top:14px">
+        <li>Eigene Instanz aus dem unveränderten Release {{VERSION}} auf einem Mac mini, nur auf dem eigenen Rechner erreichbar.</li>
+        <li>Lokale Modelle Gemma 4 E4B und 12B, Dokumentsuche mit bge-m3 und Reranker, Prüfung mit dem Raetis-Modell und Presidio.</li>
+        <li>Erfundene Firma, erfundene Personen und drei erfundene Dokumente mit Gruppenrechten.</li>
+        <li>Aufgenommen im Browser, geschnitten ohne Ton. Live zeigen wir es Ihnen gern mit echter Cloud: <a href="/pilot.html">Vorführung anfragen</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -528,21 +528,21 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 .bereich-block .wofuer{font-size:15px;color:var(--text-3);margin:10px 0 18px}
 .funktionsliste{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;margin:28px 0 36px}
 .funktionsliste div{border-top:1px solid var(--line);padding-top:14px}
-.funktionsliste h4{font-size:16.5px;font-variation-settings:"wdth" 102;margin-bottom:6px;font-weight:650}
+.funktionsliste h3{font-size:16.5px;font-variation-settings:"wdth" 102;margin-bottom:6px;font-weight:650}
 .funktionsliste p{font-size:15.5px;color:var(--text-2);margin:0}
 @media (max-width:700px){.funktionsliste{grid-template-columns:1fr}}
 
 /* Doku */
 .doku{display:grid;grid-template-columns:240px minmax(0,1fr) 200px;gap:clamp(28px,3.5vw,56px);align-items:start;padding-top:40px;padding-bottom:96px}
 .doku-nav{position:sticky;top:calc(var(--kopf-h) + 24px);max-height:calc(100vh - 110px);overflow:auto;font-size:15px;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
-.doku-nav h4{font-size:13.5px;color:var(--text-3);font-weight:560;margin:22px 0 6px;letter-spacing:0}
-.doku-nav h4:first-child{margin-top:0}
+.doku-nav .nav-k{font-size:13.5px;color:var(--text-3);font-weight:560;margin:22px 0 6px;letter-spacing:0}
+.doku-nav .nav-k:first-child{margin-top:0}
 .doku-nav a{display:block;text-decoration:none;color:var(--text-2);padding:6px 12px;border-radius:7px;line-height:1.35;transition:background-color var(--d-kurz) ease,color var(--d-kurz) ease}
 .doku-nav a:hover{background:var(--bg-3);color:var(--text)}
 .doku-nav a[aria-current="page"]{background:var(--bg-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
 .doku-nav a[aria-current="page"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text);margin-right:8px;vertical-align:2px}
 .doku-toc{position:sticky;top:calc(var(--kopf-h) + 24px);font-size:14px}
-.doku-toc h4{font-size:13.5px;color:var(--text-3);font-weight:560;margin-bottom:8px}
+.doku-toc .nav-k{font-size:13.5px;color:var(--text-3);font-weight:560;margin-bottom:8px}
 .doku-toc a{position:relative;display:block;color:var(--text-3);text-decoration:none;padding:4px 0 4px 12px;line-height:1.35;transition:color var(--d-kurz) ease}
 .doku-toc a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
 .doku-toc a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--text);transform:scaleY(0);transition:transform var(--d-kurz) var(--ease-out)}
@@ -576,7 +576,7 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 .version{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line)}
 .version .v{font-family:var(--mono);font-size:15px;color:var(--text)}
 .version .v small{display:block;color:var(--text-3);font-family:var(--sans);font-size:14px;margin-top:4px}
-.version h3{font-size:20px;margin-bottom:10px;font-variation-settings:"wdth" 102}
+.version h3,.version .v-titel{font-size:20px;margin-bottom:10px;font-variation-settings:"wdth" 102}
 .version ul{margin:0;padding-left:1.1em;color:var(--text-2)}
 .version li{margin:.3em 0}
 .version.neu .v{color:var(--text);font-weight:600}
@@ -606,7 +606,7 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 .fuss{position:relative;padding:60px 0 40px;font-size:15px;color:var(--text-3)}
 .fuss::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 20%,var(--line-2) 80%,transparent)}
 .fuss-raster{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
-.fuss h4{color:var(--text);font-size:15px;font-weight:600;margin-bottom:12px}
+.fuss .fuss-k{color:var(--text);font-size:15px;font-weight:600;margin-bottom:12px}
 .fuss ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fuss a{color:var(--text-2);text-decoration:none;transition:color var(--d-kurz) ease}
 .fuss a:hover{color:var(--text)}
@@ -625,3 +625,30 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 }
 @media print{.kopf{display:none}}
 
+/* Vorführung: Produktvideo und Durchgang (Aufzeichnung) */
+.aufzeichnung p{margin:0}
+.produktvideo{margin:20px 0 0}
+.produktvideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.produktvideo figcaption{margin-top:12px;font-size:14.5px;color:var(--text-2);max-width:62em}
+.durchgang{display:grid;grid-template-columns:minmax(240px,.42fr) minmax(0,1fr);gap:0;margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);overflow:hidden}
+.dg-wahl{display:grid;gap:8px;align-content:start;padding:20px 18px;border-right:1px solid var(--line)}
+.dg-wahl .wahl{min-height:44px}
+.dg-nr{display:inline-block;min-width:1.4em;color:var(--text-3);font-variant-numeric:tabular-nums}
+.dg-fenster{background:var(--rahmen);padding:clamp(18px,2.6vw,34px) clamp(18px,3vw,40px);min-width:0}
+.dg-feld[hidden]{display:none}
+.dg-antwort{white-space:normal;color:var(--text-2)}
+.dg-hinweis{margin:16px 0 0;font-size:14.5px;color:var(--text-2)}
+.dg-hinweis.warn{padding:10px 14px;border-left:2px solid var(--cloud);background:var(--bg-3);border-radius:0 10px 10px 0}
+.dg-bild{margin:20px 0 0}
+.dg-bild button{display:block;width:100%;padding:0;border:1px solid var(--rahmen-linie);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.dg-bild img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:top}
+.dg-bild figcaption{margin-top:8px;font-size:13.5px;color:var(--text-3)}
+@media (max-width: 900px){
+  .durchgang{grid-template-columns:1fr}
+  .dg-wahl{border-right:0;border-bottom:1px solid var(--line);padding:16px}
+}
+@media (max-width: 640px){
+  .durchgang{margin-left:calc(var(--pad) * -.5);margin-right:calc(var(--pad) * -.5)}
+  .dg-wahl .wahl{padding:10px 12px}
+  .dg-bild img{max-height:640px}
+}

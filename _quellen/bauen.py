@@ -182,9 +182,9 @@ FUSS = f'''<footer class="fuss">
         <a class="marke" href="/" aria-label="Raetis – Startseite">{MARKE}</a>
         <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
       </div>
-      <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
-      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li><li><a href="/ratgeber/ki-datenschutz-unternehmen.html">KI einführen: Datenschutz</a></li><li><a href="/ratgeber/lokale-ki-unternehmen.html">Lokale KI im Unternehmen</a></li></ul></div>
-      <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:{KONTAKT}">E-Mail schreiben</a></li></ul></div>
+      <div><p class="fuss-k">Produkt</p><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/vorfuehrung.html">Produktvideo</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
+      <div><p class="fuss-k">Wissen</p><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li><li><a href="/ratgeber/ki-datenschutz-unternehmen.html">KI einführen: Datenschutz</a></li><li><a href="/ratgeber/lokale-ki-unternehmen.html">Lokale KI im Unternehmen</a></li></ul></div>
+      <div><p class="fuss-k">Rechtliches</p><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:{KONTAKT}">E-Mail schreiben</a></li></ul></div>
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
@@ -206,7 +206,7 @@ def doku_rahmen(meta, body):
     nav = []
     opts = []
     for gruppe, seiten in DOKU:
-        nav.append(f'<h4>{gruppe}</h4>')
+        nav.append(f'<p class="nav-k">{gruppe}</p>')
         for p, t in seiten:
             href = '/' + (p[:-10] if p.endswith('index.html') else p)
             cur = ' aria-current="page"' if p == pfad else ''
@@ -221,7 +221,7 @@ def doku_rahmen(meta, body):
         weiter += f'<a class="n" href="{href}"><small>Weiter</small>{t}</a>'
     toc_html = ''
     if toc:
-        toc_html = '<h4>Auf dieser Seite</h4>' + ''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)
+        toc_html = '<p class="nav-k">Auf dieser Seite</p>' + ''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)
     return f'''<main id="inhalt">
 <div class="wrap doku">
   <nav class="doku-nav" aria-label="Dokumentation">{''.join(nav)}</nav>
@@ -237,6 +237,67 @@ def doku_rahmen(meta, body):
 '''
 
 
+def zahl(x, stellen=1):
+    return ('%.*f' % (stellen, x)).replace('.', ',')
+
+
+def webp_groesse(pfad):
+    """Breite und Höhe einer WebP-Datei aus dem Kopf (VP8, VP8L, VP8X)."""
+    k = open(pfad, 'rb').read(40)
+    art = k[12:16]
+    if art == b'VP8X':
+        return 1 + int.from_bytes(k[24:27], 'little'), 1 + int.from_bytes(k[27:30], 'little')
+    if art == b'VP8L':
+        b = int.from_bytes(k[21:25], 'little')
+        return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+    return int.from_bytes(k[26:28], 'little') & 0x3FFF, int.from_bytes(k[28:30], 'little') & 0x3FFF
+
+
+def durchgang():
+    """Anklickbarer Durchgang aus _quellen/daten/durchgang.json (echte Aufzeichnung, siehe meta)."""
+    pfad = os.path.join(WURZEL, '_quellen', 'daten', 'durchgang.json')
+    if not os.path.exists(pfad):
+        return ''
+    d = json.load(open(pfad, encoding='utf-8'))
+    e = html.escape
+    tabs, felder = [], []
+    for i, a in enumerate(d['anfragen']):
+        lokal = a['ziel'] == 'lokal'
+        k = 'l' if lokal else 'c'
+        attrappe = 'Attrappe' in a['modell']
+        ziel = 'blieb im Haus' if lokal else 'Ziel Cloud'
+        sel = 'true' if i == 0 else 'false'
+        tab_i = '' if i == 0 else ' tabindex="-1"'
+        tabs.append(f'<button type="button" role="tab" id="dg-{a["id"]}" aria-controls="dp-{a["id"]}" aria-selected="{sel}"{tab_i} class="wahl {k}">'
+                    f'<span class="wahl-frage"><span class="dg-nr">{a["nr"]}</span> {e(a["titel"])}</span>'
+                    f'<span class="wahl-ziel"><i class="zeichen {k}" aria-hidden="true"></i>{ziel}</span></button>')
+        modell = a['modell'] if a['modell'] not in ('-', '') else 'kein Modellaufruf (feste Antwort)'
+        dauer = zahl(a['dauer_s_raetis'], 2 if a['dauer_s_raetis'] < 1 else 1) + ' s'
+        hinweis = f'<p class="dg-hinweis{" warn" if attrappe else ""}">{e(a["hinweis"])}</p>' if a.get('hinweis') else ''
+        gesendet = ''
+        if a.get('an_attrappe_gesendet') and a['an_attrappe_gesendet'] != a['frage']:
+            gesendet = f'<div><dt>Hinausgegangen wäre</dt><dd>{e(a["an_attrappe_gesendet"])}</dd></div>'
+        antwort = e(a['antwort_ausschnitt']).replace('\n', '<br>')
+        b1280, b390 = a['bilder']['1280'].split('/')[-1], a['bilder']['390'].split('/')[-1]
+        bw, bh = webp_groesse(os.path.join(WURZEL, 'assets', 'durchgang', b1280))
+        mw, mh = webp_groesse(os.path.join(WURZEL, 'assets', 'durchgang', b390))
+        hidden = '' if i == 0 else ' hidden'
+        felder.append(f'''<div class="dg-feld" role="tabpanel" id="dp-{a["id"]}" aria-labelledby="dg-{a["id"]}"{hidden}>
+  <p class="erg-frage"><b>{e(a["benutzer"].split(" (")[0])} fragt</b> {e(a["frage"])}</p>
+  <p class="erg-zeile"><span class="marke-ziel {k}"><i class="zeichen {k}" aria-hidden="true"></i>{"lokal" if lokal else "Cloud"}</span><span>{e(modell)}</span><span class="ziffern">{dauer}</span></p>
+  <dl class="erg-tabelle">
+    <div><dt>Begründung</dt><dd>{e(a["begruendung"])}</dd></div>{gesendet}
+    <div><dt>Quelle</dt><dd>{e(a["quellen"])}</dd></div>
+    <div><dt>Kosten</dt><dd>{e(a["kosten"])}</dd></div>
+    <div><dt>Antwort</dt><dd class="dg-antwort">{antwort}</dd></div>
+  </dl>
+  {hinweis}
+  <figure class="dg-bild"><button type="button" data-gross="/assets/durchgang/{b1280}" data-text="{e(a["titel"])}: Bildschirmfoto der Aufzeichnung"><picture><source media="(max-width: 640px)" srcset="/assets/durchgang/{b390}" width="{mw}" height="{mh}"><img src="/assets/durchgang/{b1280}" alt="Bildschirmfoto Firmen-Chat: {e(a["titel"])}, Ergebnis {"lokal" if lokal else "Cloud"}" loading="lazy" decoding="async" width="{bw}" height="{bh}"></picture></button><figcaption>Bildschirmfoto der Aufzeichnung, zum Vergrößern anklicken</figcaption></figure>
+</div>''')
+    return (f'<div class="durchgang"><div class="dg-wahl" role="tablist" aria-label="Aufgezeichnete Anfragen" aria-orientation="vertical">{"".join(tabs)}</div>'
+            f'<div class="dg-fenster">{"".join(felder)}</div></div>')
+
+
 def bauen():
     erzeugt = []
     for datei in sorted(os.listdir(QUELLE)):
@@ -244,6 +305,8 @@ def bauen():
             continue
         meta, body = kopf_lesen(open(os.path.join(QUELLE, datei), encoding='utf-8').read())
         body = body.replace('{{VERSION}}', VERSION).replace('{{KONTAKT}}', KONTAKT)
+        if '{{DURCHGANG}}' in body:
+            body = body.replace('{{DURCHGANG}}', durchgang())
         if meta.get('art') == 'doku':
             gruppe = next(g for g, s in DOKU for p, _ in s if p == meta['pfad'])
             meta['gruppe'] = gruppe
@@ -259,7 +322,8 @@ def bauen():
         ziel = os.path.join(WURZEL, meta['pfad'])
         os.makedirs(os.path.dirname(ziel), exist_ok=True)
         open(ziel, 'w', encoding='utf-8').write(seite)
-        erzeugt.append(meta['pfad'])
+        if not meta.get('noindex'):
+            erzeugt.append(meta['pfad'])
     # Sitemap
     urls = []
     for p in erzeugt:

@@ -63,9 +63,10 @@ def pruefe_website(produkt):
     # 2. gebaut = Quelle
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copytree(QUELLEN, os.path.join(tmp, '_quellen'))
+        os.symlink(os.path.join(WURZEL, 'assets'), os.path.join(tmp, 'assets'))  # nur gelesen (Bildgrößen)
         subprocess.run([sys.executable, os.path.join(tmp, '_quellen', 'bauen.py')], check=True, stdout=subprocess.DEVNULL)
         for ordner, _, dateien in os.walk(tmp):
-            if '_quellen' in os.path.relpath(ordner, tmp).split(os.sep):
+            if os.path.relpath(ordner, tmp).split(os.sep)[0] in ('_quellen', 'assets'):
                 continue
             for d in dateien:
                 rel = os.path.relpath(os.path.join(ordner, d), tmp)
@@ -129,6 +130,8 @@ def pruefe_website(produkt):
     # 6. Sitemap und robots
     sitemap = open(os.path.join(WURZEL, 'sitemap.xml'), encoding='utf-8').read()
     for p, s in roh.items():
+        if 'name="robots" content="noindex' in s and '<loc>https://raetis.at/%s</loc>' % p in sitemap:
+            melde('sitemap.xml: %s ist noindex und steht trotzdem in der Sitemap' % p)
         if 'name="robots" content="noindex' in s or p == '404.html':
             continue
         url = 'https://raetis.at/' + (p[:-10] if p.endswith('index.html') else p)
