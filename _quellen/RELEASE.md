@@ -10,8 +10,8 @@ versprechen als das ausgelieferte Produkt; Funktionen eines kommenden Release er
    Neue bekannte Übertreibungen in `verboten` aufnehmen.
 3. **`_quellen/bauen.py`:** `VERSION` setzen.
 4. **Seiten in `_quellen/seiten/` anpassen:**
-   * `changelog.html`: vorbereiteten Abschnitt mit `data-geplant` in einen normalen Versionsblock umwandeln
-     (Attribut und Hinweis „in Arbeit“ entfernen), nur was im Tag wirklich enthalten ist.
+   * `changelog.html`: neuen Versionsblock oben einfügen, nur was im Tag wirklich enthalten ist. Entwürfe
+     für künftige Versionen gehören nicht in dieses öffentliche Repo (auch nicht mit `hidden`).
    * Zahlen und Aussagen auf Start, Funktionen, Sicherheit, FAQ, Doku (besonders `doku-09-grenzen.html`) mit
      `einschraenkungen.md` abgleichen; Datum im Start-Hero und in `doku-01-index.html`.
 5. **Bauen und prüfen:**
