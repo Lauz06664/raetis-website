@@ -1,0 +1,17 @@
+name: Website prüfen
+# Prüft bei jedem Push und Pull Request, ob die Website gebaut ist und zu _quellen/produkt.json passt
+# (Version, Kernzahlen, bekannte Übertreibungen, Sitemap). Der Abgleich mit dem Produkt-Repo läuft lokal, siehe _quellen/RELEASE.md.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 _quellen/pruefen.py
