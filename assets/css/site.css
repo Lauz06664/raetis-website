@@ -652,3 +652,16 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
   .dg-wahl .wahl{padding:10px 12px}
   .dg-bild img{max-height:640px}
 }
+/* Schmale Bildschirme und Tippflächen (Messung 22.12.2026) */
+.zweispalt>*,.inhalt{min-width:0}
+.marke{min-height:44px}
+.fuss li a,.brot a{display:inline-block;padding:3px 0}
+@media (max-width:960px){.zweispalt{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){
+  .doku-weiter{grid-template-columns:minmax(0,1fr)}
+  .doku-weiter .n{grid-column:1}
+  .doku-weiter a{overflow-wrap:anywhere}
+  .knopf{white-space:normal;max-width:100%;height:auto;min-height:44px;text-align:center}
+}
+.produktvideo video:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.dg-feld{scroll-margin-top:calc(var(--kopf-h) + 16px)}

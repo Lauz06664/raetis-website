@@ -363,3 +363,10 @@ document.querySelectorAll('.inhalt pre').forEach(pre => {
   b.addEventListener('click', async () => { await navigator.clipboard.writeText(pre.querySelector('code')?.innerText || pre.innerText); b.textContent = 'Kopiert'; setTimeout(() => b.textContent = 'Kopieren', 1600); });
   pre.appendChild(b);
 });
+
+// Durchgang (Vorführung): auf schmalen Bildschirmen nach der Wahl zum Ergebnis springen
+document.querySelectorAll('.dg-wahl [role="tab"]').forEach(t => t.addEventListener('click', () => {
+  if (!matchMedia('(max-width: 900px)').matches) return;
+  const p = document.getElementById(t.getAttribute('aria-controls'));
+  if (p) p.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+}));
