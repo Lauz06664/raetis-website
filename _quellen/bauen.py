@@ -11,7 +11,7 @@ nav: doku            (markiert den Hauptmenüpunkt)
 art: seite|doku|start
 -->
 """
-import html, os, re, sys
+import html, json, os, re, sys
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUELLE = os.path.join(WURZEL, '_quellen', 'seiten')
@@ -64,13 +64,65 @@ def ids_setzen(body):
     return body, toc
 
 
-def kopfbereich(meta):
+def seiten_url(pfad):
+    return DOMAIN + '/' + (pfad[:-10] if pfad.endswith('index.html') else pfad)
+
+
+HERAUSGEBER = {'@type': 'Organization', '@id': DOMAIN + '/#organisation', 'name': 'Raetis', 'url': DOMAIN + '/',
+               'logo': DOMAIN + '/assets/icon-512.png', 'email': KONTAKT,
+               'founder': {'@type': 'Person', 'name': 'Laurenz Aitzetmüller'},
+               'address': {'@type': 'PostalAddress', 'addressLocality': 'Scharnstein', 'addressRegion': 'Oberösterreich', 'addressCountry': 'AT'},
+               'areaServed': {'@type': 'Country', 'name': 'Österreich'}}
+
+
+def strukturdaten(meta, body):
+    """JSON-LD je Seitenart (schema.org). Nur Angaben, die auch sichtbar auf der Seite stehen."""
+    url = seiten_url(meta['pfad'])
+    graph = []
+    if meta.get('art') == 'start':
+        graph += [HERAUSGEBER,
+                  {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'url': DOMAIN + '/', 'name': 'Raetis', 'inLanguage': 'de-AT',
+                   'publisher': {'@id': DOMAIN + '/#organisation'}},
+                  {'@type': 'SoftwareApplication', 'name': 'Raetis', 'applicationCategory': 'BusinessApplication',
+                   'operatingSystem': 'Linux, macOS', 'softwareVersion': VERSION, 'url': DOMAIN + '/',
+                   'description': meta['beschreibung'], 'publisher': {'@id': DOMAIN + '/#organisation'}}]
+    krumen = [('Raetis', DOMAIN + '/')]
+    if meta.get('art') == 'doku':
+        if meta['pfad'] != 'doku/index.html':
+            krumen.append(('Dokumentation', DOMAIN + '/doku/'))
+        krumen.append((meta.get('h1') or meta['titel'], url))
+        graph.append({'@type': 'TechArticle', 'headline': meta.get('h1') or meta['titel'], 'description': meta['beschreibung'],
+                      'url': url, 'inLanguage': 'de-AT', 'about': {'@type': 'SoftwareApplication', 'name': 'Raetis', 'softwareVersion': VERSION},
+                      'publisher': {'@id': DOMAIN + '/#organisation'}})
+    elif meta.get('art') == 'ratgeber':
+        krumen.append((meta.get('h1') or meta['titel'], url))
+        graph.append({'@type': 'Article', 'headline': meta.get('h1') or meta['titel'], 'description': meta['beschreibung'], 'url': url,
+                      'inLanguage': 'de-AT', 'dateModified': meta.get('stand', ''), 'author': {'@type': 'Person', 'name': 'Laurenz Aitzetmüller'},
+                      'publisher': {'@id': DOMAIN + '/#organisation'}})
+    elif meta.get('art') != 'start':
+        krumen.append((meta['titel'], url))
+    if meta['pfad'] == 'faq.html':
+        fragen = []
+        for f, a in re.findall(r'<details><summary>(.*?)</summary><div>(.*?)</div></details>', body, re.S):
+            text = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+            fragen.append({'@type': 'Question', 'name': text(f), 'acceptedAnswer': {'@type': 'Answer', 'text': text(a)}})
+        graph.append({'@type': 'FAQPage', 'mainEntity': fragen})
+    if len(krumen) > 1:
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(krumen)]})
+    if not graph or meta.get('noindex'):
+        return ''
+    daten = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json">' + daten.replace('</', '<\\/') + '</script>\n'
+
+
+def kopfbereich(meta, body=''):
     pfad = meta['pfad']
-    url = DOMAIN + '/' + (pfad[:-10] if pfad.endswith('index.html') else pfad)
+    url = seiten_url(pfad)
     titel = meta['titel'] if meta.get('art') == 'start' else meta['titel'] + ' – Raetis'
     robots = '<meta name="robots" content="noindex">' if meta.get('noindex') else ''
     return f'''<!doctype html>
-<html lang="de">
+<html lang="de-AT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,6 +139,8 @@ def kopfbereich(meta):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Raetis-Logo: Runen-R und Schriftzug raetis">
 <meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="Raetis">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161719">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -95,7 +149,7 @@ def kopfbereich(meta):
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-</head>
+{strukturdaten(meta, body)}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 '''
@@ -129,7 +183,7 @@ FUSS = f'''<footer class="fuss">
         <p style="margin-top:14px;max-width:24em">Private KI-Schicht für Unternehmen in Österreich. Vertrauliches bleibt im Haus, Allgemeines darf geschützt in die Cloud.</p>
       </div>
       <div><h4>Produkt</h4><ul><li><a href="/funktionen.html">Funktionen</a></li><li><a href="/sicherheit.html">Sicherheit und Datenschutz</a></li><li><a href="/systemhaeuser.html">Für Systemhäuser</a></li><li><a href="/pilot.html">Pilot anfragen</a></li></ul></div>
-      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li></ul></div>
+      <div><h4>Wissen</h4><ul><li><a href="/doku/">Dokumentation</a></li><li><a href="/changelog.html">Versionen</a></li><li><a href="/faq.html">Häufige Fragen</a></li><li><a href="/doku/grenzen.html">Bekannte Grenzen</a></li><li><a href="/ratgeber/ki-datenschutz-unternehmen.html">KI einführen: Datenschutz</a></li><li><a href="/ratgeber/lokale-ki-unternehmen.html">Lokale KI im Unternehmen</a></li></ul></div>
       <div><h4>Rechtliches</h4><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="mailto:{KONTAKT}">E-Mail schreiben</a></li></ul></div>
     </div>
     <div class="fuss-unten">
@@ -198,7 +252,9 @@ def bauen():
         else:
             inhalt = '<main id="inhalt">\n' + body + '\n</main>\n'
             aktiv = meta.get('nav', '')
-        seite = kopfbereich(meta) + navigation(aktiv) + inhalt + FUSS
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', body, re.S)
+        meta['h1'] = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h1.group(1)))).strip().rstrip('.') if h1 else ''
+        seite = kopfbereich(meta, body) + navigation(aktiv) + inhalt + FUSS
         seite = re.sub(r'\n{3,}', '\n\n', seite)
         ziel = os.path.join(WURZEL, meta['pfad'])
         os.makedirs(os.path.dirname(ziel), exist_ok=True)

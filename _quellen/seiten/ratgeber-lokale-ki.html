@@ -1,0 +1,59 @@
+<!--
+titel: Lokale KI für Unternehmen: On-Premise, Hardware und Grenzen
+beschreibung: Was lokale KI im Betrieb kann und was nicht: Modelle, Hardware vom Mac mini bis zum Server, gemessene Antwortzeiten, Kosten und die Mischung mit der Cloud.
+pfad: ratgeber/lokale-ki-unternehmen.html
+art: ratgeber
+stand: 2026-12-22
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="brot"><a href="/">Raetis</a> / Ratgeber</p>
+    <h1 class="t-1">Lokale KI für Unternehmen: was sie kann und was sie braucht.</h1>
+    <p class="lead">Ein KI-Modell auf eigener Hardware, on-premise im Haus, hält vertrauliche Daten aus fremden Rechenzentren heraus. Hier steht, was wir dabei gemessen haben, welche Hardware nötig ist und wo lokale KI an Grenzen stößt. Stand: 22.12.2026.</p>
+  </div>
+</header>
+
+<section class="abschnitt eng">
+  <div class="wrap zweispalt">
+    <nav class="seitennav" aria-label="Abschnitte">
+      <a href="#was">Was heißt lokal?</a><a href="#modelle">Modelle</a><a href="#hardware">Hardware</a><a href="#tempo">Antwortzeiten</a><a href="#kosten">Kosten</a><a href="#grenzen">Grenzen</a><a href="#mischung">Lokal und Cloud</a>
+    </nav>
+    <div class="inhalt">
+      <h2 id="was">Was heißt „lokale KI“?</h2>
+      <p>Das Sprachmodell läuft auf einem Rechner in Ihrem Betrieb oder bei Ihrem IT-Systemhaus, nicht bei einem Cloud-Anbieter. Fragen und Dokumente verlassen das Haus nicht. Die Modelle sind frei verfügbar; geprüft werden muss, ob ihre Lizenz den Firmeneinsatz erlaubt. Ein Modellserver wie llama.cpp oder Ollama stellt sie über eine OpenAI-kompatible Schnittstelle bereit, an die sich Oberflächen wie Open WebUI anschließen lassen.</p>
+
+      <h2 id="modelle">Welche Modelle?</h2>
+      <p>Für Büroaufgaben wie Mails, Zusammenfassungen und Fragen zu Firmendokumenten reichen heute mittelgroße offene Modelle, zum Beispiel Gemma 4, Qwen oder Mistral Small. In unserer Vorführung laufen Gemma 4 E4B und 12B auf einem Mac mini. Für die Suche in Firmendokumenten kommen ein Einbettungsmodell (etwa bge-m3) und ein Reranker dazu.</p>
+
+      <h2 id="hardware">Welche Hardware?</h2>
+      <p>Entscheidend ist der Arbeitsspeicher, den das Modell nutzen kann. Rechner mit Apple Silicon teilen den Speicher zwischen Prozessor und Grafik und eignen sich deshalb gut; Server mit NVIDIA-Grafikkarte sind die andere Möglichkeit. Unsere Richtgrößen:</p>
+      <div class="tabelle"><table>
+        <thead><tr><th>Größe</th><th>aktive Personen (Schätzung)</th><th>Gerät</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>bis 10</td><td>Mac mini, 32 GB</td></tr>
+          <tr><td>M</td><td>11 bis 30</td><td>Mac mini mit Pro-Chip, 64 GB</td></tr>
+          <tr><td>L</td><td>31 bis 80</td><td>Mac Studio mit Max-Chip, 128 GB</td></tr>
+          <tr><td>XL</td><td>81 bis 250</td><td>2 Mac Studio, Linux-Gateway</td></tr>
+        </tbody>
+      </table></div>
+      <p>Gemessen ist bisher nur der Mac mini mit 32 GB; die übrigen Werte sind Schätzungen. GPU-Server haben wir noch nicht mit Kundenhardware geprüft. Details unter <a href="/doku/hardware.html">Hardware und Modelle</a>.</p>
+
+      <h2 id="tempo">Wie schnell?</h2>
+      <p>Auf einem Mac mini mit 32 GB haben wir sechs gleichzeitige Personen mit je fünf gemischten Anfragen gemessen: alle 30 erfolgreich, Median 2,5 s, p90 18 s. Kurze Fragen sind also flott, lange Texte und viele gleichzeitige Anfragen brauchen spürbar länger. Engpass ist immer der Modellrechner.</p>
+
+      <h2 id="kosten">Ist lokal billiger?</h2>
+      <p>Nicht automatisch. Die Hardware kostet, Cloud-Modelle sind bei kleinen Mengen oft günstig. Einen Kostenvorteil lokaler KI haben wir nicht belegt. Der Hauptgrund für lokale KI ist die Kontrolle über die Daten.</p>
+
+      <h2 id="grenzen">Grenzen</h2>
+      <ul>
+        <li>Lokale Modelle sind schwächer als die großen Cloud-Modelle und lassen manchmal Teile einer Aufgabe aus.</li>
+        <li>Lange Dokumente dauern lokal länger.</li>
+        <li>Betrieb, Updates und Überwachung brauchen jemanden, der sich kümmert, zum Beispiel Ihr Systemhaus.</li>
+      </ul>
+
+      <h2 id="mischung">Lokal und Cloud kombinieren</h2>
+      <p>Raetis entscheidet je Anfrage: Vertrauliches beantwortet das lokale Modell, Allgemeines darf, wenn Sie es erlauben, an ein stärkeres Cloud-Modell. Die Prüfung ist streng, aber keine Garantie, und sie hält im Zweifel lokal; in unserer Abnahme blieben deshalb auch alle 72 langen harmlosen Texte im Haus. Was gemessen ist, steht unter <a href="/sicherheit.html">Sicherheit</a>; was rechtlich zu klären ist, unter <a href="/ratgeber/ki-datenschutz-unternehmen.html">KI im Unternehmen einführen</a>.</p>
+      <p><a class="knopf" href="/funktionen.html">Funktionen von Raetis</a> <a class="knopf zweit" href="/systemhaeuser.html">Für Systemhäuser</a></p>
+    </div>
+  </div>
+</section>

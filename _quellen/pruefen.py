@@ -13,6 +13,7 @@ Geprüft wird:
   4. Keine Formulierung aus der Verbotsliste (bekannte Übertreibungen).
   5. Keine höhere Versionsnummer als die ausgelieferte, außer in Abschnitten mit data-geplant (Versionsseite); diese
      müssen hidden sein, solange die Version nicht ausgeliefert ist.
+  5c. Interne Links und Anker führen nicht ins Leere.
   6. sitemap.xml enthält jede indexierbare Seite; robots.txt verweist auf die Sitemap.
   Mit --produkt zusätzlich: __version__, oberster CHANGELOG-Eintrag (Version und Datum), jede Kernzahl im Produkt-Dokument,
   Anzahl der Compliance-Vorlagen.
@@ -111,6 +112,19 @@ def pruefe_website(produkt):
                 melde('%s: Abschnitt für %s ist sichtbar, ausgeliefert ist %s' % (p, m.group(1), v))
             if vtupel(m.group(1)) <= vtupel(v):
                 melde('%s: Abschnitt für %s ist noch als geplant markiert (Release nachziehen)' % (p, m.group(1)))
+
+    # 5c. interne Links zeigen auf vorhandene Dateien und Anker
+    for p, s in roh.items():
+        for ziel in set(re.findall(r'href="(/[^"#?]*)(?:#([^"]*))?"', s)):
+            pfad, anker = ziel
+            datei = pfad.lstrip('/') or 'index.html'
+            if datei.endswith('/'):
+                datei += 'index.html'
+            voll = os.path.join(WURZEL, datei)
+            if not os.path.exists(voll):
+                melde('%s: Link auf %s führt ins Leere' % (p, pfad))
+            elif anker and datei.endswith('.html') and not re.search(r'id="%s"' % re.escape(anker), open(voll, encoding='utf-8').read()):
+                melde('%s: Anker %s#%s fehlt' % (p, pfad, anker))
 
     # 6. Sitemap und robots
     sitemap = open(os.path.join(WURZEL, 'sitemap.xml'), encoding='utf-8').read()
