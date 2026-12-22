@@ -572,6 +572,7 @@ pre:hover .kopier,.kopier:focus-visible{opacity:1}
 
 /* Änderungsprotokoll */
 .versionen{position:relative;max-width:46em}
+.version[hidden]{display:none}
 .version{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line)}
 .version .v{font-family:var(--mono);font-size:15px;color:var(--text)}
 .version .v small{display:block;color:var(--text-3);font-family:var(--sans);font-size:14px;margin-top:4px}

@@ -11,7 +11,8 @@ Geprüft wird:
   2. Die ausgelieferten HTML-Seiten entsprechen genau dem, was bauen.py aus _quellen/seiten erzeugt (nicht vergessen zu bauen).
   3. Jede Kernzahl aus produkt.json (regulärer Ausdruck) steht auf den genannten Seiten.
   4. Keine Formulierung aus der Verbotsliste (bekannte Übertreibungen).
-  5. Keine höhere Versionsnummer als die ausgelieferte, außer in Abschnitten mit data-geplant (Versionsseite).
+  5. Keine höhere Versionsnummer als die ausgelieferte, außer in Abschnitten mit data-geplant (Versionsseite); diese
+     müssen hidden sein, solange die Version nicht ausgeliefert ist.
   6. sitemap.xml enthält jede indexierbare Seite; robots.txt verweist auf die Sitemap.
   Mit --produkt zusätzlich: __version__, oberster CHANGELOG-Eintrag (Version und Datum), jede Kernzahl im Produkt-Dokument,
   Anzahl der Compliance-Vorlagen.
@@ -102,6 +103,14 @@ def pruefe_website(produkt):
             gefunden = (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0))
             if gefunden[0] in (3, 4, 5) and gefunden > vtupel(v):
                 melde('%s: Version %s erwähnt, ausgeliefert ist %s („%s“)' % (p, m.group(0), v, kontext.strip()))
+
+    # 5b. vorbereitete Abschnitte künftiger Versionen bleiben unsichtbar
+    for p, s in roh.items():
+        for m in re.finditer(r'<[a-z]+\b[^>]*data-geplant="([\d.]+)"[^>]*>', s):
+            if vtupel(m.group(1)) > vtupel(v) and not re.search(r'\bhidden\b', m.group(0)):
+                melde('%s: Abschnitt für %s ist sichtbar, ausgeliefert ist %s' % (p, m.group(1), v))
+            if vtupel(m.group(1)) <= vtupel(v):
+                melde('%s: Abschnitt für %s ist noch als geplant markiert (Release nachziehen)' % (p, m.group(1)))
 
     # 6. Sitemap und robots
     sitemap = open(os.path.join(WURZEL, 'sitemap.xml'), encoding='utf-8').read()
