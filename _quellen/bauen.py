@@ -17,7 +17,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUELLE = os.path.join(WURZEL, '_quellen', 'seiten')
 DOMAIN = 'https://raetis.at'
 VERSION = '4.3.0'
-KONTAKT = 'laurenz.aitzetmueller@gmail.com'
+KONTAKT = 'office@raetis.at'
 
 NAV = [('start', '/', 'Produkt'), ('funktionen', '/funktionen.html', 'Funktionen'), ('sicherheit', '/sicherheit.html', 'Sicherheit'),
        ('systemhaeuser', '/systemhaeuser.html', 'Für Systemhäuser'), ('doku', '/doku/', 'Doku'), ('changelog', '/changelog.html', 'Versionen'),
