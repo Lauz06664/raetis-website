@@ -1,6 +1,6 @@
 <!--
 titel: Versionen und Änderungen
-beschreibung: Was sich in Raetis geändert hat: Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
+beschreibung: Was sich in Raetis geändert hat: Version 4.3 vom 23.12.2026 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
 pfad: changelog.html
 nav: changelog
 art: seite
@@ -14,7 +14,15 @@ art: seite
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.2.1<small>23.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.3.0<small>23.12.2026</small></div><div>
+      <h2 class="v-titel">Schutz vor präparierten Dokumenten, Rechenprüfung</h2>
+      <ul>
+        <li><strong>Sicherheit:</strong> Ein präpariertes Firmendokument konnte die KI dazu bringen, Internes in eine fremde Bildadresse zu schreiben; Open WebUI hätte sie ohne Klick geladen. Gefunden im eigenen Angriffstest. Raetis entfernt solche Bilder und Links jetzt aus Antworten. Betroffen waren alle Versionen bis 4.2.1 mit Open WebUI, nicht der Firmen-Chat.</li>
+        <li><strong>Rechenprüfung:</strong> Ausgeschriebene Rechenschritte werden nachgerechnet. Stimmt etwas nicht, versucht es das lokale Modell noch einmal, sonst steht eine Korrektur unter der Antwort. Ob der Lösungsweg stimmt, prüft Raetis nicht.</li>
+        <li><strong>Aufträge mit eigenen Angaben:</strong> Briefe und Listen mit allen Angaben in der Frage werden erledigt, statt mit „kein Firmendokument“ beantwortet.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.2.1<small>23.12.2026</small></div><div>
       <h2 class="v-titel">Dokumentsuche repariert</h2>
       <ul>
         <li><strong>Dokumentsuche:</strong> In manchen Einrichtungen fiel die Suche nach Bedeutung still aus, und unpassende Dokumente hingen an der Frage. Das ist behoben. Fällt die Suche aus, warnt jetzt die Startseite der Verwaltung.</li>
