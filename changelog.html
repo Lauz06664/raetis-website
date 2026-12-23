@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versionen und Änderungen – Raetis</title>
-<meta name="description" content="Was sich in Raetis geändert hat: Version 4.0.1 vom 19.12.2026, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta name="description" content="Was sich in Raetis geändert hat: Version 4.1.0 vom 23.12.2026 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 
 <link rel="canonical" href="https://raetis.at/changelog.html">
 <meta property="og:title" content="Versionen und Änderungen – Raetis">
-<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.0.1 vom 19.12.2026, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.1.0 vom 23.12.2026 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/changelog.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -51,7 +51,22 @@
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.0.1<small>19.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.1.0<small>23.12.2026</small></div><div>
+      <h2 class="v-titel">Lokal und Cloud im selben Chat, mehr Schutz bei „nur extern“</h2>
+      <ul>
+        <li><strong>Ein Chat für alles:</strong> Nach einer internen Frage darf eine eigenständige allgemeine Frage wieder in die Cloud, ohne den internen Verlauf. Hängt sie am Internen oder ist das unsicher, bleibt sie lokal. Unter jeder Antwort steht, wo sie entstand, warum und welcher Verlauf mitging.</li>
+        <li><strong>Nur extern:</strong> Interne Anfragen gehen erst hinaus, wenn die Person den Text mit ersetzten Namen gesehen und bestätigt hat. Über Open WebUI und die API werden sie abgelehnt.</li>
+        <li><strong>Vertraulichkeitsvermerke</strong> im Text sperren die Cloud in jeder Betriebsart, auch in vielen anderen Sprachen.</li>
+        <li><strong>Lange Dokumente:</strong> Vor einer Freigabe wird jeder Abschnitt geprüft; harmlose Texte bleiben seltener unnötig lokal.</li>
+        <li><strong>Partnerzugang</strong> für Systemhäuser: Betriebszahlen und Abrechnung, ohne Fragen, Antworten, Dokumente oder Namen.</li>
+        <li><strong>Ordner-Abgleich:</strong> Dokumente aus einem Ordner auf dem Dateiserver kommen automatisch in die Suche, nur lesend und mit fester Gruppe. Neu lesbar: Excel ohne Makros und CSV.</li>
+        <li><strong>Verwaltung:</strong> Menü nach Aufgaben mit Suche, offene Punkte und Störungen auf der Startseite.</li>
+        <li><strong>Betrieb:</strong> Installation mit einem Befehl, auch offline; Updates mit Vorabtest und Rückweg; Überwachung mit Benachrichtigung.</li>
+        <li><strong>Cloud:</strong> täglicher Abgleich des Modellkatalogs, Kosten nach tatsächlicher Abrechnung. Die mitgelieferten Preise früherer Versionen waren Beispielwerte und teils viel zu hoch.</li>
+        <li><strong>Schneller:</strong> Die Prüfung bewertet denselben Text je Anfrage nur noch einmal.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.0.1<small>19.12.2026</small></div><div>
       <h2 class="v-titel">Fehlerbehebungen nach 4.0</h2>
       <ul>
         <li><strong>Open WebUI ohne externe Einbettung:</strong> Die Dienstvorlage konnte hochgeladene Chat-Dateien ohne Netzsperre an einen externen Einbettungsdienst schicken. Neu gehen Dateien nur noch als Teil der Anfrage an Raetis und werden dort geprüft; externe Standardadressen sind gesperrt. Bestehende Installationen ziehen die Vorlage nach, die Übergabeprüfung meldet alte Einstellungen.</li>
@@ -124,7 +139,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.1.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

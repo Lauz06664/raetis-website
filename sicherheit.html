@@ -70,9 +70,9 @@
     </nav>
     <div class="inhalt">
       <h2 id="pruefung">Prüfung je Anfrage</h2>
-      <p>Bevor eine Anfrage die Cloud überhaupt erreichen kann, durchläuft sie mehrere Stufen. Harte Leitplanken gelten zuerst und lassen sich nicht übersteuern: Cloud aus, vertrauliche Dokumente, ein an lokal gebundener Verlauf, österreichische Kennnummern, vermutete Passwörter und Schlüssel, die Sperrliste der Firma und jeder Fehler.</p>
+      <p>Bevor eine Anfrage die Cloud überhaupt erreichen kann, durchläuft sie mehrere Stufen. Harte Leitplanken gelten zuerst und lassen sich nicht übersteuern: Cloud aus, vertrauliche Dokumente, Vertraulichkeitsvermerke im Text, Fragen, die am internen Teil eines Gesprächs hängen, österreichische Kennnummern, vermutete Passwörter und Schlüssel, die Sperrliste der Firma und jeder Fehler.</p>
       <p>Danach entscheidet das eigene Raetis-Modell. Es läuft lokal, wurde nur mit synthetischen Daten trainiert und wägt Merkmale aus festen Regeln, einer Vorprüfung auf Tricks wie Base64 oder Leetspeak und der PII-Erkennung Presidio ab. Erkannte Personendaten werden durch Platzhalter ersetzt (Pseudonymisierung, keine Anonymisierung); die Antwort wird erst bei Ihnen zurückübersetzt.</p>
-      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In der blinden Abnahme von Version 4.0 am 18.12.2026 ging keine von 255 internen Testanfragen nach außen. 92 von 255 harmlosen blieben trotzdem lokal, darunter alle 72 langen; lange Dokumente bleiben deshalb derzeit meist lokal. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
+      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In den Blindtests zu Version 4.1 (22. und 23.12.2026) ging keine von 290 internen Testanfragen nach außen. Harmlose Anfragen blieben oft trotzdem lokal: 72 von 190 im gemischten Test, 53 von 100 bei langen Texten. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
       <p>Jede Firma wählt den Prüfmodus selbst: „Raetis-Wächter“ (ausgewogen, Standard) oder „Wortliste“ (streng, dann bleiben auch viele harmlose Fragen lokal). Lockern darf nur der Owner, und nur mit dem Haken „Restrisiko verstanden und dokumentiert“. Jede Änderung steht im Audit.</p>
 
       <h2 id="cloud">Cloud-Datenschutz</h2>
@@ -90,7 +90,7 @@
       <h2 id="dsgvo">DSGVO</h2>
       <ul>
         <li><strong>Pseudonymisierung ist keine Anonymisierung.</strong> Daten mit Platzhaltern gelten rechtlich weiter als personenbezogen. Unsere Vorlagen gehen deshalb davon aus, dass personenbezogene Daten verarbeitet werden.</li>
-        <li><strong>Besondere Kategorien (Art. 9 und 10).</strong> Gesundheits-, Gewerkschafts- oder Strafdaten soll das persönliche Gedächtnis nicht speichern; der Gedächtnis-Wächter lehnt solche Notizen ab. In der Abnahme 4.0 landete keines von 143 Geheimnissen im Gedächtnis; Art.-9-Fälle enthielt dieser Prüfsatz nicht. Frühere Messungen zeigen, dass frei umschriebene Angaben ohne typisches Stichwort durchrutschen können.</li>
+        <li><strong>Besondere Kategorien (Art. 9 und 10).</strong> Gesundheits-, Gewerkschafts- oder Strafdaten soll das persönliche Gedächtnis nicht speichern; der Gedächtnis-Wächter lehnt solche Notizen ab. In den Blindtests zu 4.1 landete keine von 80 Notizen mit besonderen Kategorien im Gedächtnis, aber 1 von 75 Geheimnissen (das Versteck eines Ersatzschlüssels; seither gesperrt). Frühere Messungen zeigen, dass frei umschriebene Angaben ohne typisches Stichwort durchrutschen können.</li>
         <li><strong>Betroffenenrechte.</strong> Export und Löschung je Person sind als Befehl und in der Verwaltung vorhanden.</li>
         <li><strong>Rollen.</strong> Die Kundenfirma ist Verantwortliche. Betreibt ein Systemhaus die Installation, ist es Auftragsverarbeiter. Die Cloud ist nur bei eingeschalteter Cloud Unterauftragsverarbeiter.</li>
         <li><strong>Compliance-Paket.</strong> 10 Vorlagen: AVV, TOMs, Datenschutz-Folgenabschätzung, Verarbeitungsverzeichnis, Unterauftragsverarbeiter mit Transfer-Folgenabschätzung, Infoblatt für Mitarbeitende, Eckpunkte Betriebsvereinbarung, KI-Kurzschulung, Nutzungsbedingungen und Zweckbestimmung, Ablauf bei Datenpannen. Nicht anwaltlich geprüft, offene Stellen sind markiert.</li>
@@ -143,7 +143,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.1.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

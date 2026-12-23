@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cloud-Datenschutz","description":"Cloud in Raetis: nur über OpenRouter, Stufen Streng, Flexibel und Erweitert, Anbietersperren, gebundene Freigaben, Monatsbudget und Restrisiken.","url":"https://raetis.at/doku/cloud.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.0.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Cloud-Datenschutz","item":"https://raetis.at/doku/cloud.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cloud-Datenschutz","description":"Cloud in Raetis: nur über OpenRouter, Stufen Streng, Flexibel und Erweitert, Anbietersperren, gebundene Freigaben, Monatsbudget und Restrisiken.","url":"https://raetis.at/doku/cloud.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.1.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Cloud-Datenschutz","item":"https://raetis.at/doku/cloud.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -65,15 +65,15 @@
   <h2 id="anbieter-sperren">Anbieter sperren</h2>
   <p>Die Sperrliste nimmt genaue OpenRouter-Anbieterkennungen auf. Raetis übermittelt sie bei jeder Anfrage und blockiert zusätzlich passende Hostnamen und Modellpräfixe. Konzernzugehörigkeit oder Aliasnamen werden nicht automatisch ermittelt.</p>
   <h2 id="kosten">Kosten</h2>
-  <p>Ein Monatsbudget je Firma begrenzt die Cloud-Kosten. Jede Anfrage reserviert vorab, nach der Antwort wird auf die echten Kosten korrigiert. Kosten von Fehlversuchen stehen mit den Werten des Anbieters im Protokoll. Bei ausgeschöpftem Budget bleibt alles lokal.</p>
-  <h2 id="katalog-pruefen">Katalog prüfen</h2>
-  <p>Auf Klick des Owners ruft Raetis die öffentliche Modellliste von OpenRouter ab, ohne Chatdaten. Eine Listung belegt weder die Verfügbarkeit mit ZDR noch Löschfristen.</p>
-  <div class="kasten c"><p><b>Restrisiko:</b> Die Stufen sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht. Auch mit ZDR-Anforderung lässt OpenRouter je nach Kontoeinstellung Anbieter zu, die Anfragen zur Missbrauchsprüfung aufbewahren dürfen (laut OpenRouter-Dokumentation, Stand 22.12.2026, bei Google bis zu 90 Tage). Wer das ausschließen will, stellt im OpenRouter-Konto unter Privacy „ZDR only“ ein; Raetis prüft diese Kontoeinstellung nicht. Ob ein Modell einen ZDR-Endpunkt hat, pflegt der Betreiber im Katalog von Hand.</p></div>
+  <p>Ein Monatsbudget je Firma begrenzt die Cloud-Kosten. Jede Anfrage reserviert vorab, nach der Antwort wird auf die echten Kosten korrigiert. Gebucht wird der Betrag, den OpenRouter meldet, auch bei Fehlversuchen mit Nutzungsangabe. Bei ausgeschöpftem Budget bleibt alles lokal.</p>
+  <h2 id="katalog-aktuell-halten">Katalog aktuell halten</h2>
+  <p>Bei erlaubter Cloud gleicht Raetis seinen Katalog etwa täglich mit den öffentlichen Listen von OpenRouter ab, ohne Chatdaten. Höhere Preise, weggefallene Modelle und fehlende ZDR-Endpunkte wirken sofort. Niedrigere Preise und neue Modelle erscheinen als Vorschlag und brauchen eine Freigabe. Eine Listung belegt keine Löschfristen.</p>
+  <div class="kasten c"><p><b>Restrisiko:</b> Die Stufen sind Anforderungen an OpenRouter. Ob die Anbieter dahinter sie einhalten, prüft Raetis nicht. Auch mit ZDR-Anforderung lässt OpenRouter je nach Kontoeinstellung Anbieter zu, die Anfragen zur Missbrauchsprüfung aufbewahren dürfen (laut OpenRouter-Dokumentation, Stand 22.12.2026, bei Google bis zu 90 Tage). Wer das ausschließen will, stellt im OpenRouter-Konto unter Privacy „ZDR only“ ein; Raetis prüft diese Kontoeinstellung nicht.</p></div>
 </div>
 
     <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/datenschutzpruefung.html"><small>Zurück</small>Datenschutzprüfung</a><a class="n" href="/doku/grenzen.html"><small>Weiter</small>Bekannte Grenzen</a></nav>
   </article>
-  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#einschalten">Einschalten</a><a href="#stufen">Stufen</a><a href="#anbieter-sperren">Anbieter sperren</a><a href="#kosten">Kosten</a><a href="#katalog-pruefen">Katalog prüfen</a></aside>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#einschalten">Einschalten</a><a href="#stufen">Stufen</a><a href="#anbieter-sperren">Anbieter sperren</a><a href="#kosten">Kosten</a><a href="#katalog-aktuell-halten">Katalog aktuell halten</a></aside>
 </div>
 </main>
 <footer class="fuss">
@@ -89,7 +89,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.1.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

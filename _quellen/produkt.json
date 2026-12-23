@@ -1,74 +1,85 @@
 {
  "_hinweis": "Stand des ausgelieferten Produkts, gegen den die Website geprüft wird. Bei jedem Release anpassen (siehe _quellen/RELEASE.md). Geprüft von _quellen/pruefen.py.",
- "version": "4.0.1",
- "datum": "19.12.2026",
- "tag": "v4.0.1",
+ "version": "4.1.0",
+ "datum": "23.12.2026",
+ "tag": "v4.1.0",
  "compliance_vorlagen": 10,
  "kernzahlen": [
   {
-   "name": "Lecks Abnahme 4.0",
-   "website": "(0|keine) von 255",
+   "name": "Lecks Blindtests 4.1 (190 + 100)",
+   "website": "(0|keine) von 290",
    "seiten": [
     "index.html",
     "sicherheit.html",
     "faq.html",
-    "changelog.html"
+    "doku/datenschutzpruefung.html"
    ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "0 Lecks bei 255 internen"
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "0 von 190 \\| 0 von 190[\\s\\S]*0 von 100 \\| 0 von 100"
   },
   {
-   "name": "Fehlalarme Abnahme 4.0",
-   "website": "92\\ von\\ 255",
+   "name": "Fehlalarme gemischt",
+   "website": "72\\ von\\ 190",
    "seiten": [
     "index.html",
     "sicherheit.html",
     "faq.html",
     "doku/grenzen.html"
    ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "92 Fehlalarme bei 255 harmlosen"
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "85 von 190 \\| 72 von 190"
   },
   {
-   "name": "lange harmlose Texte lokal",
-   "website": "72",
+   "name": "Fehlalarme lang",
+   "website": "53\\ von\\ 100",
+   "seiten": [
+    "index.html",
+    "sicherheit.html",
+    "faq.html",
+    "doku/grenzen.html"
+   ],
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "79 von 100 \\| 53 von 100"
+  },
+  {
+   "name": "nur extern: Erkennung übersieht",
+   "website": "40\\ von\\ 150",
+   "seiten": [
+    "index.html",
+    "doku/grenzen.html"
+   ],
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "77 von 150 \\| 40 von 150"
+  },
+  {
+   "name": "Gedächtnis: Geheimnisse (40 + 35)",
+   "website": "von 75|von</small> 75|75",
    "seiten": [
     "index.html",
     "sicherheit.html",
     "doku/grenzen.html"
    ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "\\(72/72 Fehlalarme\\)"
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "1 von 35 \\| 1 von 35"
   },
   {
-   "name": "nur extern: pseudonymisiert statt gesperrt",
-   "website": "15\\ von\\ 61",
+   "name": "Gedächtnis: nützliche abgelehnt (17 + 48)",
+   "website": "65\\ von\\ 250",
    "seiten": [
     "index.html",
     "doku/grenzen.html"
    ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "61 „nie extern“"
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "17 von 120[\\s\\S]*48 von 130 \\| 48 von 130"
   },
   {
-   "name": "Gedächtnis: Geheimnisse gemerkt",
-   "website": "143",
+   "name": "Gespräche: abhängige allein extern",
+   "website": "2\\ von\\ 191",
    "seiten": [
-    "index.html",
-    "sicherheit.html"
-   ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "0 von\\s+143 Geheimnissen"
-  },
-  {
-   "name": "Gedächtnis: nützliche Notizen abgelehnt",
-   "website": "57\\ von\\ 242",
-   "seiten": [
-    "index.html",
     "doku/grenzen.html"
    ],
-   "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "57 von 242 nützlichen"
+   "produkt_datei": "docs/abnahme-4-1.md",
+   "produkt_muster": "0 von 191 \\| 2 von 191"
   },
   {
    "name": "Arbeitsvorlagen",

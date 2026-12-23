@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzprüfung – Raetis</title>
-<meta name="description" content="Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Abnahme 4.0.">
+<meta name="description" content="Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Blindtests zu 4.1.">
 
 <link rel="canonical" href="https://raetis.at/doku/datenschutzpruefung.html">
 <meta property="og:title" content="Datenschutzprüfung – Raetis">
-<meta property="og:description" content="Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Abnahme 4.0.">
+<meta property="og:description" content="Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Blindtests zu 4.1.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/doku/datenschutzpruefung.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Datenschutzprüfung","description":"Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Abnahme 4.0.","url":"https://raetis.at/doku/datenschutzpruefung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.0.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Datenschutzprüfung","item":"https://raetis.at/doku/datenschutzpruefung.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Datenschutzprüfung","description":"Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Blindtests zu 4.1.","url":"https://raetis.at/doku/datenschutzpruefung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.1.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Datenschutzprüfung","item":"https://raetis.at/doku/datenschutzpruefung.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -64,7 +64,7 @@
   <div class="tabelle"><table>
     <thead><tr><th>Modus</th><th>Verhalten</th><th>Messung (erfundene Testsätze)</th></tr></thead>
     <tbody>
-      <tr><td><strong>Raetis-Wächter</strong> (Standard, ausgewogen)</td><td>Das eigene Raetis-Modell entscheidet; feste Regeln, eine Vorprüfung auf Tricks wie Base64 oder Leetspeak und Presidio liefern Merkmale. Statistisch, kann sich irren.</td><td>Abnahme 4.0, blind: 0 von 255 internen durchgelassen; 92 von 255 harmlosen lokal, davon alle 72 langen</td></tr>
+      <tr><td><strong>Raetis-Wächter</strong> (Standard, ausgewogen)</td><td>Das eigene Raetis-Modell entscheidet; feste Regeln, eine Vorprüfung auf Tricks wie Base64 oder Leetspeak und Presidio liefern Merkmale. Statistisch, kann sich irren.</td><td>Blindtests 4.1: 0 von 290 internen durchgelassen; 72 von 190 harmlosen lokal, bei langen Texten 53 von 100</td></tr>
       <tr><td><strong>Wortliste</strong> (streng)</td><td>Nur Fragen, deren Wörter alle auf der Wortliste stehen, dürfen nach extern. Im Zweifel lokal.</td><td>0 von 80 sensiblen durchgelassen, aber nur 1 von 80 harmlosen extern</td></tr>
     </tbody>
   </table></div>
@@ -79,12 +79,14 @@
   <h2 id="platzhalter">Platzhalter</h2>
   <p>Erkannt und ersetzt werden Namen aus dem Firmenverzeichnis, E-Mail-Adressen, IBAN, Telefonnummern und Anschriften. Je vollständiger das Firmenverzeichnis mit Personen-, Kunden- und Lieferantennamen ist, desto mehr Namen werden erkannt. Seit 4.0 hält das Raetis-Modell Anfragen mit Personennamen meist ganz lokal; ersetzt hinaus gehen vor allem Anfragen, deren übriger Inhalt allgemein ist. Ersetzte Daten bleiben personenbezogen: Pseudonymisierung ist keine Anonymisierung. Die Rückübersetzung passiert lokal.</p>
   <h2 id="laenge">Länge</h2>
-  <p>Die maximale Länge einer Cloud-Frage ist im Modus Wortliste eine harte Grenze. Im Raetis-Wächter ist Länge nur ein Hinweis; lange Texte stuft das Modell derzeit vorsichtig ein und lässt sie lokal.</p>
+  <p>Die maximale Länge einer Cloud-Frage ist im Modus Wortliste eine harte Grenze. Im Raetis-Wächter ist Länge nur ein Hinweis. Vor der Freigabe eines langen Texts wird jeder Abschnitt geprüft; etwa die Hälfte der harmlosen langen Texte bleibt trotzdem lokal.</p>
+  <h2 id="gespraeche">Gespräche</h2>
+  <p>Jede Nachricht trägt ihre Herkunft. Eine eigenständige neue Frage darf auch nach einer internen wieder in die Cloud, dann ohne den internen Verlauf. Hängt sie am Internen oder ist das unsicher, bleibt sie lokal. Unmittelbar vor dem Senden prüft Raetis, dass nichts aus lokalen Nachrichten in der Anfrage steckt.</p>
 </div>
 
     <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/hardware.html"><small>Zurück</small>Hardware und Modelle</a><a class="n" href="/doku/cloud.html"><small>Weiter</small>Cloud-Datenschutz</a></nav>
   </article>
-  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#leitplanken-zuerst">Leitplanken zuerst</a><a href="#pruefmodi">Prüfmodi</a><a href="#regeln-fuer-den-owner">Regeln für den Owner</a><a href="#platzhalter">Platzhalter</a><a href="#laenge">Länge</a></aside>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#leitplanken-zuerst">Leitplanken zuerst</a><a href="#pruefmodi">Prüfmodi</a><a href="#regeln-fuer-den-owner">Regeln für den Owner</a><a href="#platzhalter">Platzhalter</a><a href="#laenge">Länge</a><a href="#gespraeche">Gespräche</a></aside>
 </div>
 </main>
 <footer class="fuss">
@@ -100,7 +102,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.1.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

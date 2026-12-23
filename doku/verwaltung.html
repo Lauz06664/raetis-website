@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.0.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.1.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -57,20 +57,24 @@
       <tr><td><strong>Owner</strong></td><td>alles für die eigene Firma, insbesondere Datenschutz: Prüfmodus, Cloud, Cloud-Datenschutzstufe, Betriebsprofil, KI-Kompetenz-Pflicht, Integrationsschlüssel</td></tr>
       <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll</td></tr>
       <tr><td><strong>Benutzer</strong></td><td>chatten, eigenes Protokoll ohne Texte, Gedächtnis, Passwort</td></tr>
+      <tr><td><strong>Partner</strong> (seit 4.1)</td><td>Zugang für das betreuende Systemhaus: Betriebsstatus und Monatsabschlüsse. Keine Fragen, Antworten, Dokumente, Gruppen oder Namen. Anmeldung mit Einmalcode, immer mit Ablaufdatum, Vergabe nur durch den Owner</td></tr>
     </tbody>
   </table></div>
   <h2 id="bereiche-der-verwaltung">Bereiche der Verwaltung</h2>
   <div class="tabelle"><table>
     <thead><tr><th>Gruppe</th><th>Seiten</th></tr></thead>
     <tbody>
-      <tr><td>Übersicht</td><td>Übersicht, Statistik, Nutzen, Abrechnung</td></tr>
-      <tr><td>Zugang</td><td>Benutzer, Gruppen, API-Schlüssel, Personen (Auskunft und Löschung)</td></tr>
-      <tr><td>Wissen</td><td>Dokumente, Schutzstufen, Dokumentsuche, Arbeitsvorlagen</td></tr>
-      <tr><td>Betrieb</td><td>Systemhaus-Dashboard, Modell-Pool, Rechner und Knoten, Modellwahl, Protokoll, Kosten, Audit</td></tr>
-      <tr><td>Regeln</td><td>Richtlinie (Datenschutzprüfung, Cloud, Wortliste, Sperrliste, Firmenverzeichnis), KI-Kompetenz</td></tr>
-      <tr><td>Weitere</td><td>Cloud-Datenschutz, KI einrichten, Optimizer, Betriebsprofil</td></tr>
+      <tr><td>Übersicht</td><td>Offene Aufgaben und Warnungen, häufige Wege, technischer Stand, Suche über alle Seiten</td></tr>
+      <tr><td>Personen und Zugang</td><td>Benutzer, Gruppen, API-Schlüssel, Partnerzugang, Auskunft und Löschung</td></tr>
+      <tr><td>Dokumente</td><td>Dokumente, Ordner-Abgleich, Schutzstufen, Arbeitsvorlagen, Dokumentsuche</td></tr>
+      <tr><td>Datenschutz und Cloud</td><td>Richtlinie (Datenschutzprüfung, Cloud, Wortliste, Sperrliste, Firmenverzeichnis), Cloud-Datenschutz, KI-Kompetenz</td></tr>
+      <tr><td>KI-Modelle und Budget</td><td>Modelle und Budget, KI einrichten, Modellwahl, Betriebsprofil, Optimizer</td></tr>
+      <tr><td>Betrieb und Störungen</td><td>Betriebsstatus, Rechner und Katalog, KI-Server, Protokoll, Audit</td></tr>
+      <tr><td>Zahlen und Abrechnung</td><td>Statistik, Nutzen, Kosten, Abrechnung</td></tr>
     </tbody>
   </table></div>
+  <h2 id="ordner-abgleich">Ordner-Abgleich</h2>
+  <p>Seit 4.1 übernimmt Raetis Dokumente aus einem Ordner auf dem Dateiserver, nur lesend und je Ordner mit genau einer Gruppe. Den Ordner trägt die IT in der Konfiguration ein, bestätigt wird er in der Verwaltung.</p>
   <h2 id="nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</h2>
   <p>„Auf einen Blick“ für die Geschäftsführung: aktive Personen, Anfragen, im Haus gebliebene Anfragen, ersetzte Personendaten, lokal und Cloud, Cloud-Kosten, Budget, Schulungsstand und eine geschätzte Zeitersparnis. Der Monatsbericht steht als PDF und Druckansicht bereit; der Abruf wird im Audit vermerkt.</p>
   <p>Keine Auswertung einzelner Personen, keine Ranglisten, Gruppen erst ab fünf aktiven Personen. Die Zeitersparnis ist eine Schätzung (erfolgreiche Anfragen mal Minuten je Anfrage, Standard 3,0), kein Messwert.</p>
@@ -88,7 +92,7 @@
 
     <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/sso.html"><small>Zurück</small>Anmeldung mit Microsoft Entra</a></nav>
   </article>
-  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#rollen">Rollen</a><a href="#bereiche-der-verwaltung">Bereiche der Verwaltung</a><a href="#nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</a><a href="#arbeitsvorlagen">Arbeitsvorlagen</a><a href="#ki-kompetenz">KI-Kompetenz</a><a href="#protokoll-und-audit">Protokoll und Audit</a><a href="#abrechnung-und-budget">Abrechnung und Budget</a><a href="#betroffenenrechte">Betroffenenrechte</a></aside>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#rollen">Rollen</a><a href="#bereiche-der-verwaltung">Bereiche der Verwaltung</a><a href="#ordner-abgleich">Ordner-Abgleich</a><a href="#nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</a><a href="#arbeitsvorlagen">Arbeitsvorlagen</a><a href="#ki-kompetenz">KI-Kompetenz</a><a href="#protokoll-und-audit">Protokoll und Audit</a><a href="#abrechnung-und-budget">Abrechnung und Budget</a><a href="#betroffenenrechte">Betroffenenrechte</a></aside>
 </div>
 </main>
 <footer class="fuss">
@@ -104,7 +108,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.0.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.1.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

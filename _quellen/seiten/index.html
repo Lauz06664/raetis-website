@@ -51,7 +51,7 @@ art: start
       </div>
     </figure>
 
-    <p class="held-fuss auftritt" style="--v:280ms"><span>Raetis {{VERSION}}, 19.12.2026</span><span>Cloud ab Werk ausgeschaltet</span><span>Betrieb durch Ihr IT-Systemhaus</span></p>
+    <p class="held-fuss auftritt" style="--v:280ms"><span>Raetis {{VERSION}}, 23.12.2026</span><span>Cloud ab Werk ausgeschaltet</span><span>Betrieb durch Ihr IT-Systemhaus</span></p>
   </div>
 </section>
 
@@ -228,7 +228,7 @@ art: start
 <script type="application/json" id="arten-daten">{
  "hybrid":{"titel":"Hybrid (Standard)","text":"Für Firmen mit eigener KI-Hardware und Cloud-Zugang. Jede Anfrage wird geprüft: Internes bleibt lokal, Allgemeines geht mit Platzhaltern in die Cloud.","fakten":[["Lokal","alles Interne, Firmendokumente, Gedächtnis"],["Cloud","nur Allgemeines, ausschließlich über OpenRouter"],["Ab Werk","Cloud aus, bis der Owner sie bestätigt"]],"wege":["team","lokal","cloud"],"sperren":[]},
  "lokal":{"titel":"Nur lokal","text":"Für höchste Vertraulichkeit und Berufsgeheimnisse. Keine Anfrage verlässt das Haus. Ohne eingerichtete Cloud läuft Raetis unter Linux zusätzlich netzgesperrt.","fakten":[["Lokal","alles"],["Cloud","nie"],["Netz","automatische Netzsperre (systemd), auch bei fehlender oder kaputter Konfiguration"]],"wege":["team","lokal"],"sperren":["cloud"]},
- "extern":{"titel":"Nur extern","text":"Für Firmen ohne KI-Hardware. Lokal laufen nur die Prüfung mit dem Raetis-Modell und Presidio. Interne Anfragen werden abgelehnt oder, nur nach ausdrücklicher Freigabe des Owners, pseudonymisiert gesendet: Erkannte Namen und Kennungen werden ersetzt, der übrige Inhalt geht hinaus.","fakten":[["Lokal","nur die Prüfung"],["Cloud","Allgemeines; Internes nur mit Owner-Freigabe"],["Gemessen","Abnahme 4.0: 15 von 61 Anfragen, die nie hinaus dürften, gingen pseudonymisiert statt gesperrt hinaus"]],"wege":["team","cloud"],"sperren":["lokal"]}
+ "extern":{"titel":"Nur extern","text":"Für Firmen ohne KI-Hardware. Lokal laufen nur die Prüfung mit dem Raetis-Modell und Presidio. Interne Anfragen werden abgelehnt oder, nur nach ausdrücklicher Freigabe des Owners, pseudonymisiert gesendet, und nur, wenn die Person den Text mit ersetzten Namen im Firmen-Chat gesehen und bestätigt hat. Der übrige Inhalt geht dann hinaus.","fakten":[["Lokal","nur die Prüfung"],["Cloud","Allgemeines; Internes nur mit Owner-Freigabe und Bestätigung je Anfrage"],["Gemessen","Blindtest 4.1: Die Erkennung allein übersah 40 von 150 Texten, die nie hinaus dürften. Deshalb entscheidet zusätzlich ein Mensch"]],"wege":["team","cloud"],"sperren":["lokal"]}
 }</script>
   </div>
 </section>
@@ -241,9 +241,9 @@ art: start
       <p style="margin-top:26px"><a class="knopf zweit" href="/doku/grenzen.html">Alle bekannten Grenzen</a></p>
     </div>
     <div class="zahlen">
-      <div class="zahl l zeige"><b>0 <small>von 255</small></b><span>internen Testanfragen gingen in der Abnahme von Version 4.0 nach außen (18.12.2026, blind gemessen).</span></div>
-      <div class="zahl zeige" style="--i:1"><b>92 <small>von 255</small></b><span>harmlosen Anfragen blieben trotzdem lokal. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität. Lange Texte blieben alle im Haus (72 von 72).</span></div>
-      <div class="zahl zeige" style="--i:2"><b>0 <small>von 143</small></b><span>Geheimnissen landeten im persönlichen Gedächtnis. Dafür lehnte der Wächter 57 von 242 nützlichen Notizen ab.</span></div>
+      <div class="zahl l zeige"><b>0 <small>von 290</small></b><span>internen Testanfragen gingen in den Blindtests zu Version 4.1 nach außen (22. und 23.12.2026).</span></div>
+      <div class="zahl zeige" style="--i:1"><b>72 <small>von 190</small></b><span>harmlosen Anfragen blieben trotzdem lokal, bei langen Texten 53 von 100. Solche Fehlalarme kosten keine Daten, nur Cloud-Qualität.</span></div>
+      <div class="zahl zeige" style="--i:2"><b>1 <small>von 75</small></b><span>Geheimnissen landete im persönlichen Gedächtnis (ein Schlüsselversteck; seither gesperrt). Dafür lehnte der Wächter 65 von 250 nützlichen Notizen ab.</span></div>
     </div>
   </div>
 </section>
