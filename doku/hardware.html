@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware für lokale KI: Server, Mac und Modelle – Raetis</title>
-<meta name="description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.">
+<meta name="description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S und M und gemessene Lastwerte.">
 
 <link rel="canonical" href="https://raetis.at/doku/hardware.html">
 <meta property="og:title" content="Hardware für lokale KI: Server, Mac und Modelle – Raetis">
-<meta property="og:description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.">
+<meta property="og:description" content="Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S und M und gemessene Lastwerte.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/doku/hardware.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Hardware und Modelle","description":"Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S bis XL und gemessene Lastwerte.","url":"https://raetis.at/doku/hardware.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.2.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Hardware und Modelle","item":"https://raetis.at/doku/hardware.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Hardware und Modelle","description":"Welche Hardware Raetis braucht, welche lokalen Modelle passen, Hardware-Pakete S und M und gemessene Lastwerte.","url":"https://raetis.at/doku/hardware.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.2.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Hardware und Modelle","item":"https://raetis.at/doku/hardware.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -64,10 +64,9 @@
   <div class="tabelle"><table>
     <thead><tr><th>Paket</th><th>Planwert aktive Personen</th><th>Gerät</th></tr></thead>
     <tbody>
-      <tr><td>S</td><td>bis 10</td><td>Mac mini, 32 GB</td></tr>
-      <tr><td>M</td><td>11 bis 30</td><td>Mac mini mit Pro-Chip, 64 GB</td></tr>
-      <tr><td>L</td><td>31 bis 80</td><td>Mac Studio mit Max-Chip, 128 GB</td></tr>
-      <tr><td>XL</td><td>81 bis 250</td><td>2 Mac Studio, Linux-Gateway, Switch, USV</td></tr>
+      <tr><td>S</td><td>bis 10</td><td>Mac mini, 24 GB</td></tr>
+      <tr><td>M</td><td>11 bis 30</td><td>Mac mini, 32 GB</td></tr>
+      <tr><td>größer</td><td>ab 31</td><td>auf Anfrage, mehrere Modellrechner sind noch nicht erprobt</td></tr>
     </tbody>
   </table></div>
   <p>Apple Silicon ist die Grundlage, weil wir nur dort echte Messungen haben. Server mit GPU sind möglich, aber noch nicht mit Kundenhardware geprüft. Preise und Konfiguration rechnen wir im Pilot mit den Konditionen des Systemhauses.</p>
@@ -76,7 +75,7 @@
     <li>Sechs gleichzeitige Nutzer mit je fünf gemischten Anfragen auf einem Mac mini mit 32 GB: alle 30 erfolgreich, Median 2,5 s, p90 18 s.</li>
     <li>Lasttest der Schicht mit 5, 10, 25 und 50 synthetischen Konten und simulierten Modellen (misst die Schicht, nicht die Modellkapazität).</li>
   </ul>
-  <div class="kasten"><p><b>Ehrlich:</b> Alle Nutzerzahlen für S bis XL sind Schätzungen. Mehrere Modellrechner sind nicht erprobt. Auf macOS ist der für Modelle nutzbare Speicheranteil begrenzt; vor jeder Auslieferung messen.</p></div>
+  <div class="kasten"><p><b>Ehrlich:</b> Alle Nutzerzahlen für S und M sind Schätzungen. Mehrere Modellrechner sind nicht erprobt. Auf macOS ist der für Modelle nutzbare Speicheranteil begrenzt; vor jeder Auslieferung messen.</p></div>
 </div>
 
     <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/installation.html"><small>Zurück</small>Installation und Betrieb</a><a class="n" href="/doku/datenschutzpruefung.html"><small>Weiter</small>Datenschutzprüfung</a></nav>
