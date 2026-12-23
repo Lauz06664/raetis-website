@@ -62,12 +62,12 @@
           <button type="button" role="tab" id="b-lokal" aria-controls="bp-lokal" aria-selected="true" class="wahl l"><span class="wahl-frage">Notiz an die Buchhaltung, mit IBAN</span><span class="wahl-ziel"><i class="zeichen l" aria-hidden="true"></i>bleibt im Haus</span></button>
           <button type="button" role="tab" id="b-cloud" aria-controls="bp-cloud" aria-selected="false" tabindex="-1" class="wahl c"><span class="wahl-frage">Was ist ein Deadlock in Datenbanken?</span><span class="wahl-ziel"><i class="zeichen c" aria-hidden="true"></i>darf in die Cloud</span></button>
         </div>
-        <p class="beleg-fuss">Nachgebaut aus dem Ergebnisfenster von Raetis 4.0. Werte aus der Aufnahme, Daten erfunden.</p>
+        <p class="beleg-fuss">Nachgebaut aus dem Ergebnisfenster von Raetis 4.1. Werte aus der Aufnahme, Daten erfunden.</p>
       </div>
       <div class="beleg-fenster">
         <div class="beleg-feld l" role="tabpanel" id="bp-lokal" aria-labelledby="b-lokal">
           <p class="erg-frage"><b>Frage</b> Schreib eine kurze Notiz an die Buchhaltung: Die Rechnung über 1.250 Euro bitte auf IBAN AT61&nbsp;1904&nbsp;3002&nbsp;3457&nbsp;3201 überweisen.</p>
-          <p class="erg-zeile"><span class="marke-ziel l"><i class="zeichen l" aria-hidden="true"></i>lokal</span><span>Gemma 4 E4B auf eigener Hardware</span><span class="ziffern">1,74 s</span></p>
+          <p class="erg-zeile"><span class="marke-ziel l"><i class="zeichen l" aria-hidden="true"></i>lokal</span><span>Gemma 4 E4B auf eigener Hardware</span><span class="ziffern">1,33 s</span></p>
           <dl class="erg-tabelle">
             <div><dt>Begründung</dt><dd>IBAN erkannt, lange Ziffernfolge erkannt, Firmendokument verwendet</dd></div>
             <div><dt>Quelle</dt><dd>Spesenregelung (Testdokument)</dd></div>
@@ -77,11 +77,11 @@
         </div>
         <div class="beleg-feld c" role="tabpanel" id="bp-cloud" aria-labelledby="b-cloud" hidden>
           <p class="erg-frage"><b>Frage</b> Erkläre kurz und verständlich, was ein Deadlock in Datenbanken ist.</p>
-          <p class="erg-zeile"><span class="marke-ziel c"><i class="zeichen c" aria-hidden="true"></i>Cloud</span><span>GPT-5 nano über OpenRouter</span><span class="ziffern">3,01 s</span></p>
+          <p class="erg-zeile"><span class="marke-ziel c"><i class="zeichen c" aria-hidden="true"></i>Cloud</span><span>GPT-5 nano über OpenRouter</span><span class="ziffern">1,86 s</span></p>
           <dl class="erg-tabelle">
             <div><dt>Begründung</dt><dd>Keine Leitplanke greift, das Raetis-Modell stuft die Frage als allgemein ein</dd></div>
             <div><dt>Quelle</dt><dd>keine</dd></div>
-            <div><dt>Kosten</dt><dd class="ziffern">0,000043 EUR</dd></div>
+            <div><dt>Kosten</dt><dd class="ziffern">0,000065 EUR</dd></div>
             <div><dt>Protokoll</dt><dd>Ziel, Grund und Dauer. Ohne Frage- und Antworttext.</dd></div>
           </dl>
         </div>
@@ -108,12 +108,12 @@
       <div class="schritte-huelle">
       <span class="spur" aria-hidden="true"><i></i></span>
       <ol class="schritte">
-        <li class="schritt" data-bild="kompetenz" data-fokus=".195 .15 .55 .40" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
+        <li class="schritt" data-bild="kompetenz" data-fokus=".195 .185 .55 .405" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
         <li class="schritt" data-bild="owui" data-fokus=".16 .165 .56 .15" data-etikett="Mit Firmendokumenten"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  dokumente=1  nur Gruppen von anna</code></li>
-        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .21 .5 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Erkannte Namen, E-Mail-Adressen und Kontonummern werden vor der Cloud durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .285 .6 .215" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .07 .55 .205" data-etikett="Lokal erzeugt in 1,74 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,74 s</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .55 .55 .20" data-etikett="Qualitätsprüfung bestanden"><h3>Antwort prüfen</h3><p>Der Antwortschutz markiert unbelegte Zahlen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
+        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .245 .56 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Erkannte Namen, E-Mail-Adressen und Kontonummern werden vor der Cloud durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .35 .72 .225" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .07 .72 .27" data-etikett="Lokal erzeugt in 1,33 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,33 s</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".128 .725 .56 .20" data-etikett="Qualitätsprüfung bestanden"><h3>Antwort prüfen</h3><p>Der Antwortschutz markiert unbelegte Zahlen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
         <li class="schritt" data-bild="modelle" data-fokus=".195 .45 .6 .5" data-etikett="Gründe und Zahlen, ohne Text"><h3>Protokollieren, ohne mitzulesen</h3><p>Wer, wann, welches Modell, warum und zu welchen Kosten. Der Text von Frage und Antwort wird nicht gespeichert.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">protokoll  ziel=lokal  grund=iban  kosten=0  (ohne Text)</code></li>
       </ol>
       </div>
@@ -139,10 +139,10 @@
               <li data-s="1"><span class="k">[2]</span> kontext     Spesenregelung (Gruppe: alle)</li>
               <li data-s="2"><span class="k">[3]</span> prüfung     IBAN erkannt → <span class="l">lokal</span></li>
               <li data-s="3"><span class="k">[4]</span> modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</li>
-              <li data-s="4"><span class="k">[5]</span> antwort     lokal erzeugt in 1,74 s, 0 EUR API</li>
+              <li data-s="4"><span class="k">[5]</span> antwort     lokal erzeugt in 1,33 s, 0 EUR API</li>
               <li data-s="5"><span class="k">[6]</span> kontrolle   antwortschutz=ok  qualität=bestanden</li>
               <li data-s="6"><span class="k">[7]</span> protokoll   ziel=<span class="l">lokal</span>  grund=iban  kosten=0 <span class="k">(ohne Text)</span></li>
-              <li data-s="6"><span class="k">zum Vergleich</span>  „Erkläre, was ein Deadlock ist.“ → <span class="c">Cloud</span>, GPT-5 nano, 3,0 s</li>
+              <li data-s="6"><span class="k">zum Vergleich</span>  „Erkläre, was ein Deadlock ist.“ → <span class="c">Cloud</span>, GPT-5 nano, 1,9 s</li>
             </ol>
           </div>
         </div>
@@ -155,7 +155,7 @@
   <div class="wrap tour">
     <div class="kopfzeile">
       <h2 id="tour-titel" class="t-1 zeige">Echte Aufnahmen, erfundene Daten.</h2>
-      <p class="lead zeige" style="--i:1">Aufgenommen auf unserer Vorführinstanz mit Raetis 4.0, lokalen Modellen auf einem Mac mini und OpenRouter für die Cloud. Wartezeiten sind im Video gekürzt; die echten Zeiten stehen darunter. Länger: <a href="/vorfuehrung.html">Produktvideo und Durchgang durch sieben Anfragen</a>.</p>
+      <p class="lead zeige" style="--i:1">Die Videos zeigen die Vorgängerversion 4.0 auf unserer Vorführinstanz, mit lokalen Modellen auf einem Mac mini und OpenRouter für die Cloud. Wartezeiten sind im Video gekürzt; die echten Zeiten stehen darunter. Seit 4.1 ist das Menü der Verwaltung neu gegliedert. Länger: <a href="/vorfuehrung.html">Produktvideo und Durchgang durch sieben Anfragen</a>.</p>
     </div>
     <div class="reiter" role="tablist" aria-label="Produkt-Tour">
       <span class="reiter-marke" aria-hidden="true"></span>
