@@ -1,6 +1,6 @@
 <!--
 titel: Versionen und Änderungen
-beschreibung: Was sich in Raetis geändert hat: Version 4.4 vom 24.12.2026 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
+beschreibung: Was sich in Raetis geändert hat: Version 4.5 vom 25.12.2026 mit neuem Datenschutz-Modell, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
 pfad: changelog.html
 nav: changelog
 art: seite
@@ -14,7 +14,15 @@ art: seite
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.4.0<small>24.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.5.0<small>25.12.2026</small></div><div>
+      <h2 class="v-titel">Neues Datenschutz-Modell</h2>
+      <ul>
+        <li><strong>Weniger harmlose Fragen bleiben unnötig im Haus:</strong> Im Blindtest mit 553 erfundenen Fragen ging wie bisher keine von 283 internen nach außen. Harmlose blieben in 168 statt 227 von 270 Fällen lokal. Das ist weiter oft, und der Test ist keine Garantie.</li>
+        <li><strong>Buchstabierte Passwörter</strong> werden jetzt immer als Geheimnis behandelt.</li>
+        <li><strong>Cloud-Modellwahl:</strong> Nach einem Update erneuert Raetis die Modellliste selbst.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.4.0<small>24.12.2026</small></div><div>
       <h2 class="v-titel">Stärkere Cloud-Modelle für schwere Fragen</h2>
       <ul>
         <li><strong>Modellwahl nach Schwierigkeit:</strong> Für schwere Fragen darf die automatische Auswahl ein stärkeres und teureres Cloud-Modell nehmen, aber nur, wenn es im eigenen Test messbar besser ist. Für leichte und mittlere Fragen bleibt es beim günstigen. Freigegebene Firmen und Datenschutzregeln ändern sich nicht.</li>

@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Bekannte Grenzen","description":"Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.","url":"https://raetis.at/doku/grenzen.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.4.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Bekannte Grenzen","item":"https://raetis.at/doku/grenzen.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Bekannte Grenzen","description":"Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.","url":"https://raetis.at/doku/grenzen.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Bekannte Grenzen","item":"https://raetis.at/doku/grenzen.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -54,6 +54,7 @@
   <ul>
     <li>Die Prüfung ist statistisch und keine Garantie. Seltene Namen, Kürzel und Umschreibungen kann sie übersehen; was nicht erkannt wird, wird nicht ersetzt.</li>
     <li>Alle Messwerte stammen aus erfundenen oder KI-geschriebenen Testsätzen. Echte Anfragen können schlechter ausfallen.</li>
+    <li>Schwierige Fachfragen: Im Blindtest zu Version 4.5 blieben 168 von 270 harmlosen Fragen lokal, vorher 227. Die Fragen waren bewusst so gewählt, dass sie schwer zu beurteilen sind.</li>
     <li>Fehlalarme: In den Blindtests zu Version 4.1 (22. und 23.12.2026) blieben 72 von 190 harmlosen Anfragen lokal, bei langen Texten 53 von 100. Wer lange Dokumente zusammenfassen lässt, bekommt die Antwort deshalb oft vom lokalen Modell.</li>
     <li>Alltagswörter können fälschlich als Ort oder Name gelten und werden dann vor der Cloud ersetzt; die Antwort passt dann nicht. 82 gemessene Wörter sind seit 4.2 behoben, andere können noch betroffen sein.</li>
     <li>Betriebsart „nur extern“ mit Owner-Freigabe: Ob ein Text vertraulich gemeint ist, erkennt die Prüfung nicht zuverlässig; im schwersten Blindtest übersah sie 40 von 150. Seit 4.1 geht Internes deshalb nur hinaus, wenn die Person den ersetzten Text gesehen und bestätigt hat. Bestätigt sie etwas Vertrauliches, geht es hinaus. Für vertrauliche Inhalte empfehlen wir hybrid oder nur lokal.</li>
@@ -109,7 +110,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.4.0. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.5.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>
