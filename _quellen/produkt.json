@@ -1,8 +1,8 @@
 {
  "_hinweis": "Stand des ausgelieferten Produkts, gegen den die Website geprüft wird. Bei jedem Release anpassen (siehe _quellen/RELEASE.md). Geprüft von _quellen/pruefen.py.",
- "version": "4.3.0",
- "datum": "23.12.2026",
- "tag": "v4.3.0",
+ "version": "4.3.1",
+ "datum": "24.12.2026",
+ "tag": "v4.3.1",
  "compliance_vorlagen": 10,
  "kernzahlen": [
   {

@@ -16,7 +16,7 @@ import html, json, os, re, sys
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUELLE = os.path.join(WURZEL, '_quellen', 'seiten')
 DOMAIN = 'https://raetis.at'
-VERSION = '4.3.0'
+VERSION = '4.3.1'
 KONTAKT = 'office@raetis.at'
 
 NAV = [('start', '/', 'Produkt'), ('funktionen', '/funktionen.html', 'Funktionen'), ('sicherheit', '/sicherheit.html', 'Sicherheit'),
