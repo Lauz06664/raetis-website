@@ -1,6 +1,6 @@
 <!--
 titel: Versionen und Änderungen
-beschreibung: Was sich in Raetis geändert hat: Version 4.3 vom 23.12.2026 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
+beschreibung: Was sich in Raetis geändert hat: Version 4.4 vom 24.12.2026 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
 pfad: changelog.html
 nav: changelog
 art: seite
@@ -14,7 +14,14 @@ art: seite
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.3.1<small>24.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.4.0<small>24.12.2026</small></div><div>
+      <h2 class="v-titel">Stärkere Cloud-Modelle für schwere Fragen</h2>
+      <ul>
+        <li><strong>Modellwahl nach Schwierigkeit:</strong> Für schwere Fragen darf die automatische Auswahl ein stärkeres und teureres Cloud-Modell nehmen, aber nur, wenn es im eigenen Test messbar besser ist. Für leichte und mittlere Fragen bleibt es beim günstigen. Freigegebene Firmen und Datenschutzregeln ändern sich nicht.</li>
+        <li><strong>Schwererer Test:</strong> 96 erfundene Büroaufgaben mit berechneter Lösung, zum Beispiel Angebote, Dienstpläne und Lagerbestände. Er prüft Rechnen und Logik, nicht den Stil.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.3.1<small>24.12.2026</small></div><div>
       <h2 class="v-titel">Rechenfragen mit eigenen Angaben</h2>
       <ul>
         <li><strong>Behoben:</strong> Fragen wie „Unser Kunde bestellt 12 Türen zu je 480 Euro. Was kostet das?“ wurden mit „kein Firmendokument“ abgewiesen, obwohl alle Zahlen in der Frage stehen. Jetzt rechnet Raetis sie aus. Fehlt eine Angabe, etwa der Preis, sagt Raetis das weiterhin, statt zu raten.</li>
