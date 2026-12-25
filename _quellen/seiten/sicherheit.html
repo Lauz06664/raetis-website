@@ -20,7 +20,7 @@ art: seite
       <article class="karte spot"><h3>Im Zweifel lokal</h3><p>Jede Ausnahme, jeder Fehler und jede unsichere Einstufung führt zu „lokal“ oder zum Abbruch. Von lokal wird nie in die Cloud ausgewichen.</p></article>
       <article class="karte spot"><h3>Eine Stelle entscheidet</h3><p>Datenschutzentscheidungen fallen nur im Bereich Privacy. Ein automatischer Test meldet jeden Import, der diese Grenze verletzt.</p></article>
       <article class="karte spot"><h3>Netzsperre ohne Cloud</h3><p>Ist keine Cloud eingerichtet, läuft Raetis unter Linux automatisch netzgesperrt, auch bei fehlender oder kaputter Konfiguration.</p></article>
-      <article class="karte spot"><h3>Protokoll ohne Texte</h3><p>Festgehalten wird, wer wann welches Modell warum genutzt hat und was es kostete. Fragen und Antworten werden nicht gespeichert.</p></article>
+      <article class="karte spot"><h3>Protokoll ohne Texte</h3><p>Festgehalten wird, wer wann welches Modell warum genutzt hat und was es kostete. Das Protokoll enthält weder Fragen noch Antworten. Die Chat-Oberfläche Open WebUI speichert die Gespräche in ihrer Datenbank auf Ihrem Server. Wer dort Serverzugriff hat, kann sie lesen.</p></article>
       <article class="karte spot"><h3>Kein „nach Hause telefonieren“</h3><p>Im Betrieb beim Kunden hat der Hersteller keinen Datenzugriff, die Software keine Telemetrie. Geprüft per Codesuche, nicht per Netzmitschnitt.</p></article>
     </div>
   </div>
@@ -35,7 +35,7 @@ art: seite
       <h2 id="pruefung">Prüfung je Anfrage</h2>
       <p>Bevor eine Anfrage die Cloud überhaupt erreichen kann, durchläuft sie mehrere Stufen. Harte Leitplanken gelten zuerst und lassen sich nicht übersteuern: Cloud aus, vertrauliche Dokumente, Vertraulichkeitsvermerke im Text, Fragen, die am internen Teil eines Gesprächs hängen, österreichische Kennnummern, vermutete Passwörter und Schlüssel, die Sperrliste der Firma und jeder Fehler.</p>
       <p>Danach entscheidet das eigene Raetis-Modell. Es läuft lokal, wurde nur mit synthetischen Daten trainiert und wägt Merkmale aus festen Regeln, einer Vorprüfung auf Tricks wie Base64 oder Leetspeak und der PII-Erkennung Presidio ab. Erkannte Personendaten werden durch Platzhalter ersetzt (Pseudonymisierung, keine Anonymisierung); die Antwort wird erst bei Ihnen zurückübersetzt.</p>
-      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> In den Blindtests zu Version 4.1 (22. und 23.12.2026) ging keine von 290 internen Testanfragen nach außen. Harmlose Anfragen blieben oft trotzdem lokal: 72 von 190 im gemischten Test, 53 von 100 bei langen Texten. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
+      <div class="kasten"><p><b>Gemessen, nicht garantiert.</b> Im neuesten Blindtest (25.12.2026, 750 Fragen) ging 1 von 444 internen Testanfragen nach außen; statistisch sind bis zu 1,1 % nicht ausgeschlossen. Harmlose Anfragen blieben oft trotzdem lokal: 104 von 299. Alle Testsätze sind erfunden oder KI-geschrieben; echte Anfragen können anders aussehen. Seltene Namen, Kürzel und Umschreibungen kann die Erkennung übersehen.</p></div>
       <p>Jede Firma wählt den Prüfmodus selbst: „Raetis-Wächter“ (ausgewogen, Standard) oder „Wortliste“ (streng, dann bleiben auch viele harmlose Fragen lokal). Lockern darf nur der Owner, und nur mit dem Haken „Restrisiko verstanden und dokumentiert“. Jede Änderung steht im Audit.</p>
 
       <h2 id="cloud">Cloud-Datenschutz</h2>
@@ -64,7 +64,7 @@ art: seite
       <ul>
         <li>Nutzen-Dashboard und Monatsbericht zeigen nur Summen je Firma, keine Namen, keine Ranglisten.</li>
         <li>Gruppen erscheinen erst ab fünf aktiven Personen, kleinere werden zusammengefasst.</li>
-        <li>Admins sehen Statistik und Protokoll ohne Texte. Open WebUI ist so gehärtet, dass Administratoren fremde Chats nicht abrufen können.</li>
+        <li>Admins sehen Statistik und Protokoll ohne Texte. Open WebUI ist so gehärtet, dass Administratoren fremde Chats nicht abrufen können. Mit Zugriff auf den Server selbst sind die Verläufe lesbar.</li>
       </ul>
       <p>Bei sehr kleinen Firmen lassen sich trotzdem Rückschlüsse ziehen; die Verwaltung weist darauf hin.</p>
 
@@ -83,7 +83,7 @@ art: seite
       </ul>
 
       <h2 id="grenzen">Grenzen</h2>
-      <p>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit und kein Penetrationstest. Es gibt keine Zertifizierung. Dauerbetrieb über Wochen und GPU-Kundenhardware sind noch nicht geprüft; genau dafür ist der Pilot da. Raetis ist erst nach der Abnahme-Checkliste beim Kunden für echte Firmendaten freigegeben.</p>
+      <p>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit und kein Penetrationstest. Es gibt keine Zertifizierung. Dauerbetrieb über Tage (längster Testlauf: gut vier Stunden) und GPU-Kundenhardware sind noch nicht geprüft; genau dafür ist der Pilot da. Raetis ist erst nach der Abnahme-Checkliste beim Kunden für echte Firmendaten freigegeben.</p>
       <p><a href="/doku/grenzen.html">Alle bekannten Grenzen in der Doku</a></p>
 
       <h2 id="melden">Sicherheitslücke melden</h2>

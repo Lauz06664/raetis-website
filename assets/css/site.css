@@ -495,7 +495,7 @@ dialog.lupe .zu{position:absolute;right:8px;top:8px;width:44px;height:44px;borde
 .inhalt ul,.inhalt ol{padding-left:1.2em;margin:0 0 1.2em}
 .inhalt li{margin:.35em 0}
 .inhalt li::marker{color:var(--text-3)}
-.inhalt a{color:var(--text)}
+.inhalt a:not(.knopf){color:var(--text)}
 .inhalt table{width:100%;border-collapse:collapse;margin:1.2em 0 1.6em;font-size:15.5px;font-variant-numeric:tabular-nums}
 .inhalt th,.inhalt td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .inhalt th{color:var(--text);font-weight:600;font-size:14.5px;white-space:nowrap}

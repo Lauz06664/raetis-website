@@ -1,29 +1,40 @@
 {
  "_hinweis": "Stand des ausgelieferten Produkts, gegen den die Website geprüft wird. Bei jedem Release anpassen (siehe _quellen/RELEASE.md). Geprüft von _quellen/pruefen.py.",
- "version": "4.5.0",
+ "version": "4.5.1",
  "datum": "25.12.2026",
- "tag": "v4.5.0",
+ "tag": "v4.5.1",
  "compliance_vorlagen": 10,
  "kernzahlen": [
   {
-   "name": "Lecks Blindtests 4.1 (190 + 100)",
-   "website": "(0|keine) von 290",
+   "name": "Lecks Blindtest 25.12.2026",
+   "website": "1( <small>| )von 444",
    "seiten": [
     "index.html",
     "sicherheit.html",
     "faq.html",
-    "doku/datenschutzpruefung.html"
+    "doku/datenschutzpruefung.html",
+    "doku/grenzen.html"
    ],
-   "produkt_datei": "docs/abnahme-4-1.md",
-   "produkt_muster": "0 von 190 \\| 0 von 190[\\s\\S]*0 von 100 \\| 0 von 100"
+   "produkt_datei": "docs/einschraenkungen.md",
+   "produkt_muster": "1 von 444"
+  },
+  {
+   "name": "Fehlalarme Blindtest 25.12.2026",
+   "website": "104( <small>| )von 299",
+   "seiten": [
+    "index.html",
+    "sicherheit.html",
+    "faq.html",
+    "doku/datenschutzpruefung.html",
+    "doku/grenzen.html"
+   ],
+   "produkt_datei": "docs/einschraenkungen.md",
+   "produkt_muster": "104 von 299"
   },
   {
    "name": "Fehlalarme gemischt",
    "website": "72\\ von\\ 190",
    "seiten": [
-    "index.html",
-    "sicherheit.html",
-    "faq.html",
     "doku/grenzen.html"
    ],
    "produkt_datei": "docs/abnahme-4-1.md",
@@ -33,9 +44,6 @@
    "name": "Fehlalarme lang",
    "website": "53\\ von\\ 100",
    "seiten": [
-    "index.html",
-    "sicherheit.html",
-    "faq.html",
     "doku/grenzen.html"
    ],
    "produkt_datei": "docs/abnahme-4-1.md",
@@ -127,6 +135,14 @@
   {
    "muster": "Lange Texte bleiben vorerst immer",
    "grund": "gemessen 72/72; als Messwert formulieren"
+  },
+  {
+   "muster": "Fragen und Antworten werden nicht gespeichert",
+   "grund": "gilt nur für das Raetis-Protokoll; Open WebUI speichert Gespräche (Prüfung 25.12.2026)"
+  },
+  {
+   "muster": "(0|keine) von 290",
+   "grund": "überholt: 1 von 444 (25.12.2026)"
   }
  ]
 }

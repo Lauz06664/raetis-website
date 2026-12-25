@@ -1,6 +1,6 @@
 <!--
 titel: Versionen und Änderungen
-beschreibung: Was sich in Raetis geändert hat: Version 4.5 vom 25.12.2026 mit neuem Datenschutz-Modell, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
+beschreibung: Was sich in Raetis geändert hat: Version 4.5 vom 25.12.2026 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.
 pfad: changelog.html
 nav: changelog
 art: seite
@@ -14,7 +14,16 @@ art: seite
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.5.0<small>25.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.5.1<small>25.12.2026</small></div><div>
+      <h2 class="v-titel">Dokumentsperre und sichere Updates</h2>
+      <ul>
+        <li><strong>Behoben: freigegebene Dokumente.</strong> Hatte der Owner eine Dokumentgruppe als „intern“ freigegeben, konnten bisher auch umschriebene Zugangsdaten und Gesundheitsangaben aus diesen Dokumenten in die Cloud gelangen. Solche Auszüge bleiben jetzt im Haus. Im Test mit 42 erfundenen Beispielen ging keines mehr hinaus, vorher 20. Ab Werk ist keine Gruppe freigegeben.</li>
+        <li><strong>Ohne Datenschutz-Modell keine Cloud:</strong> Fehlt das Modell oder ist es beschädigt, bleibt die Cloud zu.</li>
+        <li><strong>Behoben: Updates bei eingeschalteter Cloud</strong> brachen ab. Nach einem Abbruch bleibt kein halber Rückweg mehr liegen.</li>
+        <li><strong>Neuer Blindtest:</strong> Von 444 internen Fragen ging eine nach außen, von 299 harmlosen blieben 104 unnötig im Haus.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.5.0<small>25.12.2026</small></div><div>
       <h2 class="v-titel">Neues Datenschutz-Modell</h2>
       <ul>
         <li><strong>Weniger harmlose Fragen bleiben unnötig im Haus:</strong> Im Blindtest mit 553 erfundenen Fragen ging wie bisher keine von 283 internen nach außen. Harmlose blieben in 168 statt 227 von 270 Fällen lokal. Das ist weiter oft, und der Test ist keine Garantie.</li>

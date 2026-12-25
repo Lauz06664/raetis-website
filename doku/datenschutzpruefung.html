@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Datenschutzprüfung","description":"Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Blindtests zu 4.1.","url":"https://raetis.at/doku/datenschutzpruefung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Datenschutzprüfung","item":"https://raetis.at/doku/datenschutzpruefung.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Datenschutzprüfung","description":"Wie Raetis je Anfrage entscheidet, ob sie nach extern darf: Leitplanken, Prüfmodi Raetis-Wächter und Wortliste, Owner-Regeln, Messwerte der Blindtests zu 4.1.","url":"https://raetis.at/doku/datenschutzpruefung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Datenschutzprüfung","item":"https://raetis.at/doku/datenschutzpruefung.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -54,7 +54,7 @@
   <p>Vor jedem Modus gelten harte Leitplanken, die kein Modell übersteuern kann. Die Anfrage bleibt lokal bei:</p>
   <ul>
     <li>ausgeschalteter Cloud oder fehlender Bestätigung des Owners,</li>
-    <li>verwendeten Firmendokumenten, außer der Admin hat eine Gruppe ausdrücklich freigegeben,</li>
+    <li>verwendeten Firmendokumenten, außer der Owner hat eine Gruppe ausdrücklich als „intern“ freigegeben (seit 4.5.1 bleiben auch dann Auszüge mit erkannten Zugangsdaten oder Gesundheitsangaben zu einer Person im Haus),</li>
     <li>einem Verlauf, der bereits lokal ist,</li>
     <li>harten Kennnummern, vermuteten Passwörtern, Schlüsseln oder Tokens,</li>
     <li>Begriffen der Sperrliste der Firma,</li>
@@ -64,7 +64,7 @@
   <div class="tabelle"><table>
     <thead><tr><th>Modus</th><th>Verhalten</th><th>Messung (erfundene Testsätze)</th></tr></thead>
     <tbody>
-      <tr><td><strong>Raetis-Wächter</strong> (Standard, ausgewogen)</td><td>Das eigene Raetis-Modell entscheidet; feste Regeln, eine Vorprüfung auf Tricks wie Base64 oder Leetspeak und Presidio liefern Merkmale. Statistisch, kann sich irren.</td><td>Blindtests 4.1: 0 von 290 internen durchgelassen; 72 von 190 harmlosen lokal, bei langen Texten 53 von 100</td></tr>
+      <tr><td><strong>Raetis-Wächter</strong> (Standard, ausgewogen)</td><td>Das eigene Raetis-Modell entscheidet; feste Regeln, eine Vorprüfung auf Tricks wie Base64 oder Leetspeak und Presidio liefern Merkmale. Statistisch, kann sich irren.</td><td>Blindtest vom 25.12.2026: 1 von 444 internen durchgelassen; 104 von 299 harmlosen lokal</td></tr>
       <tr><td><strong>Wortliste</strong> (streng)</td><td>Nur Fragen, deren Wörter alle auf der Wortliste stehen, dürfen nach extern. Im Zweifel lokal.</td><td>0 von 80 sensiblen durchgelassen, aber nur 1 von 80 harmlosen extern</td></tr>
     </tbody>
   </table></div>
@@ -102,7 +102,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.0. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>
