@@ -36,7 +36,8 @@ art: doku
   <ul>
     <li>Kein Dauerbetrieb über Tage geprüft (längster Testlauf: gut vier Stunden), keine GPU-Kundenhardware, kein Betrieb mit mehreren Modellrechnern.</li>
     <li>Die automatische Netzsperre gibt es unter Linux mit systemd. Das Profil „Maximaler Datenschutz“ ist keine Netzsperre.</li>
-    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung. Ein eigener Angriffstest mit dem Werkzeug Strix (28.12.2026) fand keine bestätigte Lücke, deckte aber nur einen kleinen Teil ab.</li>
+    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung. Ein eigener Angriffstest mit dem Werkzeug Strix (28.12.2026) fand keine bestätigte Lücke, deckte aber nur einen kleinen Teil ab. Vor Version 5 haben wir den ganzen Code mit einem Prüfwerkzeug von Cloudflare durchgesehen: kein kritischer Fund, alle schweren behoben. Offen ist unter anderem, dass Update-Dateien nicht signiert sind.</li>
+    <li>Der Firmen-Chat nimmt keine Dateien oder Bilder an. Geprüft ist er in Chromium und Firefox, in Safari selbst und auf einem echten iPhone nicht.</li>
     <li>Admins können sich selbst in Gruppen eintragen und lesen dann deren Dokumente. Das steht im Audit, wird aber nicht verhindert.</li>
     <li>Es gibt noch keinen Referenzkunden.</li>
   </ul>
