@@ -50,7 +50,7 @@
   {"art": "foto", "name": "optimizer", "seite": "/admin/einrichtung"},
   {"art": "foto", "name": "vorlagen", "seite": "/admin/vorlagen"},
   {"art": "foto", "name": "nutzen", "seite": "/admin/nutzen"},
-  {"art": "foto", "name": "audit", "seite": "/admin/audit"},
-  {"art": "foto", "name": "betriebsprofil", "seite": "/admin/betriebsprofil"},
-  {"art": "foto", "name": "cloud-datenschutz", "seite": "/admin/cloudschutz"}]}
+  {"art": "foto", "name": "betriebsprofil", "seite": "/admin/betriebsprofil"}]},
+ {"name": "fotos-audit", "nur_fotos": true, "farbe": "dark", "person": "ines", "breite": 1472, "hoehe": 920, "schritte": [
+  {"art": "foto", "name": "audit", "seite": "/admin/audit"}]}
 ]}
