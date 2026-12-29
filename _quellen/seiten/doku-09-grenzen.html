@@ -24,15 +24,20 @@ art: doku
   </ul>
   <h2>Antworten</h2>
   <ul>
-    <li>KI-Antworten können falsch sein. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>KI-Antworten können falsch sein. In der Messung vom 28.12.2026 (88 erfundene Fragen, meist zu Firmendokumenten) waren 72 von 88 mit dem kleinen und 80 von 88 mit dem größeren lokalen Modell richtig. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>Fehlt eine Angabe im Dokument, nennt das kleine Modell manchmal eine ähnliche: in 5 von 18 Fällen, das größere in 1 von 18.</li>
+    <li>Rechnen: Menge mal Preis plus Pauschalen rechnet Raetis nach. Rabatte, Skonto und Mindestmengen nicht. Von 10 Rechenfragen waren je nach Modell 6 oder 7 richtig.</li>
+    <li>Fragen in ganz anderen Worten als im Dokument findet die Suche nicht immer.</li>
+    <li>Versteckte Befehle in Dokumenten: Erkannte entfernt Raetis, im Test wirkten trotzdem 3 von 93. Falsche Angaben in normaler Sprache erkennt es nicht.</li>
     <li>Lokale Modelle sind schwächer als große Cloud-Modelle und lassen manchmal Teile einer Aufgabe aus.</li>
-    <li>Das Protokoll enthält keine Texte. Fehlentscheidungen lassen sich deshalb nicht anhand des Inhalts nachvollziehen.</li>
+    <li>Das Protokoll enthält keine Texte. Fehler lassen sich nur anhand des Inhalts nachvollziehen, wenn vorher die Nachweise je Antwort eingeschaltet wurden (ab Werk aus). Deren Datei ist nicht verschlüsselt; wer Administrator des Servers ist, kann sie lesen.</li>
   </ul>
   <h2>Betrieb</h2>
   <ul>
     <li>Kein Dauerbetrieb über Tage geprüft (längster Testlauf: gut vier Stunden), keine GPU-Kundenhardware, kein Betrieb mit mehreren Modellrechnern.</li>
     <li>Die automatische Netzsperre gibt es unter Linux mit systemd. Das Profil „Maximaler Datenschutz“ ist keine Netzsperre.</li>
-    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung.</li>
+    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung. Ein eigener Angriffstest mit dem Werkzeug Strix (28.12.2026) fand keine bestätigte Lücke, deckte aber nur einen kleinen Teil ab.</li>
+    <li>Admins können sich selbst in Gruppen eintragen und lesen dann deren Dokumente. Das steht im Audit, wird aber nicht verhindert.</li>
     <li>Es gibt noch keinen Referenzkunden.</li>
   </ul>
   <h2>Anbindung</h2>

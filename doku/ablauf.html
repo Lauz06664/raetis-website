@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ablauf einer Anfrage","description":"Die sieben Schritte, die jede Anfrage in Raetis durchläuft: Anmelden, Kontext, Datenschutz, Modellwahl, Antwort, Prüfung, Protokoll.","url":"https://raetis.at/doku/ablauf.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Ablauf einer Anfrage","item":"https://raetis.at/doku/ablauf.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ablauf einer Anfrage","description":"Die sieben Schritte, die jede Anfrage in Raetis durchläuft: Anmelden, Kontext, Datenschutz, Modellwahl, Antwort, Prüfung, Protokoll.","url":"https://raetis.at/doku/ablauf.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.6.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Ablauf einer Anfrage","item":"https://raetis.at/doku/ablauf.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -68,9 +68,9 @@
   <h2 id="5-antwort-erzeugen">5. Antwort erzeugen</h2>
   <p>Lokal über die Modellrechner oder in der Cloud über den Adapter mit letzter Schranke. Platzhalter werden lokal zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen; fällt ein lokales Modell aus, bleiben Ersatzversuche lokal. <em>Bereich Core.</em></p>
   <h2 id="6-pruefen">6. Prüfen</h2>
-  <p>Der Antwortschutz markiert fremde Schriftzeichen, Berufungen auf Dokumente ohne Dokument und unbelegte Zahlen. Nach Bedarf folgt eine Qualitätsprüfung mit begrenzter Wiederholung am selben Ort; eskaliert wird nur lokal. <em>Bereich Intelligence.</em></p>
+  <p>Raetis vergleicht die Antwort mit den gefundenen Stellen, nennt die Fundstelle und entfernt erfundene Quellen. Einfache Kosten rechnet es selbst nach. Unbelegte Zahlen und fremde Schriftzeichen werden markiert, ganz unbelegte Antworten auf Firmenfragen zurückgehalten. Nach Bedarf folgt eine Qualitätsprüfung mit begrenzter Wiederholung am selben Ort; eskaliert wird nur lokal. <em>Bereich Intelligence.</em></p>
   <h2 id="7-protokollieren">7. Protokollieren</h2>
-  <p>Ohne Frage- und Antworttext: wer, wann, Modell, Grund, Kosten und Anzahl ersetzter Angaben. Die Kosten werden aufs Budget gebucht. <em>Bereiche Core und Enterprise.</em></p>
+  <p>Ohne Frage- und Antworttext: wer, wann, Modell, Grund, Kosten und Anzahl ersetzter Angaben. Die Kosten werden aufs Budget gebucht. Nur wenn der Owner es einschaltet, entsteht zusätzlich ein Nachweis mit Frage, gefundenen Stellen und Antwort. <em>Bereiche Core und Enterprise.</em></p>
   <h2 id="merken">Merken</h2>
   <p>Eine Notiz kommt nur nach dem Gedächtnis-Wächter ins persönliche Gedächtnis. Er prüft Regeln, eine eigene Stimme für besondere Kategorien nach Art. 9 und 10 DSGVO, das Raetis-Modell und eine PII-Fremdmeinung, optional mit einer lokalen Sprachmodell-Stimme.</p>
   <div class="kasten"><p><b>Wichtig:</b> Was die Erkenner nicht finden, etwa seltene Namen, Kürzel oder Umschreibungen, wird nicht ersetzt. Messwerte und Restrisiko stehen unter <a href="/doku/datenschutzpruefung.html">Datenschutzprüfung</a> und <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p></div>
@@ -94,7 +94,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.6.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

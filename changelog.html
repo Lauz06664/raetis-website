@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versionen und Änderungen – Raetis</title>
-<meta name="description" content="Was sich in Raetis geändert hat: Version 4.5 vom 25.12.2026 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta name="description" content="Was sich in Raetis geändert hat: Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 
 <link rel="canonical" href="https://raetis.at/changelog.html">
 <meta property="og:title" content="Versionen und Änderungen – Raetis">
-<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.5 vom 25.12.2026 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/changelog.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -51,7 +51,22 @@
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.5.1<small>25.12.2026</small></div><div>
+    <article class="version neu"><div class="v">4.6.0<small>28.12.2026</small></div><div>
+      <h2 class="v-titel">Bessere Antworten aus Dokumenten, mit genauer Fundstelle</h2>
+      <ul>
+        <li><strong>Genaue Fundstelle:</strong> Unter der Antwort steht das Dokument mit Seite (PDF), Tabellenblatt (Excel) oder Abschnitt (Word). Passt keine Stelle eindeutig, sagt Raetis das. Erfundene Quellen entfernt es.</li>
+        <li><strong>Mehr richtige Antworten:</strong> In einer eigenen Messung mit 88 neuen, erfundenen Fragen waren mit dem kleinen lokalen Modell 72 von 88 richtig (vorher 61), mit dem größeren 80 von 88 (vorher 73). Echte Firmendokumente sind nicht gemessen.</li>
+        <li><strong>Findet auch andere Wörter:</strong> „Bestätigung vom Arzt“ findet den Abschnitt „Krankmeldung“. Das gelingt oft, aber nicht immer.</li>
+        <li><strong>Rechnet einfache Kosten nach:</strong> „Drei Stunden Techniker mit Anfahrt“ rechnet Raetis aus Ihrer Preisliste, mit Rechenweg. Rabatte und Mindestmengen rechnet es nicht.</li>
+        <li><strong>Unbelegtes wird zurückgehalten:</strong> Steht keine Zahl der Antwort in den Dokumenten, zeigt Raetis bei Firmenfragen die gefundenen Stellen statt der Antwort.</li>
+        <li><strong>Nachweis je Antwort (ab Werk aus):</strong> Auf Wunsch hält Raetis Frage, gefundene Stellen, Prüfungen und Antwort bis zu 90 Tage auf Ihrem Server fest. Öffnen dürfen das nur namentlich Berechtigte mit Angabe eines Grundes, und die betroffene Person sieht jede Einsicht. Vor dem Einschalten Mitarbeitende informieren und den Betriebsrat einbinden.</li>
+        <li><strong>Schutz vor versteckten Befehlen:</strong> Unsichtbarer Text in Dokumenten wird nicht mehr eingelesen, erkannte Befehle an die KI gehen nicht mehr ans Modell. In 93 Angriffsversuchen wirkten 3 statt 51.</li>
+        <li><strong>Mehr bleibt im Haus:</strong> Kundenrabatte mit Fallzahl, Rezepturen, Personalfälle ohne Namen und Zahlenlisten aus dem Betrieb.</li>
+        <li><strong>Viele gleichzeitig:</strong> Bis zu 40 Anfragen warten der Reihe nach, bis zu zwei Minuten. Bisher waren es acht.</li>
+        <li><strong>Oberfläche überarbeitet:</strong> übersichtlicher Chat, verständliche Fehlerseiten, besser am Handy.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.5.1<small>25.12.2026</small></div><div>
       <h2 class="v-titel">Dokumentsperre und sichere Updates</h2>
       <ul>
         <li><strong>Behoben: freigegebene Dokumente.</strong> Hatte der Owner eine Dokumentgruppe als „intern“ freigegeben, konnten bisher auch umschriebene Zugangsdaten und Gesundheitsangaben aus diesen Dokumenten in die Cloud gelangen. Solche Auszüge bleiben jetzt im Haus. Im Test mit 42 erfundenen Beispielen ging keines mehr hinaus, vorher 20. Ab Werk ist keine Gruppe freigegeben.</li>
@@ -193,7 +208,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.6.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

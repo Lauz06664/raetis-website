@@ -1,8 +1,8 @@
 {
  "_hinweis": "Stand des ausgelieferten Produkts, gegen den die Website geprüft wird. Bei jedem Release anpassen (siehe _quellen/RELEASE.md). Geprüft von _quellen/pruefen.py.",
- "version": "4.5.1",
- "datum": "25.12.2026",
- "tag": "v4.5.1",
+ "version": "4.6.0",
+ "datum": "28.12.2026",
+ "tag": "v4.6.0",
  "compliance_vorlagen": 10,
  "kernzahlen": [
   {
@@ -88,6 +88,30 @@
    ],
    "produkt_datei": "docs/abnahme-4-1.md",
    "produkt_muster": "0 von 191 \\| 2 von 191"
+  },
+  {
+   "name": "Dokumentfragen 28.12.2026, kleines Modell",
+   "website": "72( <small>| )(von|bis 80 von)",
+   "seiten": [
+    "index.html",
+    "faq.html",
+    "doku/grenzen.html",
+    "changelog.html"
+   ],
+   "produkt_datei": "docs/einschraenkungen.md",
+   "produkt_muster": "61 von 88 \\| \\*\\*72 von 88"
+  },
+  {
+   "name": "Dokumentfragen 28.12.2026, größeres Modell",
+   "website": "80( <small>| )von 88",
+   "seiten": [
+    "index.html",
+    "faq.html",
+    "doku/grenzen.html",
+    "changelog.html"
+   ],
+   "produkt_datei": "docs/einschraenkungen.md",
+   "produkt_muster": "73 von 88 \\| \\*\\*80 von 88"
   },
   {
    "name": "Arbeitsvorlagen",
