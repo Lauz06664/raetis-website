@@ -1,6 +1,6 @@
 <!--
 titel: Produktvideo und Durchgang: Raetis in sieben Anfragen
-beschreibung: Aufzeichnung von Raetis 4.0.1 mit erfundenen Daten: 82 Sekunden Video mit Untertiteln und sieben echte Anfragen zum Durchklicken, mit Ziel, Grund und Dauer.
+beschreibung: Aufzeichnung von Raetis 5.0 mit erfundenen Daten: gut eine Minute Video mit Untertiteln und sieben Anfragen zum Durchklicken, mit Ziel, Grund und Dauer.
 pfad: vorfuehrung.html
 nav: start
 art: seite
@@ -8,22 +8,22 @@ art: seite
 <header class="seitenkopf">
   <div class="wrap">
     <h1 class="t-1">Raetis in sieben Anfragen.</h1>
-    <p class="lead">Eine Aufzeichnung des Firmen-Chats von Raetis 4.0.1 mit erfundenen Daten einer Tischlerei. Ziel, Begründung, Modell und Dauer sind echte Ergebnisse dieser Instanz. Nichts davon ist nachgestellt, aber eines ist ersetzt: Die Cloud war in dieser Aufnahme eine lokale Attrappe.</p>
+    <p class="lead">Eine Aufzeichnung des Firmen-Chats von Raetis 5.0 in einer erfundenen Metallbaufirma. Entscheidung, Begründung, Antwort und Dauer sind echte Ergebnisse dieser Aufnahme. Nur die Cloud ist nachgestellt.</p>
   </div>
 </header>
 
 <section class="abschnitt eng" aria-labelledby="video-titel">
   <div class="wrap">
-    <div class="kasten c aufzeichnung"><p><b>Aufzeichnung der Vorgängerversion 4.0.1 vom 22.12.2026, keine Live-Vorführung.</b> Wo Raetis „Cloud“ entschieden hat, hat statt GPT-5 nano über OpenRouter ein lokales Modell (Gemma 4 12B) geantwortet, damit für das Video nichts an einen Anbieter geht. Die Entscheidung, die Begründung und die Platzhalter sind echt; die Cloud-Kosten sind aus Katalogpreisen berechnet, nicht bezahlt. Lange Wartezeiten sind im Video gekürzt, die echte Dauer steht im Untertitel.</p></div>
-    <h2 id="video-titel" class="t-2" style="margin-top:40px">Produktvideo, 82 Sekunden</h2>
+    <div class="kasten c aufzeichnung"><p><b>Aufzeichnung vom 29.12.2026, keine Live-Vorführung.</b> Wo Raetis „Cloud“ entschieden hat, hat ein lokales Modell geantwortet, damit für das Video nichts an einen Anbieter geht. Die Entscheidung und die Begründung sind echt. Die Dauer bei diesen Fragen sagt nichts über eine echte Cloud aus, und die angezeigten Kosten wurden nicht bezahlt. Lange Wartezeiten sind im Video gekürzt, die echte Dauer steht im Untertitel.</p></div>
+    <h2 id="video-titel" class="t-2" style="margin-top:40px">Produktvideo, 66 Sekunden</h2>
     <figure class="produktvideo">
-      <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/raetis-produktvideo-poster.webp" aria-describedby="video-beschreibung">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/assets/video/raetis-produktvideo-poster.webp" aria-describedby="video-beschreibung">
         <source src="/assets/video/raetis-produktvideo.webm" type="video/webm">
         <source src="/assets/video/raetis-produktvideo.mp4" type="video/mp4">
         <track kind="subtitles" srclang="de" label="Deutsch" src="/assets/video/raetis-produktvideo.de.vtt" default>
-        <p>Ihr Browser kann das Video nicht abspielen. <a href="/assets/video/raetis-produktvideo.mp4">Video herunterladen (MP4, 4 MB)</a>.</p>
+        <p>Ihr Browser kann das Video nicht abspielen. <a href="/assets/video/raetis-produktvideo.mp4">Video herunterladen (MP4, 1,4 MB)</a>.</p>
       </video>
-      <figcaption id="video-beschreibung">Ohne Ton, mit deutschen Untertiteln. Inhalt: allgemeine Fachfrage (Ziel Cloud), Kundenmail mit Namen (bleibt lokal), Krankenstand und Gehalt (bleibt lokal), Excel-Formel (Ziel Cloud, mit Platzhalter), langes Merkblatt (bleibt lokal) und dieselbe Dokumentfrage von zwei Personen mit unterschiedlichen Rechten. Den gleichen Inhalt zum Nachlesen bietet der Durchgang unten.</figcaption>
+      <figcaption id="video-beschreibung">Ohne Ton, mit deutschen Untertiteln. Inhalt: allgemeine Fachfrage (Ziel Cloud), Mail an eine Kundin (bleibt lokal), Rückfrage dazu (bleibt lokal), neues Thema im selben Chat (Ziel Cloud, ohne den Verlauf), dieselbe Frage zur Gehaltsliste von zwei Personen mit unterschiedlichen Rechten und eine einfache Rechnung. Den gleichen Inhalt zum Nachlesen bietet der Durchgang unten.</figcaption>
     </figure>
   </div>
 </section>
@@ -32,7 +32,7 @@ art: seite
   <div class="wrap">
     <div class="kopfzeile">
       <h2 id="dg-titel" class="t-2">Durchgang zum Durchklicken</h2>
-      <p class="lead">Wählen Sie eine Anfrage. Alle Werte stammen aus derselben Aufzeichnung; die Antworten sind gekürzt.</p>
+      <p class="lead">Wählen Sie eine Anfrage. Alle Werte stammen aus derselben Aufzeichnung, die Antworten sind ungekürzt.</p>
     </div>
     {{DURCHGANG}}
   </div>
@@ -41,22 +41,22 @@ art: seite
 <section class="abschnitt eng linie" aria-labelledby="gelernt-titel">
   <div class="wrap raster-2">
     <div>
-      <h2 id="gelernt-titel" class="t-2">Was die Aufzeichnung auch zeigt</h2>
-      <p style="margin-top:14px">Wir zeigen die Schwächen mit, die dabei sichtbar wurden:</p>
-      <ul class="liste">
-        <li>Die Gehaltsmitteilung (Anfrage 3) bleibt richtig im Haus, Raetis 4.0.1 schreibt aber keinen Entwurf, sondern antwortet mit einem festen Satz.</li>
-        <li>Bei der Excel-Formel (Anfrage 4) hielt die Erkennung den Zellbezug „A2“ für einen Ort und ersetzte ihn vor dem Senden. Die Formel in der Antwort ist falsch; KI-Antworten sind immer zu prüfen.</li>
-        <li>Das harmlose Merkblatt (Anfrage 5) bleibt lokal, weil lange Texte derzeit fast immer im Haus bleiben. Das ist sicher, nutzt aber die Cloud nicht.</li>
+      <h2 id="gelernt-titel" class="t-2">Was die Aufzeichnung nicht zeigt</h2>
+      <ul class="liste" style="margin-top:14px">
+        <li>Die Fragen sind kurz und bewusst ausgewählt. Bei anderen Formulierungen machte das kleine lokale Modell beim Vorbereiten auch Fehler, etwa in der Rechtschreibung. Antworten sind immer zu prüfen.</li>
+        <li>Es fragt immer nur eine Person. Bei mehreren gleichzeitig dauert es länger.</li>
+        <li>Harmlose Fragen bleiben öfter unnötig im Haus als hier: im Blindtest 104 von 299.</li>
+        <li>Chats zu speichern ist in dieser Testfirma eingeschaltet. Ab Werk ist es aus.</li>
       </ul>
-      <p>In Version 4.1 sind die ersten beiden Punkte behoben: Der Schreibauftrag bekommt einen lokalen Entwurf, und Zellbezüge gelten nicht mehr als Ort. Lange harmlose Texte bleiben seltener, aber noch oft im Haus. Mehr dazu unter <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p>
+      <p>Mehr dazu unter <a href="/doku/grenzen.html">Bekannte Grenzen</a>.</p>
     </div>
     <div>
       <h2 class="t-2">So entstand die Aufnahme</h2>
       <ul class="liste" style="margin-top:14px">
-        <li>Eigene Instanz aus dem unveränderten Release 4.0.1 auf einem Mac mini, nur auf dem eigenen Rechner erreichbar.</li>
-        <li>Lokale Modelle Gemma 4 E4B und 12B, Dokumentsuche mit bge-m3 und Reranker, Prüfung mit dem Raetis-Modell und Presidio.</li>
-        <li>Erfundene Firma, erfundene Personen und drei erfundene Dokumente mit Gruppenrechten.</li>
-        <li>Aufgenommen im Browser, geschnitten ohne Ton. Live zeigen wir es Ihnen gern mit echter Cloud: <a href="/pilot.html">Vorführung anfragen</a>.</li>
+        <li>Raetis 5.0 mit unverändertem Programmcode auf einem Mac mini, nur auf dem eigenen Rechner erreichbar.</li>
+        <li>Lokales Modell Gemma 4 E4B, Prüfung mit dem Raetis-Modell und Presidio.</li>
+        <li>Erfundene Firma, erfundene Personen und erfundene Dokumente mit Gruppenrechten.</li>
+        <li>Ein Programm bedient den Browser und nimmt auf. Live zeigen wir es Ihnen gern mit echter Cloud: <a href="/pilot.html">Vorführung anfragen</a>.</li>
       </ul>
     </div>
   </div>

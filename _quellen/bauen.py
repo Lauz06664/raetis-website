@@ -264,7 +264,7 @@ def durchgang():
     for i, a in enumerate(d['anfragen']):
         lokal = a['ziel'] == 'lokal'
         k = 'l' if lokal else 'c'
-        attrappe = 'Attrappe' in a['modell']
+        attrappe = 'nachgestellt' in a['modell']
         ziel = 'blieb im Haus' if lokal else 'Ziel Cloud'
         sel = 'true' if i == 0 else 'false'
         tab_i = '' if i == 0 else ' tabindex="-1"'
