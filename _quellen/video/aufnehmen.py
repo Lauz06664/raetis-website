@@ -291,7 +291,8 @@ class Szene:
         (self.tmp / "liste.txt").write_text("\n".join(liste))
         b, h = self.plan.get("ausgabe", [1600, 1000])
         # Weiße Fläche statt schwarzer Balken, falls Seitenverhältnis minimal abweicht
-        roh = ["-f", "concat", "-safe", "0", "-i", str(self.tmp / "liste.txt"), "-vf", "fps=%d,scale=%d:%d:flags=lanczos,format=yuv420p" % (FPS, b, h), "-an"]
+        roh = ["-f", "concat", "-safe", "0", "-i", str(self.tmp / "liste.txt"), "-vf", "fps=%d,scale=%d:%d:flags=lanczos,format=yuv420p" % (FPS, b, h), "-an",
+               "-t", "%.2f" % ende]      # das doppelt angehängte letzte Bild zählt sonst mit seiner Dauer noch einmal
         ziel = str(self.ordner / name)
         farbe = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
         for args in (["-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart"] + farbe + [ziel + ".mp4"],
