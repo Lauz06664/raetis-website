@@ -3,125 +3,73 @@ Kind: subtitles
 Language: de
 
 1
-00:00:00.000 --> 00:00:02.300
-Raetis 4.0.1, Firmen-Chat – Aufnahme mit synthetischen Demodaten
+00:00:00.806 --> 00:00:04.801
+1. Allgemeine Fachfrage
 
 2
-00:00:02.320 --> 00:00:04.620
-Anna (Verkauf): allgemeine Fachfrage ohne Personendaten
+00:00:04.821 --> 00:00:08.866
+Darf in die Cloud (hier nachgestellt). Dauer: 0,54 s
 
 3
-00:00:04.640 --> 00:00:05.820
-Raetis prüft und antwortet … (echte Wartezeit 27,1 s, gekürzt)
+00:00:08.886 --> 00:00:14.575
+2. Neuer Chat: Mail an eine Kundin
 
 4
-00:00:05.840 --> 00:00:09.460
-Ziel Cloud: Der Raetis-Wächter stuft die Frage als allgemein ein.
+00:00:14.595 --> 00:00:18.520
+Bleibt im Haus. Dauer: 1,92 s
 
 5
-00:00:09.480 --> 00:00:13.100
-In dieser Aufnahme ist die Cloud eine lokale Attrappe – kein externer Anbieter.
+00:00:18.540 --> 00:00:22.017
+„Warum?“ zeigt den Grund
 
 6
-00:00:13.120 --> 00:00:16.340
-Kundenmail mit Namen und Wohnort einer Kundin
+00:00:22.037 --> 00:00:25.393
+3. Rückfrage dazu
 
 7
-00:00:16.360 --> 00:00:17.540
-Raetis prüft und antwortet … (echte Wartezeit 2,8 s, gekürzt)
+00:00:25.413 --> 00:00:28.396
+Raetis weiß, worum es geht, und bleibt im Haus. Dauer: 1,93 s
 
 8
-00:00:17.560 --> 00:00:21.180
-Bleibt lokal: Der Wächter stuft den Inhalt als vertraulich ein.
+00:00:28.416 --> 00:00:31.163
+4. Im selben Chat etwas Allgemeines
 
 9
-00:00:21.200 --> 00:00:24.820
-Antwort vom lokalen Modell Gemma 4 E4B, 0 € API-Kosten.
+00:00:31.183 --> 00:00:34.164
+Darf wieder hinaus, ohne den bisherigen Verlauf. Dauer: 0,48 s
 
 10
-00:00:24.840 --> 00:00:28.860
-Krankenstand und Gehalt eines Mitarbeiters
+00:00:34.184 --> 00:00:35.674
+Jetzt fragt Karin aus der Personalabteilung
 
 11
-00:00:28.880 --> 00:00:29.660
-Raetis prüft und antwortet … (0,2 s)
+00:00:35.694 --> 00:00:40.526
+5. Frage zu einem Firmendokument
 
 12
-00:00:29.680 --> 00:00:33.300
-Bleibt lokal: Der Wächter stuft Krankenstand und Gehalt als vertraulich ein.
+00:00:40.546 --> 00:00:43.529
+Karin darf das Dokument sehen. Dauer: 1,02 s
 
 13
-00:00:33.320 --> 00:00:36.940
-Ohne passendes Firmendokument gibt Raetis hier nur eine feste Antwort.
+00:00:43.549 --> 00:00:46.117
+Dieselbe Frage von Stefan aus dem Vertrieb
 
 14
-00:00:36.960 --> 00:00:39.940
-Formel- und Rechenfrage
+00:00:46.137 --> 00:00:50.944
+6. Gleiche Frage, andere Rechte
 
 15
-00:00:39.960 --> 00:00:41.140
-Raetis prüft und antwortet … (echte Wartezeit 7,6 s, gekürzt)
+00:00:50.964 --> 00:00:55.004
+Stefan bekommt nichts zu sehen
 
 16
-00:00:41.160 --> 00:00:44.780
-Ziel Cloud; erkannte Angaben werden vorher durch Platzhalter ersetzt.
+00:00:55.024 --> 00:00:59.569
+7. Schnell gerechnet
 
 17
-00:00:44.800 --> 00:00:48.420
-Antwort der Attrappe (lokal, Gemma 4 12B) – Formel vor Gebrauch prüfen.
+00:00:59.589 --> 00:01:02.573
+Einfache Rechnungen prüft Raetis selbst. Dauer: 1,43 s
 
 18
-00:00:48.440 --> 00:00:49.420
-Langes Merkblatt (rund 2.900 Zeichen) zusammenfassen
-
-19
-00:00:49.440 --> 00:00:50.620
-Raetis prüft und antwortet … (echte Wartezeit 24,9 s, gekürzt)
-
-20
-00:00:50.640 --> 00:00:54.260
-Bleibt lokal: Lange Texte hält der Wächter derzeit immer lokal (bekannte Grenze).
-
-21
-00:00:54.280 --> 00:00:57.900
-Zusammenfassung vom lokalen Modell Gemma 4 12B.
-
-22
-00:00:57.920 --> 00:00:59.900
-Anmeldung als Chef
-
-23
-00:00:59.920 --> 00:01:01.620
-Chef (Gruppe Buchhaltung) fragt nach dem internen Stundensatz
-
-24
-00:01:01.640 --> 00:01:02.500
-Raetis prüft und antwortet … (1,1 s)
-
-25
-00:01:02.520 --> 00:01:06.140
-Antwort aus dem Firmendokument, mit Quelle – bleibt lokal.
-
-26
-00:01:06.160 --> 00:01:09.780
-Dokumente sucht Raetis nur in den Gruppen der Person.
-
-27
-00:01:09.800 --> 00:01:11.860
-Anmeldung als Lukas
-
-28
-00:01:11.880 --> 00:01:13.580
-Lukas (Werkstatt) stellt dieselbe Frage
-
-29
-00:01:13.600 --> 00:01:14.540
-Raetis prüft und antwortet … (1,1 s)
-
-30
-00:01:14.560 --> 00:01:18.180
-Kein Zugriff auf das Dokument: keine Zahl, keine Quelle.
-
-31
-00:01:18.200 --> 00:01:21.820
-Ziel, Modell, Begründung, Kosten und Dauer – bei jeder Antwort.
+00:01:02.593 --> 00:01:06.378
+Alle Chats stehen links, jeder für sich

@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.6.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"5.0.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -67,12 +67,16 @@
       <tr><td>Übersicht</td><td>Offene Aufgaben und Warnungen, häufige Wege, technischer Stand, Suche über alle Seiten</td></tr>
       <tr><td>Personen und Zugang</td><td>Benutzer, Gruppen, API-Schlüssel, Partnerzugang, Auskunft und Löschung</td></tr>
       <tr><td>Dokumente</td><td>Dokumente, Ordner-Abgleich, Schutzstufen, Arbeitsvorlagen, Dokumentsuche</td></tr>
-      <tr><td>Datenschutz und Cloud</td><td>Richtlinie (Datenschutzprüfung, Cloud, Wortliste, Sperrliste, Firmenverzeichnis), Cloud-Datenschutz, KI-Kompetenz</td></tr>
+      <tr><td>Datenschutz und Cloud</td><td>Richtlinie (Datenschutzprüfung, Cloud, Wortliste, Sperrliste, Firmenverzeichnis), Cloud-Datenschutz, Chats speichern, KI-Kompetenz</td></tr>
       <tr><td>KI-Modelle und Budget</td><td>Modelle und Budget, KI einrichten, Modellwahl, Betriebsprofil, Optimizer (auch automatische Wahl der Cloud-Modelle)</td></tr>
-      <tr><td>Betrieb und Störungen</td><td>Betriebsstatus, Rechner und Katalog, KI-Server, Protokoll, Audit</td></tr>
+      <tr><td>Betrieb und Störungen</td><td>Betriebsstatus, Rechner und Katalog, KI-Server, Protokoll, Nachvollziehbarkeit, Audit</td></tr>
       <tr><td>Zahlen und Abrechnung</td><td>Statistik, Nutzen, Kosten, Abrechnung</td></tr>
     </tbody>
   </table></div>
+  <h2 id="ki-einrichten-per-klick">KI einrichten per Klick</h2>
+  <p>Seit 5.0 startet der Owner die Messung der lokalen Modelle direkt im Browser, sieht den Fortschritt, kann abbrechen und übernimmt am Ende den Vorschlag. Anfragen der Mitarbeitenden haben Vorrang, auf Wunsch läuft die Messung nur nachts. Welche Modelle infrage kommen, legt weiterhin Ihr Systemhaus fest. Die letzte Übernahme lässt sich zurücknehmen.</p>
+  <h2 id="chats-speichern">Chats speichern</h2>
+  <p>Ab Werk aus: Chats enden mit dem Abmelden. Der Owner kann das Speichern für 1 bis 365 Tage einschalten. Die Chats liegen dann auf Ihrem Server, und in Raetis kann sie nur die Person selbst lesen. Verschlüsselt speichert Raetis sie nicht; dafür braucht der Server eine verschlüsselte Platte. Vor dem Einschalten müssen Mitarbeitende informiert und der Betriebsrat eingebunden sein.</p>
   <h2 id="ordner-abgleich">Ordner-Abgleich</h2>
   <p>Seit 4.1 übernimmt Raetis Dokumente aus einem Ordner auf dem Dateiserver, nur lesend und je Ordner mit genau einer Gruppe. Den Ordner trägt die IT in der Konfiguration ein, bestätigt wird er in der Verwaltung.</p>
   <h2 id="nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</h2>
@@ -92,7 +96,7 @@
 
     <nav class="doku-weiter" aria-label="Weiterblättern"><a href="/doku/sso.html"><small>Zurück</small>Anmeldung mit Microsoft Entra</a></nav>
   </article>
-  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#rollen">Rollen</a><a href="#bereiche-der-verwaltung">Bereiche der Verwaltung</a><a href="#ordner-abgleich">Ordner-Abgleich</a><a href="#nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</a><a href="#arbeitsvorlagen">Arbeitsvorlagen</a><a href="#ki-kompetenz">KI-Kompetenz</a><a href="#protokoll-und-audit">Protokoll und Audit</a><a href="#abrechnung-und-budget">Abrechnung und Budget</a><a href="#betroffenenrechte">Betroffenenrechte</a></aside>
+  <aside class="doku-toc" aria-label="Inhalt dieser Seite"><p class="nav-k">Auf dieser Seite</p><a href="#rollen">Rollen</a><a href="#bereiche-der-verwaltung">Bereiche der Verwaltung</a><a href="#ki-einrichten-per-klick">KI einrichten per Klick</a><a href="#chats-speichern">Chats speichern</a><a href="#ordner-abgleich">Ordner-Abgleich</a><a href="#nutzen-dashboard-und-monatsbericht">Nutzen-Dashboard und Monatsbericht</a><a href="#arbeitsvorlagen">Arbeitsvorlagen</a><a href="#ki-kompetenz">KI-Kompetenz</a><a href="#protokoll-und-audit">Protokoll und Audit</a><a href="#abrechnung-und-budget">Abrechnung und Budget</a><a href="#betroffenenrechte">Betroffenenrechte</a></aside>
 </div>
 </main>
 <footer class="fuss">
@@ -108,7 +112,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.6.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 5.0.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

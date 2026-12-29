@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versionen und Änderungen – Raetis</title>
-<meta name="description" content="Was sich in Raetis geändert hat: Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta name="description" content="Was sich in Raetis geändert hat: Version 5.0 mit neuem Firmen-Chat, langen Gesprächen und Einrichtung per Klick, Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 
 <link rel="canonical" href="https://raetis.at/changelog.html">
 <meta property="og:title" content="Versionen und Änderungen – Raetis">
-<meta property="og:description" content="Was sich in Raetis geändert hat: Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
+<meta property="og:description" content="Was sich in Raetis geändert hat: Version 5.0 mit neuem Firmen-Chat, langen Gesprächen und Einrichtung per Klick, Version 4.6 vom 28.12.2026 mit genauen Fundstellen und besseren Antworten aus Dokumenten, Version 4.5 mit neuem Datenschutz-Modell und Dokumentsperre, Version 4.4 mit stärkeren Cloud-Modellen für schwere Fragen, Version 4.3 mit Schutz vor präparierten Dokumenten, Version 4.2 vom 23.12.2026 mit Cloud-Modellen nach aktuellen Benchmarks, Version 4.1.0 mit Wechsel zwischen lokal und Cloud im selben Chat, Version 4.0 mit eigenem Raetis-Modell, Optimizer und Netzsperre, und die 3er-Versionen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/changelog.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -51,7 +51,20 @@
 
 <section class="abschnitt eng">
   <div class="wrap versionen">
-    <article class="version neu"><div class="v">4.6.1<small>29.12.2026</small></div><div>
+    <article class="version neu"><div class="v">5.0.0<small>29.12.2026</small></div><div>
+      <h2 class="v-titel">Neuer Firmen-Chat, der Rückfragen versteht</h2>
+      <ul>
+        <li><strong>Neue Oberfläche:</strong> mehrere Chats mit Liste, umbenennen, löschen, herunterladen, Stopp-Knopf, hell und dunkel, am Handy mit großen Tippflächen. Lange Antworten erscheinen Satz für Satz, sobald sie geprüft sind.</li>
+        <li><strong>Rückfragen:</strong> Was Sie im Chat geschrieben haben, müssen Sie nicht wiederholen. In einer Probe mit einer erfundenen Firma beantwortete das kleine lokale Modell zuerst 6 von 12 Rückfragen richtig, nach den Korrekturen 36 von 36. Ihre Fragen können schlechter ausfallen.</li>
+        <li><strong>Lange Chats:</strong> In Open WebUI brachen Chats nach 25 Fragen ab. Diese Grenze gibt es nicht mehr.</li>
+        <li><strong>Behoben (Datenschutz):</strong> In langen Chats zählte Vertrauliches nach sechs Runden nicht mehr. Eine Folgefrage dazu konnte in die Cloud gehen. Jetzt prüft Raetis das ganze Gespräch.</li>
+        <li><strong>Einfache Rechnungen</strong> wie Menge mal Preis oder Monatsbetrag mal zwölf rechnet Raetis selbst nach. Rabatte und mehrere Posten nicht.</li>
+        <li><strong>Chats speichern (ab Werk aus):</strong> Auf Wunsch bleiben Chats 1 bis 365 Tage auf Ihrem Server. In Raetis kann sie nur die Person selbst lesen. Vor dem Einschalten Mitarbeitende informieren und den Betriebsrat einbinden.</li>
+        <li><strong>KI einrichten per Klick:</strong> Der Owner startet die Messung der Modelle im Browser und übernimmt den Vorschlag. Anfragen der Mitarbeitenden haben Vorrang.</li>
+        <li><strong>Sicherheit:</strong> Wir haben den ganzen Code mit einem Prüfwerkzeug durchgesehen, ohne kritischen Fund. Alle schweren Funde sind behoben, einige kleinere stehen offen in der Dokumentation. Eine externe Prüfung ist das nicht.</li>
+      </ul>
+    </div></article>
+    <article class="version"><div class="v">4.6.1<small>29.12.2026</small></div><div>
       <h2 class="v-titel">Installation auf neuen Servern korrigiert</h2>
       <ul>
         <li><strong>Behoben: Installationsbefehl.</strong> Der Befehl aus der Anleitung brach ab, wenn das Datenschutz-Modell im selben Ordner lag und ohne vollen Pfad angegeben war.</li>
@@ -216,7 +229,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.6.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 5.0.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

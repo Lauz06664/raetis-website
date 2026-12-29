@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raetis.at/#organisation","name":"Raetis","url":"https://raetis.at/","logo":"https://raetis.at/assets/icon-512.png","email":"office@raetis.at","founder":{"@type":"Person","name":"Laurenz Aitzetmüller"},"address":{"@type":"PostalAddress","addressLocality":"Scharnstein","addressRegion":"Oberösterreich","addressCountry":"AT"},"areaServed":{"@type":"Country","name":"Österreich"}},{"@type":"WebSite","@id":"https://raetis.at/#website","url":"https://raetis.at/","name":"Raetis","inLanguage":"de-AT","publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"SoftwareApplication","name":"Raetis","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS","softwareVersion":"4.6.1","url":"https://raetis.at/","description":"KI im Unternehmen nutzen, ohne Kundendaten preiszugeben: Raetis prüft jede Anfrage, Vertrauliches beantwortet ein lokales Modell im Haus. Für KMU in Österreich.","publisher":{"@id":"https://raetis.at/#organisation"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raetis.at/#organisation","name":"Raetis","url":"https://raetis.at/","logo":"https://raetis.at/assets/icon-512.png","email":"office@raetis.at","founder":{"@type":"Person","name":"Laurenz Aitzetmüller"},"address":{"@type":"PostalAddress","addressLocality":"Scharnstein","addressRegion":"Oberösterreich","addressCountry":"AT"},"areaServed":{"@type":"Country","name":"Österreich"}},{"@type":"WebSite","@id":"https://raetis.at/#website","url":"https://raetis.at/","name":"Raetis","inLanguage":"de-AT","publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"SoftwareApplication","name":"Raetis","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS","softwareVersion":"5.0.0","url":"https://raetis.at/","description":"KI im Unternehmen nutzen, ohne Kundendaten preiszugeben: Raetis prüft jede Anfrage, Vertrauliches beantwortet ein lokales Modell im Haus. Für KMU in Österreich.","publisher":{"@id":"https://raetis.at/#organisation"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -88,7 +88,7 @@
       </div>
     </figure>
 
-    <p class="held-fuss auftritt" style="--v:280ms"><span>Raetis 4.6.1, 29.12.2026</span><span>Cloud ab Werk ausgeschaltet</span><span>Betrieb durch Ihr IT-Systemhaus</span></p>
+    <p class="held-fuss auftritt" style="--v:280ms"><span>Raetis 5.0.0, 29.12.2026</span><span>Cloud ab Werk ausgeschaltet</span><span>Betrieb durch Ihr IT-Systemhaus</span></p>
   </div>
 </section>
 
@@ -102,18 +102,18 @@
   <div class="wrap">
     <div class="kopfzeile">
       <h2 id="ablauf-titel" class="t-1 zeige">Was mit einer Anfrage passiert.</h2>
-      <p class="lead zeige" style="--i:1">Firmen-Chat, Open WebUI und die API laufen durch denselben Ablauf. Jede Ausnahme führt zu „lokal“ oder zum Abbruch, nie in die Cloud. Die Protokollzeilen stammen aus einer echten Anfrage unserer Vorführung, die Bilder aus derselben Vorführinstanz. Alle Daten sind erfunden.</p>
+      <p class="lead zeige" style="--i:1">Firmen-Chat, Open WebUI und die API laufen durch denselben Ablauf. Jede Ausnahme führt zu „lokal“ oder zum Abbruch, nie in die Cloud. Die Protokollzeilen fassen eine echte Anfrage aus unserer Testfirma zusammen, die Bilder stammen aus derselben Firma. Alle Daten sind erfunden.</p>
     </div>
     <div class="weg">
       <div class="schritte-huelle">
       <span class="spur" aria-hidden="true"><i></i></span>
       <ol class="schritte">
-        <li class="schritt" data-bild="kompetenz" data-fokus=".195 .185 .55 .405" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=anna  rolle=user  schulung=ok</code></li>
-        <li class="schritt" data-bild="owui" data-fokus=".16 .165 .56 .15" data-etikett="Mit Firmendokumenten"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  dokumente=1  nur Gruppen von anna</code></li>
-        <li class="schritt" data-bild="richtlinie" data-fokus=".195 .245 .56 .26" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Erkannte Namen, E-Mail-Adressen und Kontonummern werden vor der Cloud durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .35 .72 .225" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .07 .72 .27" data-etikett="Lokal erzeugt in 1,33 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 1,33 s</code></li>
-        <li class="schritt" data-bild="lokal" data-fokus=".128 .725 .56 .20" data-etikett="Qualitätsprüfung bestanden"><h3>Antwort prüfen</h3><p>Raetis vergleicht die Antwort mit den gefundenen Stellen und nennt die genaue Fundstelle. Unbelegte Zahlen werden markiert oder zurückgehalten. Bei Bedarf prüft eine Qualitätsstufe nach und wiederholt am selben Ort.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=bestanden</code></li>
+        <li class="schritt" data-bild="kompetenz" data-fokus=".195 .185 .55 .405" data-etikett="Rolle und KI-Kompetenz"><h3>Anmelden und Rechte prüfen</h3><p>Konto, Firma, Rolle und Limits. Ist die KI-Kompetenz-Pflicht eingeschaltet und die Kurzschulung nicht bestätigt, endet die Anfrage hier.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">anmeldung  konto=petra  rolle=user</code></li>
+        <li class="schritt" data-bild="owui" data-fokus=".16 .22 .56 .17" data-etikett="Mit Firmendokumenten"><h3>Kontext holen</h3><p>Firmendokumente kommen nur aus den Gruppen der Person dazu, auf Wunsch auch persönliche Notizen. Was jemand sonst nicht sehen darf, sieht er hier auch nicht.</p><span class="bereich">Bereich Memory</span><code class="zeile">kontext  nur Dokumente aus Gruppen von petra</code></li>
+        <li class="schritt" data-bild="richtlinie" data-fokus=".215 .265 .725 .265" data-etikett="Raetis-Wächter entscheidet"><h3>Datenschutz prüfen</h3><p>Feste Regeln, Presidio und das eigene Raetis-Modell entscheiden: intern oder allgemein. Erkannte Namen, E-Mail-Adressen und Kontonummern werden vor der Cloud durch Platzhalter ersetzt. Im Zweifel und bei jedem Fehler: lokal.</p><span class="bereich">Bereich Privacy</span><code class="zeile">prüfung  IBAN erkannt → lokal</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".34 .115 .51 .21" data-etikett="Ort lokal, Stufe 1 von 3"><h3>Ort und Modell wählen</h3><p>Je nach Schwierigkeit bekommt die Frage ein passendes Modell. Das Betriebsprofil darf eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".34 .625 .51 .1" data-etikett="Lokal erzeugt in 2,06 s"><h3>Antwort erzeugen</h3><p>Lokal auf Ihrer Hardware oder über OpenRouter in der Cloud. Platzhalter werden erst bei Ihnen zurückübersetzt. Von lokal wird nie in die Cloud ausgewichen.</p><span class="bereich">Bereich Core</span><code class="zeile">antwort  lokal erzeugt in 2,06 s</code></li>
+        <li class="schritt" data-bild="lokal" data-fokus=".34 .495 .51 .14" data-etikett="Quellen und Qualitätsprüfung"><h3>Antwort prüfen</h3><p>Raetis vergleicht die Antwort mit den gefundenen Stellen und nennt die genaue Fundstelle. Unbelegte Zahlen werden markiert oder zurückgehalten. Bei schweren Fragen prüft eine Qualitätsstufe nach und wiederholt am selben Ort; bei leichten wie hier nicht.</p><span class="bereich">Bereich Intelligence</span><code class="zeile">kontrolle  antwortschutz=ok  qualität=nicht nötig</code></li>
         <li class="schritt" data-bild="modelle" data-fokus=".195 .45 .6 .5" data-etikett="Gründe und Zahlen, ohne Text"><h3>Protokollieren, ohne mitzulesen</h3><p>Wer, wann, welches Modell, warum und zu welchen Kosten. Der Text von Frage und Antwort steht nicht im Protokoll. Nachweise mit Text gibt es nur, wenn die Firma sie einschaltet.</p><span class="bereich">Bereich Enterprise</span><code class="zeile">protokoll  ziel=lokal  grund=iban  kosten=0  (ohne Text)</code></li>
       </ol>
       </div>
@@ -131,18 +131,18 @@
           </div>
         </div>
         <div class="protokoll">
-          <div class="protokoll-kopf"><span>Protokoll der Vorführinstanz, erfundene Daten</span><b class="ziffern" data-schritt>01 / 07</b></div>
+          <div class="protokoll-kopf"><span>Ablauf in der Testfirma, erfundene Daten</span><b class="ziffern" data-schritt>01 / 07</b></div>
           <div class="protokoll-fenster">
             <ol class="protokoll-zeilen">
-              <li data-s="0"><span class="k">frage</span>  Notiz an die Buchhaltung, mit IBAN und Betrag</li>
-              <li data-s="0"><span class="k">[1]</span> anmeldung   konto=anna  rolle=user  schulung=ok</li>
-              <li data-s="1"><span class="k">[2]</span> kontext     Spesenregelung (Gruppe: alle)</li>
+              <li data-s="0"><span class="k">frage</span>  Mail an den Lieferanten, mit IBAN</li>
+              <li data-s="0"><span class="k">[1]</span> anmeldung   konto=petra  rolle=user</li>
+              <li data-s="1"><span class="k">[2]</span> kontext     kein passendes Dokument</li>
               <li data-s="2"><span class="k">[3]</span> prüfung     IBAN erkannt → <span class="l">lokal</span></li>
               <li data-s="3"><span class="k">[4]</span> modellwahl  ort=lokal  stufe=1/3  Gemma 4 E4B</li>
-              <li data-s="4"><span class="k">[5]</span> antwort     lokal erzeugt in 1,33 s, 0 EUR API</li>
-              <li data-s="5"><span class="k">[6]</span> kontrolle   antwortschutz=ok  qualität=bestanden</li>
+              <li data-s="4"><span class="k">[5]</span> antwort     lokal erzeugt in 2,06 s, 0 EUR API</li>
+              <li data-s="5"><span class="k">[6]</span> kontrolle   antwortschutz=ok  qualität=nicht nötig</li>
               <li data-s="6"><span class="k">[7]</span> protokoll   ziel=<span class="l">lokal</span>  grund=iban  kosten=0 <span class="k">(ohne Text)</span></li>
-              <li data-s="6"><span class="k">zum Vergleich</span>  „Erkläre, was ein Deadlock ist.“ → <span class="c">Cloud</span>, GPT-6 Luna, 1,5 s</li>
+              <li data-s="6"><span class="k">zum Vergleich</span>  „Was ist ein Deadlock?“ → <span class="c">Cloud</span>, 1,5 s (4.2)</li>
             </ol>
           </div>
         </div>
@@ -155,7 +155,7 @@
   <div class="wrap tour">
     <div class="kopfzeile">
       <h2 id="tour-titel" class="t-1 zeige">Echte Aufnahmen, erfundene Daten.</h2>
-      <p class="lead zeige" style="--i:1">Die Videos zeigen die Vorgängerversion 4.0 auf unserer Vorführinstanz, mit lokalen Modellen auf einem Mac mini und OpenRouter für die Cloud. Wartezeiten sind im Video gekürzt; die echten Zeiten stehen darunter. Seit 4.1 ist das Menü der Verwaltung neu gegliedert. Länger: <a href="/vorfuehrung.html">Produktvideo und Durchgang durch sieben Anfragen</a>.</p>
+      <p class="lead zeige" style="--i:1">Aufgenommen mit Version 5.0 in einer erfundenen Metallbaufirma, mit einem lokalen Modell auf einem Mac mini. Die Cloud ist nachgestellt: Dort antwortet ebenfalls ein lokales Modell. Wartezeiten sind im Video gekürzt, die echten Zeiten stehen darunter. Länger: <a href="/vorfuehrung.html">Produktvideo und Durchgang durch sieben Anfragen</a>.</p>
     </div>
     <div class="reiter" role="tablist" aria-label="Produkt-Tour">
       <span class="reiter-marke" aria-hidden="true"></span>
@@ -167,23 +167,23 @@
     <div class="tour-buehne aufrichten">
       <div class="tour-feld" role="tabpanel" id="p-lokal" aria-labelledby="t-lokal"><figure class="tour-fig">
         <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
-          <div class="video-huelle"><video data-auto muted loop playsinline preload="metadata" poster="/assets/video/chat-lokal-poster.webp" width="1600" height="1000" aria-label="Video: Eine Notiz mit IBAN wird im Firmen-Chat gestellt und lokal beantwortet"><source src="/assets/video/chat-lokal.webm" type="video/webm"><source src="/assets/video/chat-lokal.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
-        <figcaption><span>Notiz mit IBAN: Raetis erkennt die Kontonummer und lässt die Anfrage im Haus. Gemma 4 E4B antwortet lokal in 1,74 s.</span><span class="klein">Begründung laut Anzeige: IBAN erkannt</span></figcaption>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="metadata" poster="/assets/video/chat-lokal-poster.webp" width="1600" height="1000" aria-label="Video: Eine Mail mit IBAN wird im Firmen-Chat geschrieben und lokal beantwortet"><source src="/assets/video/chat-lokal.webm" type="video/webm"><source src="/assets/video/chat-lokal.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Mail mit IBAN: Raetis erkennt die Kontonummer und lässt die Anfrage im Haus. Gemma 4 E4B antwortet lokal in 2,2 s.</span><span class="klein">Begründung laut Anzeige: IBAN erkannt</span></figcaption>
       </figure></div>
       <div class="tour-feld" role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden><figure class="tour-fig">
         <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div>
-          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/chat-cloud-poster.webp" width="1600" height="1000" aria-label="Video: Eine allgemeine Fachfrage geht geschützt in die Cloud"><source src="/assets/video/chat-cloud.webm" type="video/webm"><source src="/assets/video/chat-cloud.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit c" aria-hidden="true"><i></i></span></div></div>
-        <figcaption><span>Allgemeine Fachfrage: Keine Leitplanke greift, das Raetis-Modell stuft sie als allgemein ein. GPT-5 nano antwortet über OpenRouter in 3,0 s.</span><span class="klein">Kosten laut Protokoll: 0,000043 EUR</span></figcaption>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/chat-cloud-poster.webp" width="1600" height="1000" aria-label="Video: Eine allgemeine Fachfrage darf in die Cloud, die Cloud ist in der Aufnahme nachgestellt"><source src="/assets/video/chat-cloud.webm" type="video/webm"><source src="/assets/video/chat-cloud.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit c" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Allgemeine Fachfrage: Keine Leitplanke greift, das Raetis-Modell stuft sie als allgemein ein. Die Entscheidung ist echt, die Cloud ist hier nachgestellt.</span><span class="klein">Geantwortet hat ein lokales Modell; eine echte Cloud braucht meist länger</span></figcaption>
       </figure></div>
       <div class="tour-feld" role="tabpanel" id="p-owui" aria-labelledby="t-owui" hidden><figure class="tour-fig">
         <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">chat.firma.example</span></div>
-          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/open-webui-poster.webp" width="1600" height="1000" aria-label="Video: Frage zur Spesenregelung in Open WebUI, Antwort aus dem Firmendokument, lokal beantwortet"><source src="/assets/video/open-webui.webm" type="video/webm"><source src="/assets/video/open-webui.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
-        <figcaption><span>Open WebUI als Oberfläche: Die Antwort stammt aus dem Firmendokument und trägt den Hinweis „Lokal beantwortet“.</span><span class="klein">Open WebUI 0.13.4, angebunden über die /v1-API</span></figcaption>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/open-webui-poster.webp" width="1600" height="1000" aria-label="Video: Frage zum Arbeitsplan in Open WebUI, Antwort aus dem Firmendokument, lokal beantwortet"><source src="/assets/video/open-webui.webm" type="video/webm"><source src="/assets/video/open-webui.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Open WebUI als Oberfläche: Die Antwort stammt aus dem Firmendokument und trägt den Hinweis „Lokal beantwortet“.</span><span class="klein">Open WebUI 0.14.3, angebunden über die /v1-API</span></figcaption>
       </figure></div>
       <div class="tour-feld" role="tabpanel" id="p-admin" aria-labelledby="t-admin" hidden><figure class="tour-fig">
         <div class="fenster neigung"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin</span></div>
-          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/verwaltung-poster.webp" width="1600" height="1000" aria-label="Video: Rundgang durch die Verwaltung mit Richtlinie, Cloud-Datenschutz und Nutzen-Dashboard"><source src="/assets/video/verwaltung.webm" type="video/webm"><source src="/assets/video/verwaltung.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
-        <figcaption><span>Verwaltung: Datenschutzprüfung in der Richtlinie, Cloud-Datenschutz je Modell und das Nutzen-Dashboard, das keine einzelnen Personen auswertet.</span><span class="klein">Nur der Owner ändert Datenschutz-Einstellungen</span></figcaption>
+          <div class="video-huelle"><video data-auto muted loop playsinline preload="none" data-poster="/assets/video/verwaltung-poster.webp" width="1600" height="1000" aria-label="Video: Rundgang durch die Verwaltung mit KI einrichten, Richtlinie und Nutzen-Dashboard"><source src="/assets/video/verwaltung.webm" type="video/webm"><source src="/assets/video/verwaltung.mp4" type="video/mp4"></video><button class="video-steuer" type="button" aria-label="Video abspielen oder anhalten"></button><span class="video-zeit" aria-hidden="true"><i></i></span></div></div>
+        <figcaption><span>Verwaltung: Modelle per Klick messen, Datenschutzprüfung in der Richtlinie und das Nutzen-Dashboard, das keine einzelnen Personen auswertet. Die Zahlen sind Testdaten.</span><span class="klein">Nur der Owner ändert Datenschutz-Einstellungen</span></figcaption>
       </figure></div>
     </div>
   </div>
@@ -300,7 +300,7 @@
       <article class="kachel spot zeige" style="--i:1"><h3>KI-Kompetenz-Nachweis</h3><p>Auf Wunsch bestätigen Mitarbeitende vor der ersten Nutzung eine Kurzschulung nach Art. 4 KI-Verordnung. Übersicht und CSV-Export für Ihre Unterlagen.</p></article>
       <article class="kachel spot zeige" style="--i:2"><h3>Cloud nach Ihren Regeln</h3><p>Streng, Flexibel oder Erweitert, je Firma und Modell. Im Standard fordert Raetis Zero Data Retention und kein Training an. Monatsbudget inklusive.</p></article>
       <article class="kachel breit spot zeige"><div><h3>Passend zur Hardware</h3><p>Der Einrichtungsassistent erkennt die Hardware, misst Modelle aus einem lizenzgeprüften Katalog und schlägt eine Belegung vor.</p></div>
-        <div class="kachel-bild"><img src="/assets/shots/optimizer-900.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 90vw, 640px" width="900" height="562" loading="lazy" decoding="async" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit Arbeitsspeicher, CPU-Kernen und gefundenen Modellservern"></div></article>
+        <div class="kachel-bild"><img src="/assets/shots/optimizer-900.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 90vw, 640px" width="900" height="562" loading="lazy" decoding="async" alt="Verwaltung, Seite KI einrichten: gemessene lokale Modelle und Vorschlag"></div></article>
     </div>
     <p style="margin-top:36px"><a class="knopf zweit" href="/funktionen.html">Alle Funktionen nach Bereichen</a></p>
   </div>
@@ -349,7 +349,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.6.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 5.0.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

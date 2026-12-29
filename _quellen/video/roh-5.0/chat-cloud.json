@@ -1,0 +1,26 @@
+{
+ "dauer_s": 13.2,
+ "fragen": [
+  {
+   "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.",
+   "antwort": "Leichtgewicht\nKorrosionsbeständigkeit\nHohe Wärmeleitfähigkeit",
+   "marke": "Externe KI",
+   "angaben": {
+    "Ziel": "Cloud",
+    "Modell": "Cloud (nachgestellt)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort cloud (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 25); Liste der Stufe, Eintrag 1.",
+    "Rechner": "-",
+    "Begründung": "Keine Leitplanke greift und das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als allgemein ein (statistische Einschätzung)",
+    "Mitgegebener Verlauf": "Kein Verlauf mitgegeben (erste Frage).",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0.000100 EUR (nach Tokens und konfigurierten Preisen)",
+    "Bearbeitungszeit": "0,68 s"
+   },
+   "dauer": "0,68 s",
+   "gemessen_s": 0.69
+  }
+ ]
+}

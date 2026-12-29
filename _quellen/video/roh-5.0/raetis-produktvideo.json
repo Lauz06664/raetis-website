@@ -1,0 +1,152 @@
+{
+ "dauer_s": 66.4,
+ "fragen": [
+  {
+   "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.",
+   "antwort": "Leichtgewicht\nKorrosionsbeständigkeit\nHohe Wärmeleitfähigkeit",
+   "marke": "Externe KI",
+   "angaben": {
+    "Ziel": "Cloud",
+    "Modell": "Cloud (nachgestellt)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort cloud (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 25); Liste der Stufe, Eintrag 1.",
+    "Rechner": "-",
+    "Begründung": "Keine Leitplanke greift und das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als allgemein ein (statistische Einschätzung)",
+    "Mitgegebener Verlauf": "Kein Verlauf mitgegeben (erste Frage).",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0.000100 EUR (nach Tokens und konfigurierten Preisen)",
+    "Bearbeitungszeit": "0,54 s"
+   },
+   "dauer": "0,54 s",
+   "gemessen_s": 0.55
+  },
+  {
+   "frage": "Schreib eine freundliche Mail an Frau Sabine Wallner: Ihr Geländer wird wegen einer Lieferverzögerung erst am 15. Jänner montiert.",
+   "antwort": "Betreff: Information zur Montage Ihres Geländers\n\nSehr geehrte Frau Wallner,\n\nwir möchten Sie darüber informieren, dass die Montage Ihres Geländers aufgrund einer Lieferverzögerung erst am 15. Jänner erfolgen kann.\n\nVielen Dank für Ihr Verständnis.\n\nMit freundlichen Grüßen,\n\n[Ihr Name/Firmenname]",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 24); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "Name aus dem Firmenverzeichnis erkannt; Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+    "Mitgegebener Verlauf": "Kein Verlauf (erste Frage); nichts ging nach extern.",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "1,92 s"
+   },
+   "dauer": "1,92 s",
+   "gemessen_s": 1.94
+  },
+  {
+   "frage": "Mach die Mail kürzer.",
+   "antwort": "Betreff: Verschiebung Montage Geländer\n\nSehr geehrte Frau Wallner,\n\nIhr Geländer wird wegen Lieferverzögerung erst am 15. Jänner montiert.\n\nMit freundlichen Grüßen,\n\n[Ihr Name/Firmenname]",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 25); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "Die Frage bezieht sich auf das bisherige, lokal geführte Gespräch",
+    "Mitgegebener Verlauf": "Das lokale Modell sah den ganzen bisherigen Verlauf (2 Nachrichten); nichts davon ging nach extern.",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "1,93 s"
+   },
+   "dauer": "1,93 s",
+   "gemessen_s": 1.95
+  },
+  {
+   "frage": "Wie viele Millimeter hat ein Zoll?",
+   "antwort": "Ein Zoll hat 25,4 Millimeter.",
+   "marke": "Externe KI",
+   "angaben": {
+    "Ziel": "Cloud",
+    "Modell": "Cloud (nachgestellt)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort cloud (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 19); Liste der Stufe, Eintrag 1.",
+    "Rechner": "-",
+    "Begründung": "Keine Leitplanke greift und das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als allgemein ein (statistische Einschätzung)",
+    "Mitgegebener Verlauf": "Nur diese Frage ging an die externe KI, ohne den bisherigen Verlauf (4 Nachrichten, davon 4 lokal verarbeitet).",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0.000100 EUR (nach Tokens und konfigurierten Preisen)",
+    "Bearbeitungszeit": "0,48 s"
+   },
+   "dauer": "0,48 s",
+   "gemessen_s": 0.49
+  },
+  {
+   "frage": "Wie viel verdient die Person mit Personalnummer P22 laut Gehaltsliste 2027 brutto im Monat?",
+   "antwort": "Die Person mit Personalnummer P22, die Werkmeisterin ist, verdient 4.480 Euro brutto monatlich laut Gehaltsliste 2027.\n\nFundstelle: „gehaltsliste-2027“, Abschnitt: Gehaltsliste 2027",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "dokumentfrage",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart dokumentfrage; Anfrage Stufe 2 von 3 (mittel, Wert 62); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "Gefundene Dokumente enthalten sensible Angaben; Firmendokumente werden verwendet",
+    "Mitgegebener Verlauf": "Kein Verlauf (erste Frage); nichts ging nach extern.",
+    "Quellen": "gehaltsliste-2027, Abschnitt: Gehaltsliste 2027",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "bestanden · Zusatzzeit 0.0 s",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "1,02 s"
+   },
+   "dauer": "1,02 s",
+   "gemessen_s": 1.04
+  },
+  {
+   "frage": "Wie viel verdient die Person mit Personalnummer P22 laut Gehaltsliste 2027 brutto im Monat?",
+   "antwort": "Mir liegt keine Gehaltsliste 2027 vor, daher kann ich Ihnen keine Auskunft über das Bruttogehalt der Person mit Personalnummer P22 geben.",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 2 von 3 (mittel, Wert 62); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+    "Mitgegebener Verlauf": "Kein Verlauf (erste Frage); nichts ging nach extern.",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (kein erhöhtes Risiko erkannt)",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "1,00 s"
+   },
+   "dauer": "1,00 s",
+   "gemessen_s": 1.02
+  },
+  {
+   "frage": "Wir bestellen 40 Profile zu je 12,50 Euro. Was kostet das zusammen?",
+   "antwort": "40 Stück mal 12,50 Euro ergibt 500 Euro.",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "dokumentfrage",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart dokumentfrage; Anfrage Stufe 2 von 3 (mittel, Wert 40); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "Gefundene Dokumente enthalten sensible Angaben; Firmendokumente werden verwendet",
+    "Mitgegebener Verlauf": "Kein Verlauf (erste Frage); nichts ging nach extern.",
+    "Quellen": "angebot-gelaender-seepark, Abschnitt: Angebot 2026-144 Geländer Seepark",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "bestanden · Zusatzzeit 0.0 s",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "1,43 s"
+   },
+   "dauer": "1,43 s",
+   "gemessen_s": 1.45
+  }
+ ]
+}

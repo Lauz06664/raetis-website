@@ -45,7 +45,7 @@
 <header class="seitenkopf">
   <div class="wrap">
     <h1 class="t-1">Funktionen nach Bereichen.</h1>
-    <p class="lead">Raetis ist ein Programm mit sechs Bereichen. Hier steht, was jeder davon kann, mit Bildern aus der Vorführinstanz. Alle Daten auf den Bildern sind erfunden.</p>
+    <p class="lead">Raetis ist ein Programm mit sechs Bereichen. Hier steht, was jeder davon kann, mit Bildern aus unserer Testfirma. Alle Daten und Zahlen auf den Bildern sind erfunden oder stammen aus Tests; die Cloud ist auf den Bildern nachgestellt.</p>
   </div>
 </header>
 
@@ -60,14 +60,14 @@
         <p class="wofuer">Der gemeinsame Ablauf jeder Anfrage, Modelle und Betrieb</p>
         <p class="lead">Firmen-Chat, Open WebUI und die OpenAI-kompatible API laufen durch genau einen Ablauf. Dadurch gelten Rechte, Prüfung und Protokoll überall gleich.</p>
         <div class="funktionsliste">
-          <div><h3>Firmen-Chat im Browser</h3><p>Deutsche Oberfläche mit Arbeitsvorlagen, formatierten Antworten und einer Anzeige, ob lokal oder in der Cloud beantwortet wurde, mit Begründung.</p></div>
+          <div><h3>Firmen-Chat im Browser</h3><p>Deutsche Oberfläche mit mehreren Chats, Rückfragen, Arbeitsvorlagen und einer Anzeige, ob lokal oder in der Cloud beantwortet wurde, mit Begründung.</p></div>
           <div><h3>OpenAI-kompatible API</h3><p><code>/v1/models</code> und <code>/v1/chat/completions</code> für Open WebUI, LibreChat und eigene Werkzeuge, mit Schlüsseln je Person oder Integration.</p></div>
           <div><h3>Lokale und Cloud-Modelle</h3><p>Lokale Modelle über einen oder mehrere Rechner (Knoten). Die Cloud nur über OpenRouter, mit einer letzten Schranke vor jedem Aufruf.</p></div>
           <div><h3>Bilder mit Texterkennung</h3><p>Angehängte Bilder werden lokal gelesen, erkannte Personendaten darin irreversibel geschwärzt. Ist die Erkennung unsicher, bleibt die Anfrage lokal; was sie übersieht, wird nicht geschwärzt.</p></div>
           <div><h3>Backup, Restore, Update</h3><p>Konsistente Sicherung im laufenden Betrieb, optional verschlüsselt, Wiederherstellung mit Prüfsummen. Updates migrieren die Datenbank beim Start.</p></div>
           <div><h3>Läuft auf Linux und macOS</h3><p>Python 3.12 oder 3.13, Dienstvorlagen für systemd und launchd, Beispiele für Reverse Proxy und Firewall.</p></div>
         </div>
-        <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div><img src="/assets/shots/chat-cloud-1600.webp" srcset="/assets/shots/chat-cloud-900.webp 900w, /assets/shots/chat-cloud-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Firmen-Chat mit einer Antwort aus der Cloud: Ziel Cloud, Modell GPT-6 Luna, Begründung der Datenschutzprüfung und Kosten"></div>
+        <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example</span></div><img src="/assets/shots/chat-cloud-1600.webp" srcset="/assets/shots/chat-cloud-900.webp 900w, /assets/shots/chat-cloud-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Firmen-Chat mit einer Antwort aus der Cloud: Ziel Cloud (in der Aufnahme nachgestellt), Begründung der Datenschutzprüfung und Kosten"></div>
       </section>
 
       <section class="bereich-block" id="optimizer" aria-labelledby="h-opt">
@@ -80,7 +80,7 @@
           <div><h3>Geprüfte Hilfsmodelle</h3><p>Für Suche, Reranking und Texterkennung wählt der Optimizer je Aufgabe ein gemessenes Fremdmodell. Die festen Regeln bleiben immer aktiv.</p></div>
           <div><h3>Laufende Optimierung</h3><p>Messwerte zu Qualität, Tempo und Speicher fließen in die Modellwahl. Ob der Denkmodus bei einem Modell hilft, lässt sich messen; ab Werk gilt der Modellstandard des Modells. Cloud-Modelle kann Raetis seit 4.2 nach aktuellen Benchmarks und eigenem Test selbst wählen, nur bei freigegebenen Firmen.</p></div>
         </div>
-        <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/optimizer</span></div><img src="/assets/shots/optimizer-1600.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Seite Optimizer: erkannte Hardware mit 32 GB Arbeitsspeicher und gefundene Modellserver"></div>
+        <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/einrichtung</span></div><img src="/assets/shots/optimizer-1600.webp" srcset="/assets/shots/optimizer-900.webp 900w, /assets/shots/optimizer-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Seite KI einrichten: gemessene lokale Modelle und Vorschlag"></div>
       </section>
 
       <section class="bereich-block" id="privacy" aria-labelledby="h-pri">
@@ -152,8 +152,8 @@
         <h2 id="h-bild" class="t-2">Alle Bilder</h2>
         <p class="wofuer">Zum Vergrößern anklicken. Vorführinstanz, erfundene Daten.</p>
         <div class="galerie" style="margin-top:24px">
-          <figure><button type="button" data-gross="/assets/shots/chat-lokal-1600.webp" data-text="Firmen-Chat: Notiz mit IBAN, lokal beantwortet. Begründung: IBAN erkannt."><img src="/assets/shots/chat-lokal-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit lokal beantworteter Anfrage, die eine IBAN enthält"></button><figcaption><b>Lokal beantwortet</b>IBAN erkannt, Anfrage bleibt im Haus</figcaption></figure>
-          <figure><button type="button" data-gross="/assets/shots/chat-cloud-1600.webp" data-text="Firmen-Chat: allgemeine Frage, über OpenRouter beantwortet, mit Kosten."><img src="/assets/shots/chat-cloud-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit Antwort aus der Cloud"></button><figcaption><b>Cloud mit Begründung</b>Ziel, Modell, Kosten und Grund sichtbar</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/chat-lokal-1600.webp" data-text="Firmen-Chat: Mail mit IBAN, lokal beantwortet. Begründung: IBAN erkannt."><img src="/assets/shots/chat-lokal-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit lokal beantworteter Anfrage, die eine IBAN enthält"></button><figcaption><b>Lokal beantwortet</b>IBAN erkannt, Anfrage bleibt im Haus</figcaption></figure>
+          <figure><button type="button" data-gross="/assets/shots/chat-cloud-1600.webp" data-text="Firmen-Chat: allgemeine Frage, Ziel Cloud. In der Aufnahme ist die Cloud nachgestellt."><img src="/assets/shots/chat-cloud-900.webp" width="900" height="563" loading="lazy" alt="Firmen-Chat mit Antwort aus der Cloud"></button><figcaption><b>Cloud mit Begründung</b>Ziel, Modell, Kosten und Grund sichtbar (Cloud nachgestellt)</figcaption></figure>
           <figure><button type="button" data-gross="/assets/shots/cloud-datenschutz-1600.webp" data-text="Cloud-Datenschutz: Stufe Streng mit Regeln je Modell und Anbietersperren."><img src="/assets/shots/cloud-datenschutz-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung, Cloud-Datenschutz mit Stufen Streng, Flexibel und Erweitert"></button><figcaption><b>Cloud-Datenschutz</b>Streng, Flexibel, Erweitert je Modell</figcaption></figure>
           <figure><button type="button" data-gross="/assets/shots/modelle-1600.webp" data-text="Statistik: meistgenutzte Modelle und Gründe, warum Anfragen intern geblieben sind."><img src="/assets/shots/modelle-900.webp" width="900" height="563" loading="lazy" alt="Statistik mit meistgenutzten Modellen und Gründen für lokale Bearbeitung"></button><figcaption><b>Warum intern geblieben</b>Gründe gezählt, ohne Inhalte</figcaption></figure>
           <figure><button type="button" data-gross="/assets/shots/vorlagen-1600.webp" data-text="Arbeitsvorlagen: 20 Standardvorlagen in 7 Bereichen, Export für Open WebUI."><img src="/assets/shots/vorlagen-900.webp" width="900" height="563" loading="lazy" alt="Verwaltung der Arbeitsvorlagen"></button><figcaption><b>Arbeitsvorlagen</b>20 Vorlagen, eigene je Firma</figcaption></figure>
@@ -190,7 +190,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.6.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 5.0.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

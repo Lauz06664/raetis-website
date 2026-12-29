@@ -16,7 +16,7 @@ import html, json, os, re, sys
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUELLE = os.path.join(WURZEL, '_quellen', 'seiten')
 DOMAIN = 'https://raetis.at'
-VERSION = '4.6.1'
+VERSION = '5.0.0'
 KONTAKT = 'office@raetis.at'
 
 NAV = [('start', '/', 'Produkt'), ('funktionen', '/funktionen.html', 'Funktionen'), ('sicherheit', '/sicherheit.html', 'Sicherheit'),
@@ -264,7 +264,7 @@ def durchgang():
     for i, a in enumerate(d['anfragen']):
         lokal = a['ziel'] == 'lokal'
         k = 'l' if lokal else 'c'
-        attrappe = 'Attrappe' in a['modell']
+        attrappe = 'nachgestellt' in a['modell']
         ziel = 'blieb im Haus' if lokal else 'Ziel Cloud'
         sel = 'true' if i == 0 else 'false'
         tab_i = '' if i == 0 else ' tabindex="-1"'
