@@ -1,0 +1,26 @@
+{
+ "dauer_s": 14.7,
+ "fragen": [
+  {
+   "frage": "Schreib eine kurze Mail an unseren Lieferanten: Unsere neue Bankverbindung lautet IBAN AT61 1904 3002 3457 3201.",
+   "antwort": "Hier ist der Entwurf für die E-Mail:\n\nBetreff: Neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\nhiermit teilen wir Ihnen unsere neue Bankverbindung mit: IBAN AT61 1904 3002 3457 3201.\n\nMit freundlichen Grüßen,\n\n[Ihr Name]",
+   "marke": "Lokal",
+   "angaben": {
+    "Ziel": "lokal",
+    "Modell": "Gemma 4 E4B (lokal)",
+    "Aufgabenart": "allgemein",
+    "Modellwahl": "Ort lokal (von der Datenschutzprüfung vorgegeben); Aufgabenart allgemein; Anfrage Stufe 1 von 3 (leicht, Wert 19); Liste der Stufe, Eintrag 1.",
+    "Rechner": "gemma4-e4b",
+    "Begründung": "IBAN erkannt; Telefonnummer oder lange Ziffernfolge erkannt; Das eigene Modell (Raetis-Wächter) stuft den Inhalt nach Abwägung aller Quellen als vertraulich ein",
+    "Mitgegebener Verlauf": "Kein Verlauf (erste Frage); nichts ging nach extern.",
+    "Quellen": "keine",
+    "Gedächtnis": "nicht verwendet",
+    "Qualitätsprüfung": "nicht geprüft (leichte Frage)",
+    "Kosten": "0 EUR API-Kosten (Strom und Hardware nicht erfasst)",
+    "Bearbeitungszeit": "2,24 s"
+   },
+   "dauer": "2,24 s",
+   "gemessen_s": 2.25
+  }
+ ]
+}

@@ -178,7 +178,7 @@ class Szene:
         if a.get("seite"):
             self.seite.goto(self.zugang["url"] + a["seite"])
         if a.get("ziel"):
-            self.seite.locator(a["ziel"]).first.evaluate("e => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 24)")
+            self.seite.locator(a["ziel"]).first.evaluate("e => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 84)")
         self.seite.evaluate("document.getElementById('zz')?.remove()")
         self.warte(0.4)
         self.seite.screenshot(path=str(self.ordner / (a["name"] + ".png")))

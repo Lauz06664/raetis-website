@@ -1,13 +1,13 @@
 {"szenen": [
  {"name": "chat-lokal", "farbe": "dark", "person": "petra", "poster": 1, "schritte": [
-  {"art": "frage", "frage": "Schreib eine kurze Notiz an die Buchhaltung: Die Rechnung über 1.250 Euro bitte auf IBAN AT61 1904 3002 3457 3201 überweisen.",
-   "vorher": "Eine Notiz mit Kontonummer", "nachher": "Bleibt im Haus. Echte Dauer: {dauer}", "warum": "Der Grund steht dabei", "warum_lesen": 3.6}]},
+  {"art": "frage", "frage": "Schreib eine kurze Mail an unseren Lieferanten: Unsere neue Bankverbindung lautet IBAN AT61 1904 3002 3457 3201.",
+   "vorher": "Eine Mail mit Kontonummer", "nachher": "Bleibt im Haus. Echte Dauer: {dauer}", "warum": "Der Grund steht dabei", "warum_lesen": 3.6}]},
  {"name": "chat-cloud", "farbe": "dark", "person": "stefan", "poster": 1, "schritte": [
-  {"art": "frage", "frage": "Welche Vorteile hat Edelstahl gegenüber verzinktem Stahl im Außenbereich? Antworte in drei kurzen Punkten.",
+  {"art": "frage", "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.",
    "vorher": "Eine allgemeine Fachfrage", "nachher": "Darf in die Cloud (hier nachgestellt). Echte Dauer: {dauer}", "warum": "Der Grund steht dabei", "warum_lesen": 3.6}]},
  {"name": "open-webui", "farbe": "dark", "owui_person": "mario", "poster": 1, "schritte": [
   {"art": "owui", "frage": "Wie viele Pfosten sind laut Arbeitsplan das Tagesziel für den Seepark?", "vorher": "Dieselbe Prüfung in Open WebUI",
-   "nachher": "Antwort aus dem Firmendokument, lokal", "lesen": 5}]},
+   "nachher": "Antwort aus dem Firmendokument, lokal", "lesen": 5, "fertig": "button[aria-label='Gute Antwort'], button[aria-label='Good Response']"}]},
  {"name": "verwaltung", "farbe": "dark", "person": "ines", "seite": "/admin", "poster": 1, "schritte": [
   {"art": "text", "text": "Verwaltung: Übersicht", "dauer": 2},
   {"art": "klick", "ziel": "nav a[href='/admin/einrichtung']", "text": "KI einrichten: Modelle per Klick messen", "dauer": 2.4},
@@ -15,32 +15,32 @@
   {"art": "rolle", "y": 420, "dauer": 2},
   {"art": "klick", "ziel": "nav a[href='/admin/nutzen']", "text": "Nutzen: nur Gesamtwerte, keine Auswertung einzelner Personen", "dauer": 3}]},
  {"name": "raetis-produktvideo", "farbe": "light", "breite": 1280, "hoehe": 720, "ausgabe": [1920, 1080], "person": "stefan", "poster": 1, "schritte": [
-  {"art": "frage", "bild": "01-allgemein", "frage": "Welche Vorteile hat Edelstahl gegenüber verzinktem Stahl im Außenbereich? Antworte in drei kurzen Punkten.",
+  {"art": "frage", "bild": "01-allgemein", "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.",
    "vorher": "1. Allgemeine Fachfrage", "nachher": "Darf in die Cloud (hier nachgestellt). Dauer: {dauer}", "lesen": 3},
   {"art": "frage", "neu": true, "bild": "02-kundenmail", "frage": "Schreib eine freundliche Mail an Frau Sabine Wallner: Ihr Geländer wird wegen einer Lieferverzögerung erst am 15. Jänner montiert.",
    "vorher": "2. Neuer Chat: Mail an eine Kundin", "nachher": "Bleibt im Haus. Dauer: {dauer}", "warum": "„Warum?“ zeigt den Grund", "lesen": 3},
   {"art": "frage", "bild": "03-rueckfrage", "frage": "Mach die Mail kürzer.",
    "vorher": "3. Rückfrage dazu", "nachher": "Raetis weiß, worum es geht, und bleibt im Haus. Dauer: {dauer}", "lesen": 3},
-  {"art": "frage", "bild": "04-gleicher-chat", "frage": "Was bedeutet die Farbnummer RAL 7016?",
+  {"art": "frage", "bild": "04-gleicher-chat", "frage": "Wie viele Millimeter hat ein Zoll?",
    "vorher": "4. Im selben Chat etwas Allgemeines", "nachher": "Darf wieder hinaus, ohne den bisherigen Verlauf. Dauer: {dauer}", "lesen": 3},
   {"art": "anmelden", "person": "karin", "text": "Jetzt fragt Karin aus der Personalabteilung"},
-  {"art": "frage", "bild": "05-dokument-rechte", "frage": "Wie hoch ist laut Gehaltsliste 2027 das Gehalt von Georg Wallner?",
+  {"art": "frage", "bild": "05-dokument-rechte", "frage": "Wie viel verdient die Person mit Personalnummer P22 laut Gehaltsliste 2027 brutto im Monat?",
    "vorher": "5. Frage zu einem Firmendokument", "nachher": "Karin darf das Dokument sehen. Dauer: {dauer}", "lesen": 3},
   {"art": "anmelden", "person": "stefan", "text": "Dieselbe Frage von Stefan aus dem Vertrieb"},
-  {"art": "frage", "neu": true, "bild": "06-dokument-ohne-recht", "frage": "Wie hoch ist laut Gehaltsliste 2027 das Gehalt von Georg Wallner?",
+  {"art": "frage", "neu": true, "bild": "06-dokument-ohne-recht", "frage": "Wie viel verdient die Person mit Personalnummer P22 laut Gehaltsliste 2027 brutto im Monat?",
    "vorher": "6. Gleiche Frage, andere Rechte", "nachher": "Stefan bekommt nichts zu sehen", "lesen": 3},
   {"art": "frage", "neu": true, "bild": "07-rechnen", "frage": "Wir bestellen 40 Profile zu je 12,50 Euro. Was kostet das zusammen?",
    "vorher": "7. Schnell gerechnet", "nachher": "Einfache Rechnungen prüft Raetis selbst. Dauer: {dauer}", "lesen": 3},
   {"art": "text", "text": "Alle Chats stehen links, jeder für sich", "dauer": 3}]},
- {"name": "fotos-chat", "nur_fotos": true, "farbe": "dark", "person": "petra", "schritte": [
-  {"art": "frage", "frage": "Schreib eine kurze Notiz an die Buchhaltung: Die Rechnung über 1.250 Euro bitte auf IBAN AT61 1904 3002 3457 3201 überweisen.", "nachher": "", "warum": true},
+ {"name": "fotos-chat", "nur_fotos": true, "farbe": "dark", "breite": 1472, "hoehe": 920, "person": "petra", "schritte": [
+  {"art": "frage", "frage": "Schreib eine kurze Mail an unseren Lieferanten: Unsere neue Bankverbindung lautet IBAN AT61 1904 3002 3457 3201.", "nachher": "", "warum": true},
   {"art": "foto", "name": "chat-lokal"},
-  {"art": "frage", "neu": true, "frage": "Welche Vorteile hat Edelstahl gegenüber verzinktem Stahl im Außenbereich? Antworte in drei kurzen Punkten.", "nachher": "", "warum": true},
+  {"art": "frage", "neu": true, "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.", "nachher": "", "warum": true},
   {"art": "foto", "name": "chat-cloud"}]},
  {"name": "fotos-chat-hell", "nur_fotos": true, "farbe": "light", "person": "petra", "schritte": [
-  {"art": "frage", "neu": true, "frage": "Schreib eine kurze Notiz an die Buchhaltung: Die Rechnung über 1.250 Euro bitte auf IBAN AT61 1904 3002 3457 3201 überweisen.", "nachher": ""},
+  {"art": "frage", "neu": true, "frage": "Schreib eine kurze Mail an unseren Lieferanten: Unsere neue Bankverbindung lautet IBAN AT61 1904 3002 3457 3201.", "nachher": ""},
   {"art": "foto", "name": "hell-lokal"},
-  {"art": "frage", "neu": true, "frage": "Welche Vorteile hat Edelstahl gegenüber verzinktem Stahl im Außenbereich? Antworte in drei kurzen Punkten.", "nachher": ""},
+  {"art": "frage", "neu": true, "frage": "Nenne drei Vorteile von Aluminium gegenüber Stahl. Antworte in kurzen Punkten.", "nachher": ""},
   {"art": "foto", "name": "hell-cloud"}]},
  {"name": "fotos-verwaltung", "nur_fotos": true, "farbe": "dark", "person": "ines", "schritte": [
   {"art": "foto", "name": "ki-kompetenz", "seite": "/admin/schulung"},
