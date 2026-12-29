@@ -12,7 +12,7 @@ art: doku
     <thead><tr><th>Rolle</th><th>Darf</th></tr></thead>
     <tbody>
       <tr><td><strong>Owner</strong></td><td>alles für die eigene Firma, insbesondere Datenschutz: Prüfmodus, Cloud, Cloud-Datenschutzstufe, Betriebsprofil, KI-Kompetenz-Pflicht, Integrationsschlüssel</td></tr>
-      <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll</td></tr>
+      <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll. Admins können sich selbst in Gruppen eintragen und lesen dann deren Dokumente; das steht im Audit</td></tr>
       <tr><td><strong>Benutzer</strong></td><td>chatten, eigenes Protokoll ohne Texte, Gedächtnis, Passwort</td></tr>
       <tr><td><strong>Partner</strong> (seit 4.1)</td><td>Zugang für das betreuende Systemhaus: Betriebsstatus und Monatsabschlüsse. Keine Fragen, Antworten, Dokumente, Gruppen oder Namen. Anmeldung mit Einmalcode, immer mit Ablaufdatum, Vergabe nur durch den Owner</td></tr>
     </tbody>
@@ -40,7 +40,7 @@ art: doku
   <h2>KI-Kompetenz</h2>
   <p>Pflicht je Firma ein- und ausschaltbar. Der Schulungstext ist anpassbar und versioniert; eine neue Version verlangt eine erneute Bestätigung. Die Übersicht zeigt den Status je Person, ein CSV-Export dient den Unterlagen.</p>
   <h2>Protokoll und Audit</h2>
-  <p>Das Anfrage-Protokoll hält wer, wann, Zugang, Ziel, Modell, Grund, Kosten, Dauer und Status fest, ohne Texte; Standard-Aufbewahrung 90 Tage. Das Audit protokolliert Admin-Aktionen wie Modellfreigaben, Exporte und abgelehnte Zugriffe.</p>
+  <p>Das Anfrage-Protokoll hält wer, wann, Zugang, Ziel, Modell, Grund, Kosten, Dauer und Status fest, ohne Texte; Standard-Aufbewahrung 90 Tage. Nachweise mit Text je Antwort sind davon getrennt und ab Werk aus: Der Owner schaltet sie unter „Nachvollziehbarkeit“ ein (1 bis 90 Tage) und benennt, wer sie öffnen darf. Das Audit protokolliert Admin-Aktionen wie Modellfreigaben, Exporte und abgelehnte Zugriffe.</p>
   <h2>Abrechnung und Budget</h2>
   <p>Der Monatsabschluss trennt tatsächliche Nutzung und Mindestberechnung und liefert eine CSV. Aktiv ist, wer im Kalendermonat mindestens eine erfolgreiche Anfrage stellt; Dienstkonten zählen nicht. Ein Monatsbudget begrenzt die Cloud-Kosten je Firma.</p>
   <h2>Betroffenenrechte</h2>

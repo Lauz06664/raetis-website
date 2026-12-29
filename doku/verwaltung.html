@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Verwaltung und Berichte","description":"Die Verwaltung von Raetis: Rollen, Gruppen, Dokumente, Richtlinie, Nutzen-Dashboard, Monatsbericht, Arbeitsvorlagen, KI-Kompetenz, Protokoll und Audit.","url":"https://raetis.at/doku/verwaltung.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.6.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Verwaltung und Berichte","item":"https://raetis.at/doku/verwaltung.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -55,7 +55,7 @@
     <thead><tr><th>Rolle</th><th>Darf</th></tr></thead>
     <tbody>
       <tr><td><strong>Owner</strong></td><td>alles für die eigene Firma, insbesondere Datenschutz: Prüfmodus, Cloud, Cloud-Datenschutzstufe, Betriebsprofil, KI-Kompetenz-Pflicht, Integrationsschlüssel</td></tr>
-      <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll</td></tr>
+      <tr><td><strong>Admin</strong></td><td>Benutzer, Gruppen, Dokumente, Vorlagen, Statistik, Protokoll. Admins können sich selbst in Gruppen eintragen und lesen dann deren Dokumente; das steht im Audit</td></tr>
       <tr><td><strong>Benutzer</strong></td><td>chatten, eigenes Protokoll ohne Texte, Gedächtnis, Passwort</td></tr>
       <tr><td><strong>Partner</strong> (seit 4.1)</td><td>Zugang für das betreuende Systemhaus: Betriebsstatus und Monatsabschlüsse. Keine Fragen, Antworten, Dokumente, Gruppen oder Namen. Anmeldung mit Einmalcode, immer mit Ablaufdatum, Vergabe nur durch den Owner</td></tr>
     </tbody>
@@ -83,7 +83,7 @@
   <h2 id="ki-kompetenz">KI-Kompetenz</h2>
   <p>Pflicht je Firma ein- und ausschaltbar. Der Schulungstext ist anpassbar und versioniert; eine neue Version verlangt eine erneute Bestätigung. Die Übersicht zeigt den Status je Person, ein CSV-Export dient den Unterlagen.</p>
   <h2 id="protokoll-und-audit">Protokoll und Audit</h2>
-  <p>Das Anfrage-Protokoll hält wer, wann, Zugang, Ziel, Modell, Grund, Kosten, Dauer und Status fest, ohne Texte; Standard-Aufbewahrung 90 Tage. Das Audit protokolliert Admin-Aktionen wie Modellfreigaben, Exporte und abgelehnte Zugriffe.</p>
+  <p>Das Anfrage-Protokoll hält wer, wann, Zugang, Ziel, Modell, Grund, Kosten, Dauer und Status fest, ohne Texte; Standard-Aufbewahrung 90 Tage. Nachweise mit Text je Antwort sind davon getrennt und ab Werk aus: Der Owner schaltet sie unter „Nachvollziehbarkeit“ ein (1 bis 90 Tage) und benennt, wer sie öffnen darf. Das Audit protokolliert Admin-Aktionen wie Modellfreigaben, Exporte und abgelehnte Zugriffe.</p>
   <h2 id="abrechnung-und-budget">Abrechnung und Budget</h2>
   <p>Der Monatsabschluss trennt tatsächliche Nutzung und Mindestberechnung und liefert eine CSV. Aktiv ist, wer im Kalendermonat mindestens eine erfolgreiche Anfrage stellt; Dienstkonten zählen nicht. Ein Monatsbudget begrenzt die Cloud-Kosten je Firma.</p>
   <h2 id="betroffenenrechte">Betroffenenrechte</h2>
@@ -108,7 +108,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.6.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

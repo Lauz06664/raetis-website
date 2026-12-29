@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funktionen: lokale KI, Datenschutzprüfung, Firmendokumente – Raetis</title>
-<meta name="description" content="Was Raetis kann: Firmen-Chat und API, lokale Modelle, Datenschutzprüfung je Anfrage, Dokumente mit Entra-Rechten, Protokoll ohne Texte. Mit Bildern.">
+<meta name="description" content="Was Raetis kann: Firmen-Chat und API, lokale Modelle, Datenschutzprüfung je Anfrage, Dokumente mit Entra-Rechten, genaue Fundstellen. Mit Bildern.">
 
 <link rel="canonical" href="https://raetis.at/funktionen.html">
 <meta property="og:title" content="Funktionen: lokale KI, Datenschutzprüfung, Firmendokumente – Raetis">
-<meta property="og:description" content="Was Raetis kann: Firmen-Chat und API, lokale Modelle, Datenschutzprüfung je Anfrage, Dokumente mit Entra-Rechten, Protokoll ohne Texte. Mit Bildern.">
+<meta property="og:description" content="Was Raetis kann: Firmen-Chat und API, lokale Modelle, Datenschutzprüfung je Anfrage, Dokumente mit Entra-Rechten, genaue Fundstellen. Mit Bildern.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raetis.at/funktionen.html">
 <meta property="og:image" content="https://raetis.at/assets/og.jpg">
@@ -106,7 +106,7 @@
           <div><h3>Schwierigkeitsmodell</h3><p>Zwei bis fünf Stufen je Ort, mit Ersatzlisten, falls ein Modell nicht erreichbar ist. Ersatz bleibt immer am selben Ort.</p></div>
           <div><h3>Betriebsprofile</h3><p>Manuell, Maximaler Datenschutz, Ausgewogen oder Leistung. Ein Profil kann eine Cloud-Wahl nur durch eine lokale ersetzen, nie umgekehrt.</p></div>
           <div><h3>Routing testen</h3><p>Eine Vorschau zeigt Ort, Stufe, Modell, Ersatz und Gründe, ohne etwas in die Cloud zu schicken und ohne Budget zu verbrauchen.</p></div>
-          <div><h3>Antwortschutz</h3><p>Markiert unbelegte Zahlen, fremde Schriftzeichen und Berufungen auf Dokumente, die es nicht gibt. Bei Bedarf prüft eine Qualitätsstufe nach.</p></div>
+          <div><h3>Antwortschutz</h3><p>Vergleicht Antworten mit den gefundenen Stellen, markiert unbelegte Zahlen und fremde Schriftzeichen und entfernt erfundene Quellen. Ganz unbelegte Antworten auf Firmenfragen hält er zurück. Bei Bedarf prüft eine Qualitätsstufe nach.</p></div>
         </div>
         <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/statistik</span></div><img src="/assets/shots/statistik-1600.webp" srcset="/assets/shots/statistik-900.webp 900w, /assets/shots/statistik-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Statistik: Kennzahlen zu Routing und Datenschutz sowie zur Qualitätsprüfung"></div>
       </section>
@@ -114,10 +114,10 @@
       <section class="bereich-block" id="memory" aria-labelledby="h-mem">
         <h2 id="h-mem" class="t-2">Memory</h2>
         <p class="wofuer">Firmenwissen und persönliches Gedächtnis, mit Rechten</p>
-        <p class="lead">Antworten aus Ihren Handbüchern und Regelwerken, mit Quelle. Die Rechte werden geprüft, bevor überhaupt gesucht wird.</p>
+        <p class="lead">Antworten aus Ihren Handbüchern, Preislisten und Regelwerken, mit genauer Fundstelle. Die Rechte werden geprüft, bevor überhaupt gesucht wird.</p>
         <div class="funktionsliste">
-          <div><h3>Dokumente mit Gruppenrechten</h3><p>Markdown, Text, PDF und Word. Jede Person findet nur Dokumente ihrer Gruppen; die Gruppen kommen auf Wunsch aus Microsoft Entra.</p></div>
-          <div><h3>Suche mit Reranker</h3><p>Einbettung mit bge-m3 und ein Reranker sortieren die Treffer. Firmendokumente bleiben standardmäßig im Haus.</p></div>
+          <div><h3>Dokumente mit Gruppenrechten</h3><p>PDF, Word, Excel, CSV, Markdown und Text. Jede Person findet nur Dokumente ihrer Gruppen; die Gruppen kommen auf Wunsch aus Microsoft Entra.</p></div>
+          <div><h3>Suche mit Reranker</h3><p>Einbettung mit bge-m3 und ein Reranker sortieren die Treffer. Findet die Suche nichts Sicheres, sucht ein lokales Modell mit anderen Wörtern noch einmal. Firmendokumente bleiben standardmäßig im Haus.</p></div>
           <div><h3>Persönliches Gedächtnis</h3><p>Notizen und Projekt-Notizen nur mit ausdrücklicher Zustimmung je Person, nie für die Cloud genutzt und jederzeit einsehbar und löschbar.</p></div>
           <div><h3>Keine Firmenregeln erfinden</h3><p>Zu Firmenthemen ohne passendes Dokument antwortet der Assistent, dass kein Dokument vorliegt, statt etwas auszudenken.</p></div>
         </div>
@@ -134,7 +134,7 @@
           <div><h3>Arbeitsvorlagen</h3><p>20 Standardvorlagen in 7 Bereichen, eigene Vorlagen je Firma und Gruppe, Export als Kurzbefehle für Open WebUI. Bewusst keine Vorlage zur Bewerberauswahl.</p></div>
           <div><h3>KI-Kompetenz-Nachweis</h3><p>Pflicht je Firma einschaltbar: Kurzschulung bestätigen, bevor gechattet wird. Übersicht „x von y geschult“ und CSV-Export. Ein Nachweis der Bestätigung, kein Beweis für Verständnis.</p></div>
           <div><h3>Nutzen-Dashboard und Monatsbericht</h3><p>Aktive Personen, im Haus gebliebene Anfragen, Cloud-Kosten und eine klar als Schätzung gekennzeichnete Zeitersparnis. Keine Ranglisten, Gruppen erst ab fünf Personen.</p></div>
-          <div><h3>Protokoll, Audit, Abrechnung</h3><p>Wer, wann, welches Modell und warum, ohne Texte. Audit der Admin-Aktionen, Monatsbudget für die Cloud und Monatsabschluss mit CSV.</p></div>
+          <div><h3>Protokoll, Audit, Abrechnung</h3><p>Wer, wann, welches Modell und warum, ohne Texte. Nachweise mit Text je Antwort lassen sich getrennt einschalten (ab Werk aus). Audit der Admin-Aktionen, Monatsbudget für die Cloud und Monatsabschluss mit CSV.</p></div>
         </div>
         <div class="fenster aufrichten"><div class="fenster-leiste"><i></i><i></i><i></i><span class="fenster-adresse">ki.firma.example/admin/nutzen</span></div><img src="/assets/shots/nutzen-1600.webp" srcset="/assets/shots/nutzen-900.webp 900w, /assets/shots/nutzen-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 880px" width="1600" height="1000" loading="lazy" alt="Verwaltung, Nutzen: Gesamtwerte des Monats mit aktiven Personen, im Haus gebliebenen Anfragen, Cloud-Kosten und geschätzter Zeitersparnis"></div>
       </section>
@@ -190,7 +190,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.6.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>

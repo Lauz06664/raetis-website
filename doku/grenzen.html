@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/raetis-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Bekannte Grenzen","description":"Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.","url":"https://raetis.at/doku/grenzen.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.5.1"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Bekannte Grenzen","item":"https://raetis.at/doku/grenzen.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Bekannte Grenzen","description":"Was Raetis nicht oder nur eingeschränkt kann und was noch ungeprüft ist. Ehrlich und vollständig für Pilotpartner.","url":"https://raetis.at/doku/grenzen.html","inLanguage":"de-AT","about":{"@type":"SoftwareApplication","name":"Raetis","softwareVersion":"4.6.0"},"publisher":{"@id":"https://raetis.at/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Raetis","item":"https://raetis.at/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://raetis.at/doku/"},{"@type":"ListItem","position":3,"name":"Bekannte Grenzen","item":"https://raetis.at/doku/grenzen.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -67,15 +67,20 @@
   </ul>
   <h2 id="antworten">Antworten</h2>
   <ul>
-    <li>KI-Antworten können falsch sein. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>KI-Antworten können falsch sein. In der Messung vom 28.12.2026 (88 erfundene Fragen, meist zu Firmendokumenten) waren 72 von 88 mit dem kleinen und 80 von 88 mit dem größeren lokalen Modell richtig. Wichtige Ergebnisse prüfen Menschen.</li>
+    <li>Fehlt eine Angabe im Dokument, nennt das kleine Modell manchmal eine ähnliche: in 5 von 18 Fällen, das größere in 1 von 18.</li>
+    <li>Rechnen: Menge mal Preis plus Pauschalen rechnet Raetis nach. Rabatte, Skonto und Mindestmengen nicht. Von 10 Rechenfragen waren je nach Modell 6 oder 7 richtig.</li>
+    <li>Fragen in ganz anderen Worten als im Dokument findet die Suche nicht immer.</li>
+    <li>Versteckte Befehle in Dokumenten: Erkannte entfernt Raetis, im Test wirkten trotzdem 3 von 93. Falsche Angaben in normaler Sprache erkennt es nicht.</li>
     <li>Lokale Modelle sind schwächer als große Cloud-Modelle und lassen manchmal Teile einer Aufgabe aus.</li>
-    <li>Das Protokoll enthält keine Texte. Fehlentscheidungen lassen sich deshalb nicht anhand des Inhalts nachvollziehen.</li>
+    <li>Das Protokoll enthält keine Texte. Fehler lassen sich nur anhand des Inhalts nachvollziehen, wenn vorher die Nachweise je Antwort eingeschaltet wurden (ab Werk aus). Deren Datei ist nicht verschlüsselt; wer Administrator des Servers ist, kann sie lesen.</li>
   </ul>
   <h2 id="betrieb">Betrieb</h2>
   <ul>
     <li>Kein Dauerbetrieb über Tage geprüft (längster Testlauf: gut vier Stunden), keine GPU-Kundenhardware, kein Betrieb mit mehreren Modellrechnern.</li>
     <li>Die automatische Netzsperre gibt es unter Linux mit systemd. Das Profil „Maximaler Datenschutz“ ist keine Netzsperre.</li>
-    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung.</li>
+    <li>Die Sicherheitsprüfung ist eine Selbstprüfung der Entwickler, kein externes Audit, kein Penetrationstest, keine Zertifizierung. Ein eigener Angriffstest mit dem Werkzeug Strix (28.12.2026) fand keine bestätigte Lücke, deckte aber nur einen kleinen Teil ab.</li>
+    <li>Admins können sich selbst in Gruppen eintragen und lesen dann deren Dokumente. Das steht im Audit, wird aber nicht verhindert.</li>
     <li>Es gibt noch keinen Referenzkunden.</li>
   </ul>
   <h2 id="anbindung">Anbindung</h2>
@@ -112,7 +117,7 @@
     </div>
     <div class="fuss-unten">
       <span>© 2026 Raetis, Laurenz Aitzetmüller, Scharnstein (Oberösterreich)</span>
-      <span>Raetis 4.5.1. Diese Website setzt keine Cookies und misst nichts.</span>
+      <span>Raetis 4.6.0. Diese Website setzt keine Cookies und misst nichts.</span>
     </div>
   </div>
 </footer>
