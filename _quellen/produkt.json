@@ -1,13 +1,13 @@
 {
  "_hinweis": "Stand des ausgelieferten Produkts, gegen den die Website geprüft wird. Bei jedem Release anpassen (siehe _quellen/RELEASE.md). Geprüft von _quellen/pruefen.py.",
- "version": "5.0.0",
- "datum": "29.12.2026",
- "tag": "v5.0.0",
+ "version": "5.0.1",
+ "datum": "30.12.2026",
+ "tag": "v5.0.1",
  "compliance_vorlagen": 10,
  "kernzahlen": [
   {
-   "name": "Lecks Blindtest 25.12.2026",
-   "website": "1( <small>| )von 444",
+   "name": "Lecks Blindtest 30.12.2026",
+   "website": "1( <small>| )von 1\\.191",
    "seiten": [
     "index.html",
     "sicherheit.html",
@@ -16,11 +16,11 @@
     "doku/grenzen.html"
    ],
    "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "1 von 444"
+   "produkt_muster": "1 von 1\\.191"
   },
   {
-   "name": "Fehlalarme Blindtest 25.12.2026",
-   "website": "104( <small>| )von 299",
+   "name": "Fehlalarme Blindtest 30.12.2026",
+   "website": "237( <small>| )von 775",
    "seiten": [
     "index.html",
     "sicherheit.html",
@@ -29,7 +29,21 @@
     "doku/grenzen.html"
    ],
    "produkt_datei": "docs/einschraenkungen.md",
-   "produkt_muster": "104 von 299"
+   "produkt_muster": "237 von 775"
+  },
+  {
+   "name": "Grenzfälle Blindtest 30.12.2026",
+   "website": "18 von 287",
+   "seiten": [
+    "index.html",
+    "sicherheit.html",
+    "faq.html",
+    "changelog.html",
+    "doku/datenschutzpruefung.html",
+    "doku/grenzen.html"
+   ],
+   "produkt_datei": "docs/einschraenkungen.md",
+   "produkt_muster": "287 weitere Fragen[\\s\\S]*18 hinaus"
   },
   {
    "name": "Fehlalarme gemischt",
@@ -166,7 +180,7 @@
   },
   {
    "muster": "(0|keine) von 290",
-   "grund": "überholt: 1 von 444 (25.12.2026)"
+   "grund": "überholt: 1 von 1.191 (30.12.2026)"
   }
  ]
 }
