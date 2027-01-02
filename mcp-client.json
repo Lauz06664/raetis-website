@@ -1,0 +1,10 @@
+{
+  "client_id": "https://raetis.at/mcp-client.json",
+  "client_name": "Raetis",
+  "client_uri": "https://raetis.at/",
+  "redirect_uris": ["http://localhost:8765/rueckruf"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "application_type": "native"
+}
